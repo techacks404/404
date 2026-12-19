@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Docker Guide: Containers | HackEr404</title>
+  <meta name="description" content="Run Kali Linux in Docker or Podman. Official images, install tool sets, volumes, network and privilege options, a Dockerfile and GUI notes.">
+  <meta name="keywords" content="kali linux docker, kalilinux/kali-rolling, kali docker image, kali linux container, kali linux podman, kali headless docker, docker kali tools">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-containers-docker.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Docker Guide: Containers | HackEr404">
+  <meta property="og:description" content="Run Kali Linux in Docker or Podman. Official images, install tool sets, volumes, network and privilege options, a Dockerfile and GUI notes.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-containers-docker.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Docker Guide: Containers | HackEr404">
+  <meta name="twitter:description" content="Run Kali Linux in Docker or Podman. Official images, install tool sets, volumes, network and privilege options, a Dockerfile and GUI notes.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kali Linux in Docker: Run Kali in Containers", "description": "Run Kali Linux in Docker or Podman. Official images, install tool sets, volumes, network and privilege options, a Dockerfile and GUI notes.", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "image": "https://techacks404.github.io/404/images/kalicmd.jpg", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-containers-docker.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tutorial", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Containers (Docker)", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-containers-docker.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the official Kali Docker image?", "acceptedAnswer": {"@type": "Answer", "text": "kalilinux/kali-rolling on Docker Hub."}}, {"@type": "Question", "name": "Can I use Kali in Docker for Wi-Fi hacking?", "acceptedAnswer": {"@type": "Answer", "text": "No. Containers share the host kernel and cannot easily use Wi-Fi monitor mode. Use a VM or bare metal."}}, {"@type": "Question", "name": "How do I save my installed tools in a container?", "acceptedAnswer": {"@type": "Answer", "text": "Use docker commit to create an image from the container, or build your own image with a Dockerfile."}}, {"@type": "Question", "name": "Do I need --privileged for nmap?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Add NET_RAW and NET_ADMIN capabilities for raw scans and avoid full privileged mode."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Linux</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-linux-containers-docker.png" alt="Kali in Docker - commands and steps in Kali Linux" width="1200" height="630" decoding="async"></figure>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../hacking-tools-index.html">Tools</a> &rsaquo; <a href="kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Containers (Docker)</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index">
+<ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul>
+<h4>Start here</h4>
+<ul>
+<li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li>
+<li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li>
+</ul>
+<h4>Install Kali</h4>
+<ul>
+<li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li>
+<li><a href="install-kali-linux-macos.html">Install on macOS</a></li>
+<li><a href="install-kali-linux-android.html">Install on Android</a></li>
+<li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+<li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li>
+<li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li>
+<li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li>
+<li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li>
+<li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li>
+<li><a href="kali-linux-containers-docker.html" class="on">Containers (Docker)</a></li>
+<li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li>
+<li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li>
+<li><a href="kali-nethunter.html">Kali NetHunter</a></li>
+</ul>
+<h4>Commands and tools</h4>
+<ul>
+<li><a href="kali-linux-tools-list.html">Kali Tools List</a></li>
+<li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+<li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li>
+<li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li>
+<li><a href="kali-linux-tools-installation.html">Tools Installation</a></li>
+</ul>
+<h4>Fixes and cheat sheet</h4>
+<ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul>
+<h4>Tool tutorials</h4>
+<ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul>
+<h4>తెలుగు</h4>
+<ul><li><a href="../../te/index.html">తెలుగు ట్యుటోరియల్స్</a></li></ul>
+</aside>
+    <article class="article" data-lesson="kali-linux-containers-docker">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">Guide 12 of 20 &middot; 4 min read &middot; Updated Dec 2026</span>
+        <h1>Kali Linux in Docker: Run Kali in Containers</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">Containers are the lightest way to run Kali. In seconds you get a clean Kali shell on Linux, Windows or macOS, run a tool and throw the container away. This guide shows the official images, persistence with volumes, networking choices and the limits you should know.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Run the official Kali Docker image</li><li>Install tool sets inside a container</li><li>Keep your files with volumes and reuse a custom image</li><li>Choose the right network and privilege options</li><li>Write a Dockerfile for a repeatable Kali toolbox</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#images">Official Kali images</a></li><li><a href="#install-docker">Install Docker</a></li><li><a href="#run">Run your first Kali container</a></li><li><a href="#persist">Keep your files with volumes</a></li><li><a href="#network">Networking and privileges</a></li><li><a href="#dockerfile">A repeatable toolbox with a Dockerfile</a></li><li><a href="#targets">Vulnerable targets as containers</a></li><li><a href="#gui">GUI apps in containers</a></li><li><a href="#limits">Limits and when to choose something else</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <section class="art-sec prose" id="images">
+<h2>Official Kali images</h2>
+<p>Kali publishes official images on Docker Hub under <code>kalilinux</code>. They are minimal on purpose, so you add the tools you need.</p>
+<table>
+<thead><tr><th>Image</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>kalilinux/kali-rolling</code></td><td>Latest rolling release. The usual choice</td></tr>
+<tr><td><code>kalilinux/kali-last-release</code></td><td>The most recent point release, more stable for a while</td></tr>
+<tr><td><code>kalilinux/kali-bleeding-edge</code></td><td>Packages as soon as they are built, for testers of Kali itself</td></tr>
+</tbody>
+</table>
+</section>
+      <section class="art-sec prose" id="install-docker">
+<h2>Install Docker</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># On Kali or Debian
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER    # log out and in again
+docker run --rm hello-world</code></pre></div>
+<p>On Windows and macOS install Docker Desktop. Podman works too: replace <code>docker</code> with <code>podman</code> in all commands.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="run">
+<h2>Run your first Kali container</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>docker pull kalilinux/kali-rolling
+docker run -it --rm kalilinux/kali-rolling /bin/bash</code></pre></div>
+<p>You are now root inside a minimal Kali. <code>--rm</code> deletes the container when you exit. Install what you need:</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>apt update
+apt install -y kali-linux-headless     # large set, command line
+# or only what you need
+apt install -y nmap curl iputils-ping dnsutils</code></pre></div>
+</section>
+      <section class="art-sec prose" id="persist">
+<h2>Keep your files with volumes</h2>
+<p>Containers are temporary. Mount a folder from your computer so reports and wordlists survive:</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p ~/kali-work
+docker run -it --rm -v ~/kali-work:/work -w /work kalilinux/kali-rolling bash</code></pre></div>
+<p>Create a named container that you can stop and start, and keep installed tools:</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>docker run -it --name kali kalilinux/kali-rolling bash
+# exit with Ctrl+D
+docker start -ai kali
+docker commit kali my-kali:tools      # save the current state as an image
+docker images</code></pre></div>
+</section>
+      <section class="art-sec prose" id="network">
+<h2>Networking and privileges</h2>
+<table>
+<thead><tr><th>Option</th><th>Effect</th><th>Use when</th></tr></thead>
+<tbody>
+<tr><td>(default bridge)</td><td>Container has its own network behind NAT</td><td>Most tasks, scanning the internet or lab hosts</td></tr>
+<tr><td><code>--network host</code></td><td>Shares the host network (Linux hosts)</td><td>Scanning your LAN or listening on host ports</td></tr>
+<tr><td><code>--cap-add NET_ADMIN --cap-add NET_RAW</code></td><td>Allows raw sockets and network changes</td><td>SYN scans, packet tools, without full privilege</td></tr>
+<tr><td><code>--privileged</code></td><td>Almost full host access</td><td>Only when truly needed, for example hardware access. Avoid it</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># nmap SYN scan of a lab host from a container
+docker run -it --rm --cap-add NET_RAW --cap-add NET_ADMIN kalilinux/kali-rolling bash
+apt update &amp;&amp; apt install -y nmap &amp;&amp; nmap -sS 192.168.56.101</code></pre></div>
+<div class="callout warn"><strong>Host networking limits</strong><p>On Docker Desktop for Windows and macOS the container runs inside a VM, so <code>--network host</code> does not expose your real LAN the same way as on Linux. For network labs use a full VM instead.</p></div>
+</section>
+      <section class="art-sec prose" id="dockerfile">
+<h2>A repeatable toolbox with a Dockerfile</h2>
+<div class="codebox"><div class="code-head"><span>Dockerfile</span><button class="copy" type="button">Copy</button></div><pre><code>FROM kalilinux/kali-rolling
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+      nmap gobuster sqlmap hydra john curl wget vim tmux python3-pip \
+    &amp;&amp; apt-get clean &amp;&amp; rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+CMD ["/bin/bash"]</code></pre></div>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>docker build -t my-kali-toolbox .
+docker run -it --rm -v "$PWD":/work my-kali-toolbox</code></pre></div>
+</section>
+      <section class="art-sec prose" id="targets">
+<h2>Vulnerable targets as containers</h2>
+<p>Containers are great for the target side too. Run intentionally vulnerable apps on a private Docker network and attack them from your Kali container.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>docker network create labnet
+docker run -d --name dvwa --network labnet -p 8080:80 vulnerables/web-dvwa
+docker run -d --name juice --network labnet -p 3000:3000 bkimminich/juice-shop
+docker run -it --rm --network labnet kalilinux/kali-rolling bash</code></pre></div>
+<p>Bind published ports to <code>127.0.0.1</code> (for example <code>-p 127.0.0.1:8080:80</code>) so vulnerable apps are not exposed to your network.</p>
+</section>
+      <section class="art-sec prose" id="gui">
+<h2>GUI apps in containers</h2>
+<ul>
+<li>On Linux with X11 you can forward the display: <code>-e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix</code> (after <code>xhost +local:docker</code>, and remove the permission when finished).</li>
+<li>A simpler method is to run a VNC or noVNC desktop inside the container and open it in your browser.</li>
+<li>If you need a full desktop, use a VM or WSL Win-KeX instead (<a href="kali-win-kex.html">Win-KeX</a>).</li>
+</ul>
+</section>
+      <section class="art-sec prose" id="limits">
+<h2>Limits and when to choose something else</h2>
+<ul>
+<li>No kernel of its own: you cannot load kernel modules or use Wi-Fi monitor mode.</li>
+<li>Many tools need extra capabilities for raw packets.</li>
+<li>Containers are not a full security boundary. Do not run untrusted malware in a normal container.</li>
+<li>For a complete system with a desktop, read <a href="kali-linux-virtual-machines.html">Virtual Machines</a>.</li>
+</ul>
+<p>Use cases that fit containers well: quick scans, CI pipelines, wordlist tools, training classrooms and disposable tool testing. Continue with <a href="kali-linux-basic-commands.html">Basic Commands</a>.</p>
+<div class="callout warn"><strong>Legal and ethical note</strong><p>Use these skills only on systems you own or have written permission to test. Unauthorised access is a crime in almost every country (for example the IT Act 2000 in India, the CFAA in the USA and the Computer Misuse Act in the UK). Practise in your own lab: a virtual machine, Metasploitable, DVWA or a legal training platform.</p></div>
+</section>
+      <section class="art-sec prose faq" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>What is the official Kali Docker image?</summary><p>kalilinux/kali-rolling on Docker Hub.</p></details>
+<details><summary>Can I use Kali in Docker for Wi-Fi hacking?</summary><p>No. Containers share the host kernel and cannot easily use Wi-Fi monitor mode. Use a VM or bare metal.</p></details>
+<details><summary>How do I save my installed tools in a container?</summary><p>Use docker commit to create an image from the container, or build your own image with a Dockerfile.</p></details>
+<details><summary>Do I need --privileged for nmap?</summary><p>Usually not. Add NET_RAW and NET_ADMIN capabilities for raw scans and avoid full privileged mode.</p></details>
+</section>
+      <section class="art-sec prose"><h2>Continue learning</h2><div class="rel">
+<a href="kali-linux-virtual-machines.html"><b>Virtual Machines</b><small>VirtualBox, VMware, Hyper-V, QEMU/KVM and Vagrant: pre-built images, networking and snapshots.</small></a>
+<a href="kali-linux-cloud.html"><b>Kali in the Cloud</b><small>Run Kali on AWS, Azure and other clouds: launch, SSH, remote desktop, security and cost control.</small></a>
+<a href="kali-linux-tools-installation.html"><b>Tools Installation</b><small>Install tools with apt and metapackages, pipx, Go, GitHub, fix broken packages and keep Kali healthy.</small></a>
+<a href="kali-linux-intermediate-commands.html"><b>Intermediate Commands</b><small>Pipes, text processing, find, archives, ssh, systemd, networking tools, cron and shell customisation.</small></a>
+</div>
+<p>Back to the <a href="kali-linux-tut-home.html">complete Kali Linux roadmap</a> or browse all <a href="../hacking-tools-index.html">hacking tools tutorials</a>.</p></section>
+      <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      <div class="prevnext">
+        <a href="kali-linux-cloud.html"><small>&larr; Previous</small><b>Kali in the Cloud</b></a>
+        <a class="r" href="kali-linux-arm-raspberry-pi.html"><small>Next &rarr;</small><b>ARM and Raspberry Pi</b></a>
+      </div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="kali-linux-introduction.html">Introduction</a></li>
+        <li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Install Kali</h4><ul>
+        <li><a href="install-kali-linux-desktop.html">On Desktop</a></li>
+        <li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+        <li><a href="kali-linux-wsl.html">WSL on Windows</a></li>
+        <li><a href="kali-nethunter.html">NetHunter</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../hacking-tools-index.html">Hacking Tools</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

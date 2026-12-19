@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Not Booting? 12 Fixes That Work | HackEr404</title>
+  <meta name="description" content="Kali Linux not booting? Fix black screen, GRUB missing after Windows update, login loop, stuck initramfs, USB not booting and VM boot errors with exact commands.">
+  <meta name="keywords" content="kali linux not booting, kali linux black screen, kali linux grub rescue, kali linux login loop, kali linux stuck on boot, kali usb not booting, nomodeset kali">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-not-booting-fix.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Not Booting? 12 Fixes That Work | HackEr404">
+  <meta property="og:description" content="Kali Linux not booting? Fix black screen, GRUB missing after Windows update, login loop, stuck initramfs, USB not booting and VM boot errors with exact commands.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-not-booting-fix.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/kali-linux-not-booting-fix.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Not Booting? 12 Fixes That Work | HackEr404">
+  <meta name="twitter:description" content="Kali Linux not booting? Fix black screen, GRUB missing after Windows update, login loop, stuck initramfs, USB not booting and VM boot errors with exact commands.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/kali-linux-not-booting-fix.png">
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Not Booting: Fixes for Black Screen, GRUB and USB", "description": "Kali Linux not booting? Fix black screen, GRUB missing after Windows update, login loop, stuck initramfs, USB not booting and VM boot errors with exact commands.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-not-booting-fix.html", "image": "https://techacks404.github.io/404/images/kali/kali-linux-not-booting-fix.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Kali Linux Not Booting: Fixes for Black Screen, GRUB and USB", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-not-booting-fix.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Kali Linux show a black screen after the logo?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a graphics driver or kernel mode-setting problem. Boot once with nomodeset, update the system and install the right GPU driver."}}, {"@type": "Question", "name": "How do I reinstall GRUB for Kali Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Boot a live USB, chroot into the installed system, run grub-install for your firmware type (UEFI or BIOS) and then update-grub."}}, {"@type": "Question", "name": "Is my data lost if Kali will not boot?", "acceptedAnswer": {"@type": "Answer", "text": "No. The data is still on the disk. Boot a live USB, mount the partition and copy your files before attempting repairs."}}, {"@type": "Question", "name": "Do I need to disable Secure Boot for Kali?", "acceptedAnswer": {"@type": "Answer", "text": "The official Kali documentation says to disable it, because the Kali kernel is not signed for Secure Boot."}}]}</script>
+</head>
+<body data-root="../../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../../tools/hacking-tools-index.html">Tools</a>
+      <a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../../te/index.html">తెలుగు</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../../tools/hacking-tools-index.html">Tools</a> &rsaquo; <a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Kali Linux Not Booting: Fixes for Black Screen, GRUB and USB</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index"><ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul><h4>Start here</h4><ul><li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li><li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li></ul><h4>Install Kali</h4><ul><li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li><li><a href="install-kali-linux-macos.html">Install on macOS</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li><li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li><li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li><li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li><li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li><li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li><li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li><li><a href="kali-nethunter.html">Kali NetHunter</a></li></ul><h4>Commands and tools</h4><ul><li><a href="kali-linux-tools-list.html">Kali Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li></ul><h4>Fixes and cheat sheet</h4><ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html" class="on">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul><h4>Tool tutorials</h4><ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul></aside>
+    <article class="article" data-lesson="kali-linux-not-booting-fix">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">8 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Kali Linux Not Booting: Fixes for Black Screen, GRUB and USB</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">A Kali Linux that will not boot is almost always one of a few causes: a missing boot loader, a full disk, a graphics driver problem or a wrong firmware setting. Find your symptom in the table, then follow the matching fix.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Match your symptom to the most likely cause</li><li>Boot a rescue environment and use chroot safely</li><li>Repair GRUB, filesystem and graphics problems</li><li>Fix a login loop and a full disk</li><li>Avoid the mistakes that cause boot failures</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#symptoms">Find your symptom</a></li><li><a href="#rescue">Step 0: boot a rescue environment</a></li><li><a href="#usb">Fix 1: USB does not boot</a></li><li><a href="#black">Fix 2: black screen after the logo (graphics)</a></li><li><a href="#grub">Fix 3: GRUB missing (boots to Windows or grub rescue)</a></li><li><a href="#loop">Fix 4: login loop (back to the login screen)</a></li><li><a href="#fsck">Fix 5: stuck at the initramfs prompt</a></li><li><a href="#kernel">Fix 6: boot fails after an update</a></li><li><a href="#vm">Fix 7: Kali will not boot in a virtual machine</a></li><li><a href="#prevent">How to avoid boot problems</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-linux-not-booting-fix.png" alt="Kali Linux Not Booting: Fixes for Black Screen, GRUB and USB" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="symptoms">
+<h2>Find your symptom</h2>
+<table><thead><tr><th>Symptom</th><th>Most likely cause</th><th>Jump to</th></tr></thead><tbody><tr><td>USB stick does not show in boot menu</td><td>Image written wrongly, Secure Boot, wrong UEFI/Legacy mode</td><td><a href="#usb">Fix 1</a></td></tr><tr><td>Black screen after the Kali logo</td><td>Graphics driver / KMS problem</td><td><a href="#black">Fix 2</a></td></tr><tr><td>Computer goes straight to Windows</td><td>GRUB overwritten or boot order changed</td><td><a href="#grub">Fix 3</a></td></tr><tr><td><code>grub rescue&gt;</code> prompt</td><td>Boot files or partition moved</td><td><a href="#grub">Fix 3</a></td></tr><tr><td>Login screen returns after password</td><td>Full disk or wrong ownership of home files</td><td><a href="#loop">Fix 4</a></td></tr><tr><td>Stuck at initramfs / <code>(initramfs)</code> prompt</td><td>Filesystem errors</td><td><a href="#fsck">Fix 5</a></td></tr><tr><td>Boots after a kernel update fails</td><td>Broken kernel or initramfs</td><td><a href="#kernel">Fix 6</a></td></tr><tr><td>VM will not start Kali</td><td>Virtualization off, EFI mismatch</td><td><a href="#vm">Fix 7</a></td></tr></tbody></table><div class="callout note"><strong>Note</strong><p>Before any repair on a real disk: back up important files if you can. Repairs below do not erase data, but a wrong device name can.</p></div>
+</section>
+      <section class="art-sec prose" id="rescue">
+<h2>Step 0: boot a rescue environment</h2>
+<p>Most fixes need a working system. Boot the <strong>Kali Live USB</strong> (<a href="kali-linux-usb-live-persistence.html">how to make one</a>), choose <em>Live system</em>, then open a terminal. Identify your disks and partitions:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>lsblk -f                      # names, filesystems, labels
+sudo fdisk -l | head -40       # sizes and partition types
+# mount your installed Kali root partition (example: /dev/sda2)
+sudo mount /dev/sda2 /mnt
+# UEFI systems: also mount the EFI partition (example: /dev/sda1)
+sudo mount /dev/sda1 /mnt/boot/efi
+# enter the installed system
+for d in dev dev/pts proc sys run; do sudo mount --bind /$d /mnt/$d; done
+sudo chroot /mnt</code></pre></div><p>Everything you type after <code>chroot</code> now affects the <em>installed</em> Kali. Type <code>exit</code> when finished.</p>
+</section>
+      <section class="art-sec prose" id="usb">
+<h2>Fix 1: USB does not boot</h2>
+<ul><li>Re-write the image in <strong>DD / image mode</strong> (Rufus asks; balenaEtcher does it automatically) and verify the SHA256 hash.</li><li>Try another USB port (USB 2 ports are often more reliable) and another stick.</li><li>Open firmware settings and <strong>disable Secure Boot</strong>. The Kali docs say its kernel is not signed for Secure Boot.</li><li>Match the mode: UEFI machine = UEFI entry in boot menu; old BIOS machine = Legacy/CSM entry.</li></ul><p>Full steps: <a href="install-kali-linux-desktop.html">Install Kali on desktop</a>.</p>
+</section>
+      <section class="art-sec prose" id="black">
+<h2>Fix 2: black screen after the logo (graphics)</h2>
+<p>Boot the menu entry and press <kbd>e</kbd> on the highlighted line (GRUB). Find the line that starts with <code>linux</code> and add <code>nomodeset</code> at the end of it, then press <kbd>Ctrl</kbd>+<kbd>X</kbd> to boot once. If it works, make it permanent and update drivers:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo nano /etc/default/grub
+# GRUB_CMDLINE_LINUX_DEFAULT=&quot;quiet splash nomodeset&quot;
+sudo update-grub
+sudo apt update &amp;&amp; sudo apt full-upgrade -y
+# NVIDIA: install only after a full upgrade, with headers
+sudo apt install -y linux-headers-amd64 nvidia-driver
+sudo reboot</code></pre></div><div class="callout tip"><strong>Tip</strong><p><code>nomodeset</code> is a workaround, not a final fix: graphics will be slow. After installing the right driver, remove it again.</p></div>
+</section>
+      <section class="art-sec prose" id="grub">
+<h2>Fix 3: GRUB missing (boots to Windows or grub rescue)</h2>
+<p>A Windows update can replace the boot entry. From the rescue chroot (Step 0):</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># UEFI system
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=kali
+update-grub
+# Legacy BIOS system (replace sda with the DISK, not a partition)
+grub-install /dev/sda
+update-grub
+exit</code></pre></div><p>Then reboot, open the firmware boot menu and make <em>kali</em> / GRUB first in the boot order. If <code>update-grub</code> does not list Windows, install <code>os-prober</code> and enable it in <code>/etc/default/grub</code> (<code>GRUB_DISABLE_OS_PROBER=false</code>). More dual-boot details: <a href="kali-linux-bare-metal.html">Bare metal guide</a>.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="loop">
+<h2>Fix 4: login loop (back to the login screen)</h2>
+<p>You type the correct password, the screen flashes and returns to login. Two common causes:</p><ol><li><strong>Disk is full.</strong> Switch to a text console with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd>, log in and run <code>df -h</code>. If <code>/</code> or <code>/home</code> is 100%, free space.</li><li><strong>Wrong ownership</strong> of files in your home, usually after running GUI tools with <code>sudo</code>.</li></ol><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>df -h
+sudo du -xh / --max-depth=2 2&gt;/dev/null | sort -h | tail -15
+sudo apt clean &amp;&amp; sudo apt autoremove -y
+sudo journalctl --vacuum-size=200M
+# fix ownership (replace kali with your username)
+sudo chown -R kali:kali /home/kali
+ls -la ~/.Xauthority ~/.ICEauthority
+rm -f ~/.Xauthority ~/.ICEauthority   # they are recreated at login</code></pre></div><div class="callout warn"><strong>Careful</strong><p>Never run graphical programs with <code>sudo</code> (use <code>sudo -E</code> or the tool's own launcher). That is the usual reason files in your home become owned by root.</p></div>
+</section>
+      <section class="art-sec prose" id="fsck">
+<h2>Fix 5: stuck at the initramfs prompt</h2>
+<p>The system could not mount the root filesystem or found errors. Note the device named in the message, then from the live system (partition must be <strong>unmounted</strong>):</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo umount /dev/sda2 2&gt;/dev/null
+sudo fsck -f /dev/sda2          # answer y to repairs (or: sudo fsck -fy /dev/sda2)
+# encrypted LVM install: unlock first
+sudo cryptsetup open /dev/sda3 cryptroot
+sudo vgchange -ay
+sudo fsck -f /dev/mapper/kali--vg-root</code></pre></div><p>Repeated filesystem errors can mean a failing drive: check <code>sudo smartctl -a /dev/sda</code> (package <code>smartmontools</code>) and back up your data.</p>
+</section>
+      <section class="art-sec prose" id="kernel">
+<h2>Fix 6: boot fails after an update</h2>
+<ul><li>At the GRUB menu choose <strong>Advanced options for Kali GNU/Linux</strong> and boot the <em>previous kernel</em>.</li><li>Once inside, repair packages and rebuild the initramfs:</li></ul><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo dpkg --configure -a
+sudo apt --fix-broken install
+sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo update-initramfs -u -k all
+sudo update-grub
+uname -r                        # confirm the running kernel</code></pre></div>
+</section>
+      <section class="art-sec prose" id="vm">
+<h2>Fix 7: Kali will not boot in a virtual machine</h2>
+<ul><li>Enable <strong>VT-x / AMD-V</strong> (virtualization) in your PC firmware.</li><li>VirtualBox: type Linux, version Debian 64-bit, give 2048 MB+ RAM, keep 3D acceleration off, set video memory to 128 MB.</li><li>If you use an ISO, make sure it is attached and boot order is optical first, then disk after installing.</li><li>Use the pre-built VM image to skip installation problems: see <a href="kali-linux-virtual-machines.html">Kali in virtual machines</a>.</li></ul>
+</section>
+      <section class="art-sec prose" id="prevent">
+<h2>How to avoid boot problems</h2>
+<ul><li>Always <code>sudo apt full-upgrade</code> (not partial upgrades) and do not interrupt it.</li><li>Keep at least 10 GB free on <code>/</code>.</li><li>Do not mix random Debian or Ubuntu repositories.</li><li>Take a VM snapshot before big changes (<a href="kali-linux-virtual-machines.html">VM guide</a>).</li><li>After Windows feature updates, check that GRUB still exists.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why does Kali Linux show a black screen after the logo?</summary><p>Usually a graphics driver or kernel mode-setting problem. Boot once with <code>nomodeset</code>, update the system and install the right GPU driver.</p></details><details class="faq"><summary>How do I reinstall GRUB for Kali Linux?</summary><p>Boot a live USB, chroot into the installed system, run <code>grub-install</code> for your firmware type (UEFI or BIOS) and then <code>update-grub</code>.</p></details><details class="faq"><summary>Is my data lost if Kali will not boot?</summary><p>No. The data is still on the disk. Boot a live USB, mount the partition and copy your files before attempting repairs.</p></details><details class="faq"><summary>Do I need to disable Secure Boot for Kali?</summary><p>The official Kali documentation says to disable it, because the Kali kernel is not signed for Secure Boot.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="kali-linux-bare-metal.html"><small>Guide</small><b>Bare Metal (Advanced)</b></a><a href="kali-linux-usb-live-persistence.html"><small>Guide</small><b>USB Live and Persistence</b></a><a href="apt-update-errors-kali.html"><small>Guide</small><b>apt update Errors: Fixes</b></a><a href="install-kali-linux-desktop.html"><small>Guide</small><b>Install on Desktop / PC</b></a></div></section>
+
+      <div class="prevnext"><a href="kali-linux-cheat-sheet.html"><small>&larr; Previous</small><b>Kali Linux Cheat Sheet (A-Z)</b></a><a class="r" href="kali-wifi-adapter-not-detected.html"><small>Next &rarr;</small><b>Wi-Fi Adapter Not Detected</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

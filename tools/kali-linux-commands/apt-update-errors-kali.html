@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux apt update Errors: GPG, Lock and 404 Fixes | HackEr404</title>
+  <meta name="description" content="Fix Kali Linux apt update errors: NO_PUBKEY and signature GPG errors, dpkg lock, 404 not found, hash sum mismatch, duplicate sources and unable to locate package.">
+  <meta name="keywords" content="kali linux apt update error, kali linux gpg error, kali linux NO_PUBKEY, kali archive keyring, could not get lock dpkg, unable to locate package kali, hash sum mismatch kali, kali sources.list">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/apt-update-errors-kali.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux apt update Errors: GPG, Lock and 404 Fixes | HackEr404">
+  <meta property="og:description" content="Fix Kali Linux apt update errors: NO_PUBKEY and signature GPG errors, dpkg lock, 404 not found, hash sum mismatch, duplicate sources and unable to locate package.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/apt-update-errors-kali.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/apt-update-errors-kali.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux apt update Errors: GPG, Lock and 404 Fixes | HackEr404">
+  <meta name="twitter:description" content="Fix Kali Linux apt update errors: NO_PUBKEY and signature GPG errors, dpkg lock, 404 not found, hash sum mismatch, duplicate sources and unable to locate package.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/apt-update-errors-kali.png">
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux apt update Errors: Fix GPG Key, Lock and Repository Problems", "description": "Fix Kali Linux apt update errors: NO_PUBKEY and signature GPG errors, dpkg lock, 404 not found, hash sum mismatch, duplicate sources and unable to locate package.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/apt-update-errors-kali.html", "image": "https://techacks404.github.io/404/images/kali/apt-update-errors-kali.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Kali Linux apt update Errors: Fix GPG Key, Lock and Repository Problems", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/apt-update-errors-kali.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix the Kali Linux GPG error NO_PUBKEY?", "acceptedAnswer": {"@type": "Answer", "text": "Download the current keyring with sudo wget https://archive.kali.org/archive-keyring.gpg -O /usr/share/keyrings/kali-archive-keyring.gpg and run sudo apt update again."}}, {"@type": "Question", "name": "Is it safe to delete the dpkg lock file?", "acceptedAnswer": {"@type": "Answer", "text": "Only if no apt or dpkg process is running. Otherwise wait or stop the process first."}}, {"@type": "Question", "name": "What is the correct Kali Linux sources.list?", "acceptedAnswer": {"@type": "Answer", "text": "A single kali-rolling entry with main, contrib, non-free and non-free-firmware components. Newer releases use /etc/apt/sources.list.d/kali.sources."}}, {"@type": "Question", "name": "Why does apt say unable to locate package?", "acceptedAnswer": {"@type": "Answer", "text": "The package name may be wrong, the repository entry is missing, or the lists were not updated. Run sudo apt update and check apt search."}}]}</script>
+</head>
+<body data-root="../../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../../tools/hacking-tools-index.html">Tools</a>
+      <a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../../te/index.html">తెలుగు</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../../tools/hacking-tools-index.html">Tools</a> &rsaquo; <a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Kali Linux apt update Errors: Fix GPG Key, Lock and Repository Problems</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index"><ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul><h4>Start here</h4><ul><li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li><li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li></ul><h4>Install Kali</h4><ul><li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li><li><a href="install-kali-linux-macos.html">Install on macOS</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li><li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li><li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li><li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li><li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li><li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li><li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li><li><a href="kali-nethunter.html">Kali NetHunter</a></li></ul><h4>Commands and tools</h4><ul><li><a href="kali-linux-tools-list.html">Kali Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li></ul><h4>Fixes and cheat sheet</h4><ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html" class="on">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul><h4>Tool tutorials</h4><ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul></aside>
+    <article class="article" data-lesson="apt-update-errors-kali">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">7 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Kali Linux apt update Errors: Fix GPG Key, Lock and Repository Problems</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">Almost every <code>apt update</code> problem on Kali falls into six groups: an out-of-date signing key, a wrong repository line, another process holding the lock, a bad mirror cache, a network issue or a half-finished package install. Match your error message below.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Fix GPG and NO_PUBKEY signature errors with the Kali keyring</li><li>Correct the Kali repository file (old and new format)</li><li>Clear dpkg/apt locks safely</li><li>Solve 404, hash mismatch and unable to locate package</li><li>Repair broken or half-installed packages</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#table">Error message to fix</a></li><li><a href="#gpg">Fix 1: GPG error / NO_PUBKEY (Kali keyring)</a></li><li><a href="#lock">Fix 2: dpkg or apt lock</a></li><li><a href="#repo">Fix 3: check the repository entry</a></li><li><a href="#cache">Fix 4: 404, hash mismatch, stale lists</a></li><li><a href="#net">Fix 5: network and DNS</a></li><li><a href="#broken">Fix 6: broken or half-installed packages</a></li><li><a href="#habits">Good update habits</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../../images/kali/apt-update-errors-kali.png" alt="Kali Linux apt update Errors: Fix GPG Key, Lock and Repository Problems" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="table">
+<h2>Error message to fix</h2>
+<table><thead><tr><th>Error message</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>The following signatures couldn't be verified ... NO_PUBKEY</code></td><td>Old Kali signing key</td><td><a href="#gpg">Fix 1</a></td></tr><tr><td><code>Could not get lock /var/lib/dpkg/lock-frontend</code></td><td>Another apt/dpkg is running</td><td><a href="#lock">Fix 2</a></td></tr><tr><td><code>E: Unable to locate package ...</code></td><td>Repository missing/wrong or name changed</td><td><a href="#repo">Fix 3</a></td></tr><tr><td><code>404 Not Found</code> / <code>Hash Sum mismatch</code></td><td>Stale lists or mirror mid-sync</td><td><a href="#cache">Fix 4</a></td></tr><tr><td><code>Temporary failure resolving 'http.kali.org'</code></td><td>No internet or DNS</td><td><a href="#net">Fix 5</a></td></tr><tr><td><code>dpkg was interrupted</code> / <code>held broken packages</code></td><td>Unfinished install</td><td><a href="#broken">Fix 6</a></td></tr><tr><td><code>Target ... is configured multiple times</code></td><td>Duplicate repository entries</td><td><a href="#repo">Fix 3</a></td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="gpg">
+<h2>Fix 1: GPG error / NO_PUBKEY (Kali keyring)</h2>
+<p>Kali rotates its archive signing key from time to time. If your keyring file is old, <code>apt update</code> says signatures cannot be verified. The official fix is to download the current keyring. First check your connection works, then:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo wget https://archive.kali.org/archive-keyring.gpg -O /usr/share/keyrings/kali-archive-keyring.gpg
+sudo apt update</code></pre></div><p>If the error persists, look at the repository file (Fix 3). The current key details are published by the Kali team: fingerprint <code>827C 8569 F251 8CC6 77FE CA1A ED65 462E C8D5 E4C5</code> ("Kali Linux Archive Automatic Signing Key (2025)"). You can also check the official docs page on the keyring.</p><div class="callout warn"><strong>Careful</strong><p>Only download the key from <code>archive.kali.org</code> over HTTPS. Never run "fix" scripts from random forums that disable signature checking (<code>--allow-unauthenticated</code>, <code>trusted=yes</code>). That makes your system accept fake packages.</p></div>
+</section>
+      <section class="art-sec prose" id="lock">
+<h2>Fix 2: dpkg or apt lock</h2>
+<p>The message means another program (software updater, a second terminal) is using apt. Wait a few minutes first. To see who is using it:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ps aux | grep -E &quot;apt|dpkg&quot; | grep -v grep
+sudo lsof /var/lib/dpkg/lock-frontend
+# if it is a stuck updater, stop it
+sudo systemctl stop packagekit 2&gt;/dev/null
+# last resort, ONLY if no apt/dpkg process is running
+sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/cache/apt/archives/lock
+sudo dpkg --configure -a</code></pre></div>
+</section>
+      <section class="art-sec prose" id="repo">
+<h2>Fix 3: check the repository entry</h2>
+<p>Kali has one official repository. Inspect what is configured:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cat /etc/apt/sources.list
+cat /etc/apt/sources.list.d/*.sources 2&gt;/dev/null
+grep -R &quot;kali&quot; /etc/apt/sources.list.d/ 2&gt;/dev/null</code></pre></div><p>Kali 2026.2 moved to the <strong>deb822</strong> format. A correct <code>kali.sources</code> file is:</p><div class="codebox"><div class="code-head"><span>ini</span><button class="copy" type="button">Copy</button></div><pre><code>Types: deb
+URIs: http://http.kali.org/kali/
+Suites: kali-rolling
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/kali-archive-keyring.gpg</code></pre></div><p>Older systems use a one-line format in <code>/etc/apt/sources.list</code>:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>deb http://http.kali.org/kali kali-rolling main contrib non-free non-free-firmware</code></pre></div><ul><li>Keep <strong>one</strong> definition. If both formats list the same repository, you get the <em>configured multiple times</em> warning: remove the duplicate (keep a backup first: <code>sudo cp file file.bak</code>).</li><li>Only <code>kali-rolling</code> is correct. Remove Ubuntu, Debian-stable, Parrot or old <code>sana</code>/<code>moto</code> entries.</li><li>Third-party PPAs and Debian mirrors break Kali. Remove them.</li></ul><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt -y full-upgrade</code></pre></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="cache">
+<h2>Fix 4: 404, hash mismatch, stale lists</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo rm -rf /var/lib/apt/lists/*
+sudo apt clean
+sudo apt update
+# if one mirror is bad, test the main redirector again after a few minutes
+sudo apt update -o Acquire::Retries=3</code></pre></div>
+</section>
+      <section class="art-sec prose" id="net">
+<h2>Fix 5: network and DNS</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ping -c 3 8.8.8.8            # internet reachable?
+ping -c 3 http.kali.org      # DNS working?
+resolvectl status | head     # DNS servers (or: cat /etc/resolv.conf)
+# VM: switch the adapter to NAT or Bridged and renew the lease
+sudo dhclient -v eth0
+# behind a proxy? set it for apt
+echo &#x27;Acquire::http::Proxy &quot;http://proxy:8080&quot;;&#x27; | sudo tee /etc/apt/apt.conf.d/95proxy</code></pre></div>
+</section>
+      <section class="art-sec prose" id="broken">
+<h2>Fix 6: broken or half-installed packages</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo dpkg --configure -a
+sudo apt --fix-broken install
+sudo apt full-upgrade -y
+sudo apt autoremove -y
+# find what is still broken
+sudo dpkg -C
+apt list --upgradable 2&gt;/dev/null | head</code></pre></div><div class="callout tip"><strong>Tip</strong><p>Always use <code>full-upgrade</code> on Kali (rolling release) so dependency changes are applied. Do not interrupt it with Ctrl+C or by closing the VM.</p></div>
+</section>
+      <section class="art-sec prose" id="habits">
+<h2>Good update habits</h2>
+<ol><li>Take a VM snapshot before a big upgrade.</li><li>Run <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code> weekly.</li><li>Reboot after kernel updates (<code>uname -r</code> shows the running kernel).</li><li>Install Python tools with pipx, not <code>pip</code> as root (<a href="kali-linux-tools-installation.html">tools installation</a>).</li><li>Read the release notes when a new Kali version appears.</li></ol>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>How do I fix the Kali Linux GPG error NO_PUBKEY?</summary><p>Download the current keyring with <code>sudo wget https://archive.kali.org/archive-keyring.gpg -O /usr/share/keyrings/kali-archive-keyring.gpg</code> and run <code>sudo apt update</code> again.</p></details><details class="faq"><summary>Is it safe to delete the dpkg lock file?</summary><p>Only if no apt or dpkg process is running. Otherwise wait or stop the process first.</p></details><details class="faq"><summary>What is the correct Kali Linux sources.list?</summary><p>A single kali-rolling entry with main, contrib, non-free and non-free-firmware components. Newer releases use <code>/etc/apt/sources.list.d/kali.sources</code>.</p></details><details class="faq"><summary>Why does apt say unable to locate package?</summary><p>The package name may be wrong, the repository entry is missing, or the lists were not updated. Run <code>sudo apt update</code> and check <code>apt search</code>.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="kali-linux-tools-installation.html"><small>Guide</small><b>Tools Installation</b></a><a href="kali-linux-basic-commands.html"><small>Guide</small><b>Basic Commands</b></a><a href="kali-linux-not-booting-fix.html"><small>Guide</small><b>Kali Not Booting: Fixes</b></a><a href="kali-linux-introduction.html"><small>Guide</small><b>Kali Linux Introduction</b></a></div></section>
+
+      <div class="prevnext"><a href="kali-wifi-adapter-not-detected.html"><small>&larr; Previous</small><b>Wi-Fi Adapter Not Detected</b></a><a class="r" href="kali-linux-root-password.html"><small>Next &rarr;</small><b>Kali Root Password (Reset)</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux in the Cloud: AWS, Azure, VPS | HackEr404</title>
+  <meta name="description" content="Run Kali Linux on AWS, Azure or a VPS. Launch an instance, connect with SSH keys, add remote desktop, harden it, control cost and follow provider rules.">
+  <meta name="keywords" content="kali linux aws, kali linux azure, kali linux cloud, kali linux vps, kali linux remote desktop, kali ssh server, kali linux ec2, kali linux cloud pentest">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cloud.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux in the Cloud: AWS, Azure, VPS | HackEr404">
+  <meta property="og:description" content="Run Kali Linux on AWS, Azure or a VPS. Launch an instance, connect with SSH keys, add remote desktop, harden it, control cost and follow provider rules.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cloud.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux in the Cloud: AWS, Azure, VPS | HackEr404">
+  <meta name="twitter:description" content="Run Kali Linux on AWS, Azure or a VPS. Launch an instance, connect with SSH keys, add remote desktop, harden it, control cost and follow provider rules.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kali Linux in the Cloud: AWS, Azure and VPS Setup Guide", "description": "Run Kali Linux on AWS, Azure or a VPS. Launch an instance, connect with SSH keys, add remote desktop, harden it, control cost and follow provider rules.", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "image": "https://techacks404.github.io/404/images/kalicmd.jpg", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cloud.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tutorial", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Kali in the Cloud", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cloud.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I run Kali Linux on AWS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the official Kali Linux listing on the AWS Marketplace and connect with SSH using the user kali."}}, {"@type": "Question", "name": "Is it legal to pentest from a cloud server?", "acceptedAnswer": {"@type": "Answer", "text": "It is legal for systems you own or have permission to test, and you must follow the cloud provider's testing policy."}}, {"@type": "Question", "name": "How do I get a Kali desktop on a cloud server?", "acceptedAnswer": {"@type": "Answer", "text": "Install kali-desktop-xfce and xrdp, and connect through an SSH tunnel instead of exposing RDP."}}, {"@type": "Question", "name": "How do I avoid a big cloud bill?", "acceptedAnswer": {"@type": "Answer", "text": "Set budget alerts, stop instances when idle and delete disks and IPs when finished."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Linux</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-linux-cloud.png" alt="Kali Linux in the Cloud - commands and steps in Kali Linux" width="1200" height="630" decoding="async"></figure>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../hacking-tools-index.html">Tools</a> &rsaquo; <a href="kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Kali in the Cloud</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index">
+<ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul>
+<h4>Start here</h4>
+<ul>
+<li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li>
+<li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li>
+</ul>
+<h4>Install Kali</h4>
+<ul>
+<li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li>
+<li><a href="install-kali-linux-macos.html">Install on macOS</a></li>
+<li><a href="install-kali-linux-android.html">Install on Android</a></li>
+<li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+<li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li>
+<li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li>
+<li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li>
+<li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li>
+<li><a href="kali-linux-cloud.html" class="on">Kali in the Cloud</a></li>
+<li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li>
+<li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li>
+<li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li>
+<li><a href="kali-nethunter.html">Kali NetHunter</a></li>
+</ul>
+<h4>Commands and tools</h4>
+<ul>
+<li><a href="kali-linux-tools-list.html">Kali Tools List</a></li>
+<li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+<li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li>
+<li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li>
+<li><a href="kali-linux-tools-installation.html">Tools Installation</a></li>
+</ul>
+<h4>Fixes and cheat sheet</h4>
+<ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul>
+<h4>Tool tutorials</h4>
+<ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul>
+<h4>తెలుగు</h4>
+<ul><li><a href="../../te/index.html">తెలుగు ట్యుటోరియల్స్</a></li></ul>
+</aside>
+    <article class="article" data-lesson="kali-linux-cloud">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">Guide 11 of 20 &middot; 4 min read &middot; Updated Dec 2026</span>
+        <h1>Kali Linux in the Cloud: AWS, Azure and VPS Setup Guide</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">A cloud Kali instance gives you a fast, always-on pentest box with a public IP, plenty of bandwidth and a pay-as-you-go price. It is also an easy way to practise from a weak laptop or a phone. This guide explains how to launch, connect, secure and shut it down safely.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Know when cloud Kali is useful and what it costs</li><li>Launch Kali on AWS and Azure</li><li>Connect with SSH keys and a remote desktop</li><li>Harden the instance so it is not hacked</li><li>Follow cloud provider testing policies</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#why">Why Kali in the cloud?</a></li><li><a href="#providers">Where to run it</a></li><li><a href="#aws">Launch Kali on AWS (EC2)</a></li><li><a href="#azure">Launch Kali on Azure</a></li><li><a href="#tools">Install tools on a headless server</a></li><li><a href="#desktop">Add a remote desktop (optional)</a></li><li><a href="#harden">Harden the instance</a></li><li><a href="#policy">Cloud provider testing rules</a></li><li><a href="#cost">Control the cost</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <section class="art-sec prose" id="why">
+<h2>Why Kali in the cloud?</h2>
+<ul>
+<li><strong>Always on</strong>: long scans and listeners keep running when your laptop sleeps.</li>
+<li><strong>Fast network</strong>: downloads and scans run on datacentre bandwidth.</li>
+<li><strong>Public IP</strong>: useful for testing callbacks in a lab or for bug bounty recon.</li>
+<li><strong>Disposable</strong>: delete it when finished so no data is left behind.</li>
+<li><strong>Works from anywhere</strong>: even a phone with an SSH app (see <a href="install-kali-linux-android.html">Android guide</a>).</li>
+</ul>
+<div class="callout warn"><strong>Cost and risk</strong><p>Cloud machines bill by the hour and a forgotten instance keeps costing money. Set a budget alert and stop or delete instances when you finish.</p></div>
+</section>
+      <section class="art-sec prose" id="providers">
+<h2>Where to run it</h2>
+<table>
+<thead><tr><th>Provider</th><th>How</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>AWS (EC2)</td><td>Kali Linux AMI from AWS Marketplace</td><td>Default user is <code>kali</code>. Choose t3.medium or larger for a desktop</td></tr>
+<tr><td>Microsoft Azure</td><td>Kali Linux image from the Azure Marketplace</td><td>Create a VM with SSH key, size B2s or larger</td></tr>
+<tr><td>Other VPS providers</td><td>Use a Kali image if offered, or import an image / run Kali in Docker</td><td>Check the provider's custom image rules</td></tr>
+<tr><td>Your own server</td><td>Install Kali on a spare PC or Raspberry Pi and connect through VPN</td><td>No hourly cost, you control everything</td></tr>
+</tbody>
+</table>
+<p>Always use the <strong>official Kali listing</strong> published by OffSec on the marketplace. Check the publisher name before launching.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="aws">
+<h2>Launch Kali on AWS (EC2)</h2>
+<ol>
+<li>Open the AWS Console, go to <em>EC2, Launch instance</em>.</li>
+<li>Search the <strong>AWS Marketplace AMIs</strong> for <em>Kali Linux</em> and select the official one.</li>
+<li>Choose an instance type: <code>t3.medium</code> (2 vCPU, 4 GB) for command line plus light desktop.</li>
+<li>Create or select a <strong>key pair</strong>. Download the <code>.pem</code> file and keep it private.</li>
+<li>In <em>Network settings</em> create a security group that allows <strong>SSH (22) only from My IP</strong>.</li>
+<li>Set storage to 40 GB or more and launch.</li>
+</ol>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>chmod 400 my-key.pem
+ssh -i my-key.pem kali@&lt;PUBLIC_IP&gt;
+# first commands
+sudo apt update &amp;&amp; sudo apt full-upgrade -y</code></pre></div>
+</section>
+      <section class="art-sec prose" id="azure">
+<h2>Launch Kali on Azure</h2>
+<ol>
+<li>In the Azure portal choose <em>Create a resource</em> and search for <em>Kali Linux</em> (publisher OffSec).</li>
+<li>Pick a size such as <code>Standard_B2s</code>.</li>
+<li>Authentication: choose <strong>SSH public key</strong>, username <code>kali</code>.</li>
+<li>Inbound ports: allow SSH only, and limit the source to your IP in the network security group.</li>
+<li>Create the VM and connect with <code>ssh kali@&lt;IP&gt;</code>.</li>
+</ol>
+</section>
+      <section class="art-sec prose" id="tools">
+<h2>Install tools on a headless server</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-linux-headless      # command line tool set
+sudo apt install -y tmux                      # keep sessions alive</code></pre></div>
+<p>Run long jobs inside <code>tmux</code> so they continue after you disconnect:</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>tmux new -s scan
+# run your scan, press Ctrl+B then D to detach
+tmux attach -t scan</code></pre></div>
+</section>
+      <section class="art-sec prose" id="desktop">
+<h2>Add a remote desktop (optional)</h2>
+<p>Only add a GUI if you need it. The safest method is to <strong>tunnel the desktop through SSH</strong> so you never open another port to the internet.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># On the server
+sudo apt install -y kali-desktop-xfce xrdp
+sudo systemctl enable --now xrdp
+
+# On your computer: forward local port 3390 to the server's RDP port over SSH
+ssh -i my-key.pem -L 3390:localhost:3389 kali@&lt;PUBLIC_IP&gt;
+# Then connect your RDP client to localhost:3390</code></pre></div>
+<p>The same idea works for VNC. Do not expose RDP (3389) or VNC (5901) directly to the internet.</p>
+</section>
+      <section class="art-sec prose" id="harden">
+<h2>Harden the instance</h2>
+<p>Internet-facing servers are scanned within minutes. Treat the Kali box as a target.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># 1. Use key based login only
+sudo nano /etc/ssh/sshd_config
+#   PasswordAuthentication no
+#   PermitRootLogin no
+sudo systemctl restart ssh
+
+# 2. Simple firewall
+sudo apt install -y ufw
+sudo ufw default deny incoming
+sudo ufw allow from &lt;YOUR_IP&gt; to any port 22 proto tcp
+sudo ufw enable
+
+# 3. Keep it updated
+sudo apt update &amp;&amp; sudo apt full-upgrade -y</code></pre></div>
+<ul>
+<li>Use a strong passphrase on your key and never put private keys on the server.</li>
+<li>Limit the security group to your IP, and update the rule when your IP changes.</li>
+<li>Do not store client data on the instance longer than needed. Delete the instance when done.</li>
+</ul>
+</section>
+      <section class="art-sec prose" id="policy">
+<h2>Cloud provider testing rules</h2>
+<p>Cloud providers publish penetration testing policies. They usually allow testing of <strong>your own</strong> resources but forbid attacking other customers or the provider, denial of service and some network floods. Read the current policy of your provider before you scan, and never target systems you do not own. Scans from a cloud IP against a third party without permission are still illegal.</p>
+<div class="callout warn"><strong>Legal and ethical note</strong><p>Use these skills only on systems you own or have written permission to test. Unauthorised access is a crime in almost every country (for example the IT Act 2000 in India, the CFAA in the USA and the Computer Misuse Act in the UK). Practise in your own lab: a virtual machine, Metasploitable, DVWA or a legal training platform.</p></div>
+</section>
+      <section class="art-sec prose" id="cost">
+<h2>Control the cost</h2>
+<ul>
+<li>Set a <strong>budget alert</strong> in the billing console.</li>
+<li><strong>Stop</strong> the instance when idle. Stopped instances do not pay for compute but still pay for storage.</li>
+<li><strong>Delete</strong> instance, disk and public IP when the lab is over.</li>
+<li>Use the smallest instance that works. Increase only for heavy jobs.</li>
+<li>Take a snapshot or image of a configured instance so you can recreate it quickly.</li>
+</ul>
+<p>If you prefer something free and local, see <a href="kali-linux-virtual-machines.html">Virtual Machines</a> or <a href="kali-linux-containers-docker.html">Docker</a>.</p>
+</section>
+      <section class="art-sec prose faq" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Can I run Kali Linux on AWS?</summary><p>Yes. Use the official Kali Linux listing on the AWS Marketplace and connect with SSH using the user kali.</p></details>
+<details><summary>Is it legal to pentest from a cloud server?</summary><p>It is legal for systems you own or have permission to test, and you must follow the cloud provider's testing policy.</p></details>
+<details><summary>How do I get a Kali desktop on a cloud server?</summary><p>Install kali-desktop-xfce and xrdp, and connect through an SSH tunnel instead of exposing RDP.</p></details>
+<details><summary>How do I avoid a big cloud bill?</summary><p>Set budget alerts, stop instances when idle and delete disks and IPs when finished.</p></details>
+</section>
+      <section class="art-sec prose"><h2>Continue learning</h2><div class="rel">
+<a href="kali-linux-containers-docker.html"><b>Containers (Docker)</b><small>Run Kali with Docker or Podman: images, volumes, networking, headless tools and GUI notes.</small></a>
+<a href="kali-linux-virtual-machines.html"><b>Virtual Machines</b><small>VirtualBox, VMware, Hyper-V, QEMU/KVM and Vagrant: pre-built images, networking and snapshots.</small></a>
+<a href="kali-linux-tools-installation.html"><b>Tools Installation</b><small>Install tools with apt and metapackages, pipx, Go, GitHub, fix broken packages and keep Kali healthy.</small></a>
+<a href="kali-linux-intermediate-commands.html"><b>Intermediate Commands</b><small>Pipes, text processing, find, archives, ssh, systemd, networking tools, cron and shell customisation.</small></a>
+</div>
+<p>Back to the <a href="kali-linux-tut-home.html">complete Kali Linux roadmap</a> or browse all <a href="../hacking-tools-index.html">hacking tools tutorials</a>.</p></section>
+      <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      <div class="prevnext">
+        <a href="kali-linux-usb-live-persistence.html"><small>&larr; Previous</small><b>USB Live and Persistence</b></a>
+        <a class="r" href="kali-linux-containers-docker.html"><small>Next &rarr;</small><b>Containers (Docker)</b></a>
+      </div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="kali-linux-introduction.html">Introduction</a></li>
+        <li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Install Kali</h4><ul>
+        <li><a href="install-kali-linux-desktop.html">On Desktop</a></li>
+        <li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+        <li><a href="kali-linux-wsl.html">WSL on Windows</a></li>
+        <li><a href="kali-nethunter.html">NetHunter</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../hacking-tools-index.html">Hacking Tools</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Pro Commands: Scripts, nmap, hashcat | HackEr404</title>
+  <meta name="description" content="Advanced Kali commands for labs: Bash scripting, SSH tunnels, proxychains, nmap workflows, tshark, hashcat, Metasploit and searchsploit basics.">
+  <meta name="keywords" content="kali linux advanced commands, kali linux pro commands, ssh tunneling, proxychains, nmap scripts, hashcat john tutorial, msfconsole basics, tshark tcpdump, bash scripting for pentesters">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-pro-commands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Pro Commands: Scripts, nmap, hashcat | HackEr404">
+  <meta property="og:description" content="Advanced Kali commands for labs: Bash scripting, SSH tunnels, proxychains, nmap workflows, tshark, hashcat, Metasploit and searchsploit basics.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-pro-commands.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Pro Commands: Scripts, nmap, hashcat | HackEr404">
+  <meta name="twitter:description" content="Advanced Kali commands for labs: Bash scripting, SSH tunnels, proxychains, nmap workflows, tshark, hashcat, Metasploit and searchsploit basics.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kali Linux Pro Level Commands: Scripting, Tunnelling and Pentest Workflows", "description": "Advanced Kali commands for labs: Bash scripting, SSH tunnels, proxychains, nmap workflows, tshark, hashcat, Metasploit and searchsploit basics.", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "image": "https://techacks404.github.io/404/images/kalicmd.jpg", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-pro-commands.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tutorial", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Pro Level Commands", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-pro-commands.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does set -euo pipefail do?", "acceptedAnswer": {"@type": "Answer", "text": "It stops a Bash script on errors, unset variables and failed commands inside pipes."}}, {"@type": "Question", "name": "Why use nmap -sT with proxychains?", "acceptedAnswer": {"@type": "Answer", "text": "Proxies cannot forward raw SYN packets, so use the TCP connect scan."}}, {"@type": "Question", "name": "Which hashcat mode is for MD5?", "acceptedAnswer": {"@type": "Answer", "text": "Mode 0. Find other modes with hashcat --help or hashcat --example-hashes."}}, {"@type": "Question", "name": "Is it legal to crack hashes?", "acceptedAnswer": {"@type": "Answer", "text": "Cracking hashes from your own systems or training labs is fine. Cracking stolen or unauthorised hashes is illegal."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Linux</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-linux-pro-commands.png" alt="Kali Pro Level Commands - commands and steps in Kali Linux" width="1200" height="630" decoding="async"></figure>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../hacking-tools-index.html">Tools</a> &rsaquo; <a href="kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Pro Level Commands</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index">
+<ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul>
+<h4>Start here</h4>
+<ul>
+<li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li>
+<li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li>
+</ul>
+<h4>Install Kali</h4>
+<ul>
+<li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li>
+<li><a href="install-kali-linux-macos.html">Install on macOS</a></li>
+<li><a href="install-kali-linux-android.html">Install on Android</a></li>
+<li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+<li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li>
+<li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li>
+<li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li>
+<li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li>
+<li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li>
+<li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li>
+<li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li>
+<li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li>
+<li><a href="kali-nethunter.html">Kali NetHunter</a></li>
+</ul>
+<h4>Commands and tools</h4>
+<ul>
+<li><a href="kali-linux-tools-list.html">Kali Tools List</a></li>
+<li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+<li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li>
+<li><a href="kali-linux-pro-commands.html" class="on">Pro Level Commands</a></li>
+<li><a href="kali-linux-tools-installation.html">Tools Installation</a></li>
+</ul>
+<h4>Fixes and cheat sheet</h4>
+<ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul>
+<h4>Tool tutorials</h4>
+<ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul>
+<h4>తెలుగు</h4>
+<ul><li><a href="../../te/index.html">తెలుగు ట్యుటోరియల్స్</a></li></ul>
+</aside>
+    <article class="article" data-lesson="kali-linux-pro-commands">
+      <header class="art-head">
+        <span class="badge">Advanced</span><span class="step">Guide 19 of 20 &middot; 6 min read &middot; Updated Dec 2026</span>
+        <h1>Kali Linux Pro Level Commands: Scripting, Tunnelling and Pentest Workflows</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">This page is for people who know the basics and want real workflows: scripting, port forwarding, careful scanning, packet analysis, password auditing and the Metasploit framework. Everything here is meant for your own lab or authorised tests.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Write safe, reusable Bash scripts and one-liners</li><li>Use SSH tunnels and proxychains to reach lab networks</li><li>Run structured nmap scans and compare results</li><li>Capture and analyse traffic with tcpdump and tshark</li><li>Audit hashes with hashcat or john and use Metasploit and searchsploit in a lab</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#lab">Set up a safe lab first</a></li><li><a href="#bash">Bash scripting for repeatable work</a></li><li><a href="#tunnels">SSH tunnelling and proxychains</a></li><li><a href="#nmap">A structured nmap workflow</a></li><li><a href="#packets">tcpdump and tshark</a></li><li><a href="#wordlists">Wordlists</a></li><li><a href="#hashes">Hash cracking with hashcat and john (your own hashes)</a></li><li><a href="#web">Web testing tools in a lab</a></li><li><a href="#msf">Metasploit and searchsploit basics</a></li><li><a href="#debug">Debugging and inspecting programs</a></li><li><a href="#logging">Document your work</a></li><li><a href="#harden">Harden your own Kali</a></li><li><a href="#next">What next?</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <section class="art-sec prose" id="lab">
+<h2>Set up a safe lab first</h2>
+<div class="callout warn"><strong>Legal and ethical note</strong><p>Use these skills only on systems you own or have written permission to test. Unauthorised access is a crime in almost every country (for example the IT Act 2000 in India, the CFAA in the USA and the Computer Misuse Act in the UK). Practise in your own lab: a virtual machine, Metasploitable, DVWA or a legal training platform.</p></div>
+<p>You need a target you may attack. Use <strong>Metasploitable 2</strong>, <strong>DVWA</strong> or <strong>OWASP Juice Shop</strong> in an isolated host-only or NAT network (see <a href="kali-linux-virtual-machines.html">Virtual Machines</a> and <a href="kali-linux-containers-docker.html">Docker</a>). In the examples below <code>192.168.56.101</code> is the lab target and <code>192.168.56.0/24</code> is the lab network.</p>
+</section>
+      <section class="art-sec prose" id="bash">
+<h2>Bash scripting for repeatable work</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env bash
+# lab-sweep.sh - ping sweep of the lab network and save live hosts
+set -euo pipefail                 # stop on errors, unset variables and pipe failures
+
+NET="${1:?usage: $0 192.168.56}"   # first three octets, required argument
+OUT="live-hosts.txt"
+: &gt; "$OUT"
+
+for i in $(seq 1 254); do
+  ( ping -c1 -W1 "$NET.$i" &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo "$NET.$i" &gt;&gt; "$OUT" ) &amp;
+done
+wait
+echo "Found $(wc -l &lt; "$OUT") hosts"
+sort -V "$OUT"</code></pre></div>
+<ul>
+<li><code>set -euo pipefail</code> makes scripts fail loudly instead of continuing with bad data.</li>
+<li>Always quote variables: <code>"$var"</code>.</li>
+<li>Functions, loops and <code>trap 'cleanup' EXIT</code> keep scripts tidy.</li>
+<li>Run <code>shellcheck script.sh</code> (<code>sudo apt install shellcheck</code>) to find mistakes.</li>
+</ul>
+<h3>Useful one-liners</h3>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># Loop over a list of hosts
+while read -r h; do nmap -Pn -p 22,80,443 "$h" -oG - | grep open; done &lt; hosts.txt
+
+# Run many jobs in parallel (4 at a time)
+cat hosts.txt | xargs -P4 -I{} sh -c 'nmap -sT -p80,443 {} -oN scan-{}.txt'
+
+# Parse JSON from an API
+curl -s https://api.github.com/repos/torvalds/linux | jq '.stargazers_count, .license.name'</code></pre></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="tunnels">
+<h2>SSH tunnelling and proxychains</h2>
+<p>Tunnels let you reach a network through a machine that you control and are authorised to use. Use them to practise pivoting in labs.</p>
+<table>
+<thead><tr><th>Type</th><th>Command</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Local forward</td><td><code>ssh -L 8080:10.0.0.5:80 user@jump</code></td><td>Open localhost:8080 on your Kali and reach 10.0.0.5:80 through the jump host</td></tr>
+<tr><td>Remote forward</td><td><code>ssh -R 9000:localhost:22 user@server</code></td><td>Expose a local port on the server</td></tr>
+<tr><td>Dynamic SOCKS proxy</td><td><code>ssh -D 1080 -N -f user@jump</code></td><td>Make a SOCKS5 proxy at localhost:1080 for any tool</td></tr>
+<tr><td>Jump host</td><td><code>ssh -J user@jump user@inner</code></td><td>Connect to an inner host through a jump host</td></tr>
+</tbody>
+</table>
+<p><strong>proxychains</strong> forces a program through a proxy. Edit <code>/etc/proxychains4.conf</code> and set the last line to your SOCKS proxy:</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># /etc/proxychains4.conf  (last line)
+socks5 127.0.0.1 1080
+
+proxychains4 -q nmap -sT -Pn -p 22,80,443 10.0.0.5     # use -sT: connect scans work through proxies
+proxychains4 -q curl -I http://10.0.0.5</code></pre></div>
+</section>
+      <section class="art-sec prose" id="nmap">
+<h2>A structured nmap workflow</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># 1. Host discovery
+nmap -sn 192.168.56.0/24 -oA 01-discovery
+
+# 2. Fast full TCP port scan on one host
+sudo nmap -p- --min-rate 2000 -T4 192.168.56.101 -oA 02-allports
+
+# 3. Deep scan only the open ports found
+ports=$(grep -oP '\d+/open' 02-allports.gnmap | cut -d/ -f1 | paste -sd,)
+sudo nmap -sV -sC -O -p "$ports" 192.168.56.101 -oA 03-detail
+
+# 4. Run NSE scripts by category in your lab
+sudo nmap --script "default,safe" -p "$ports" 192.168.56.101
+nmap --script-help http-enum
+
+# 5. Compare two scans over time
+ndiff old.xml new.xml</code></pre></div>
+<ul>
+<li><code>-oA name</code> saves normal, XML and grepable formats at once. Always do it.</li>
+<li><code>-T4</code> is fine in a lab. Aggressive timing can crash fragile services.</li>
+<li>Scripts in the <code>vuln</code> category can be intrusive. Read them before running on anything that matters.</li>
+<li>UDP scans are slow: <code>sudo nmap -sU --top-ports 50 host</code>.</li>
+</ul>
+</section>
+      <section class="art-sec prose" id="packets">
+<h2>tcpdump and tshark</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo tcpdump -i eth0 -nn -c 100                     # first 100 packets, no name resolution
+sudo tcpdump -i eth0 'host 192.168.56.101 and port 80' -w web.pcap   # capture filter, write to file
+tcpdump -nn -r web.pcap | head                       # read a capture
+tshark -r web.pcap -Y 'http.request' -T fields -e ip.src -e http.host -e http.request.uri
+tshark -r web.pcap -q -z io,phs                      # protocol hierarchy
+tshark -r web.pcap -Y 'dns' -T fields -e dns.qry.name | sort | uniq -c | sort -nr | head</code></pre></div>
+<p>Open the same <code>.pcap</code> in Wireshark to follow a stream: right-click a packet, then <em>Follow, TCP Stream</em>. Only capture on networks that you own or are authorised to monitor.</p>
+</section>
+      <section class="art-sec prose" id="wordlists">
+<h2>Wordlists</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ls /usr/share/wordlists
+sudo gunzip /usr/share/wordlists/rockyou.txt.gz         # unpack rockyou once
+wc -l /usr/share/wordlists/rockyou.txt
+cewl https://lab.local -d 2 -m 5 -w custom.txt           # build a wordlist from your own site
+crunch 6 6 0123456789 -o pins.txt                        # all 6 digit numbers
+sudo apt install -y seclists                             # big collection in /usr/share/seclists</code></pre></div>
+</section>
+      <section class="art-sec prose" id="hashes">
+<h2>Hash cracking with hashcat and john (your own hashes)</h2>
+<p>Password auditing is legitimate when you test hashes from your own systems or training challenges.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>echo -n 'password' | md5sum                      # make a test hash
+hashid 5f4dcc3b5aa765d61d8327deb882cf99          # identify the type
+hashcat --help | grep -i ntlm                    # find the mode number
+hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt          # straight wordlist attack
+hashcat -m 0 -a 0 hash.txt rockyou.txt -r /usr/share/hashcat/rules/best64.rule   # add mutation rules
+hashcat -m 0 -a 3 hash.txt ?l?l?l?l?d?d          # mask attack: 4 letters + 2 digits
+hashcat -m 0 hash.txt --show                     # show cracked results
+
+john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+john --show hash.txt
+zip2john secret.zip &gt; zip.hash &amp;&amp; john zip.hash   # crack your own protected zip</code></pre></div>
+<p>A GPU makes hashcat many times faster. See <a href="kali-linux-bare-metal.html">Bare Metal</a> for driver setup.</p>
+</section>
+      <section class="art-sec prose" id="web">
+<h2>Web testing tools in a lab</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>gobuster dir -u http://192.168.56.101 -w /usr/share/wordlists/dirb/common.txt -x php,txt -t 30
+ffuf -u http://192.168.56.101/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,302
+nikto -h http://192.168.56.101
+sqlmap -u "http://192.168.56.101/dvwa/vulnerabilities/sqli/?id=1&amp;Submit=Submit" --cookie="PHPSESSID=...; security=low" --batch --dbs
+whatweb -a 3 http://192.168.56.101</code></pre></div>
+<p>Intercept the same requests in Burp Suite to understand what the tools send. Use only DVWA, Juice Shop or authorised targets.</p>
+</section>
+      <section class="art-sec prose" id="msf">
+<h2>Metasploit and searchsploit basics</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo msfdb init                         # set up the database (first time)
+msfconsole -q
+msf6 &gt; workspace -a lab
+msf6 &gt; db_nmap -sV 192.168.56.101       # results go into the database
+msf6 &gt; hosts
+msf6 &gt; services
+msf6 &gt; search vsftpd
+msf6 &gt; use exploit/unix/ftp/vsftpd_234_backdoor     # Metasploitable 2 classic
+msf6 exploit(...) &gt; show options
+msf6 exploit(...) &gt; set RHOSTS 192.168.56.101
+msf6 exploit(...) &gt; run
+msf6 &gt; sessions -l
+
+searchsploit apache 2.4          # offline exploit database search
+searchsploit -x 12345            # read an exploit
+searchsploit -m 12345            # copy it to the current folder</code></pre></div>
+<div class="callout note"><strong>Understand before you run</strong><p>Read the exploit or module source first. The goal is to learn why a vulnerability exists and how to fix it, not only to get a shell.</p></div>
+</section>
+      <section class="art-sec prose" id="debug">
+<h2>Debugging and inspecting programs</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>strace -f -e trace=network,file ./program     # system calls
+ltrace ./program                              # library calls
+objdump -d ./program | less                   # disassembly
+readelf -h ./program                          # ELF header
+gdb -q ./program                              # (gdb) break main ; run ; info registers
+file ./program ; checksec --file=./program    # architecture and protections</code></pre></div>
+</section>
+      <section class="art-sec prose" id="logging">
+<h2>Document your work</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>script -a session-$(date +%F).log      # record every command and output, type exit to stop
+tmux pipe-pane -o 'cat &gt;&gt; ~/tmux-$(date +%F).log'
+cherrytree                              # note-taking tool preinstalled for reports</code></pre></div>
+<p>Good notes and saved scan files are the difference between a hobby and a professional report.</p>
+</section>
+      <section class="art-sec prose" id="harden">
+<h2>Harden your own Kali</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y ufw
+sudo ufw default deny incoming &amp;&amp; sudo ufw enable
+ss -tulpn                              # make sure no unwanted listening services
+sudo systemctl disable --now apache2 postgresql   # only run them when you need them
+sudo kali-tweaks                       # review shell, hardening and mirror options</code></pre></div>
+<p>Kali is full of attack tools, so a compromised Kali is dangerous. Do not expose it to the internet without protection, and keep client data on encrypted storage (<a href="kali-linux-bare-metal.html">Bare Metal</a>).</p>
+</section>
+      <section class="art-sec prose" id="next">
+<h2>What next?</h2>
+<ul>
+<li>Practise on TryHackMe, Hack The Box and VulnHub machines, and write your own notes.</li>
+<li>Install more tools from GitHub safely: <a href="kali-linux-tools-installation.html">Tools Installation</a>.</li>
+<li>Go mobile with <a href="kali-nethunter.html">NetHunter</a> or automate your lab with <a href="kali-linux-containers-docker.html">Docker</a>.</li>
+</ul>
+</section>
+      <section class="art-sec prose faq" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>What does set -euo pipefail do?</summary><p>It stops a Bash script on errors, unset variables and failed commands inside pipes.</p></details>
+<details><summary>Why use nmap -sT with proxychains?</summary><p>Proxies cannot forward raw SYN packets, so use the TCP connect scan.</p></details>
+<details><summary>Which hashcat mode is for MD5?</summary><p>Mode 0. Find other modes with hashcat --help or hashcat --example-hashes.</p></details>
+<details><summary>Is it legal to crack hashes?</summary><p>Cracking hashes from your own systems or training labs is fine. Cracking stolen or unauthorised hashes is illegal.</p></details>
+</section>
+      <section class="art-sec prose"><h2>Continue learning</h2><div class="rel">
+<a href="kali-linux-tools-installation.html"><b>Tools Installation</b><small>Install tools with apt and metapackages, pipx, Go, GitHub, fix broken packages and keep Kali healthy.</small></a>
+<a href="kali-nethunter.html"><b>Kali NetHunter</b><small>NetHunter explained: editions, supported devices, features, installation flow, KeX and external adapters.</small></a>
+<a href="kali-linux-intermediate-commands.html"><b>Intermediate Commands</b><small>Pipes, text processing, find, archives, ssh, systemd, networking tools, cron and shell customisation.</small></a>
+<a href="kali-linux-bare-metal.html"><b>Bare Metal (Advanced)</b><small>Dedicated hardware: full disk encryption, NVIDIA GPU drivers, Wi-Fi adapters, partitions and boot repair.</small></a>
+</div>
+<p>Back to the <a href="kali-linux-tut-home.html">complete Kali Linux roadmap</a> or browse all <a href="../hacking-tools-index.html">hacking tools tutorials</a>.</p></section>
+      <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      <div class="prevnext">
+        <a href="kali-linux-intermediate-commands.html"><small>&larr; Previous</small><b>Intermediate Commands</b></a>
+        <a class="r" href="kali-linux-tools-installation.html"><small>Next &rarr;</small><b>Tools Installation</b></a>
+      </div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="kali-linux-introduction.html">Introduction</a></li>
+        <li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Install Kali</h4><ul>
+        <li><a href="install-kali-linux-desktop.html">On Desktop</a></li>
+        <li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+        <li><a href="kali-linux-wsl.html">WSL on Windows</a></li>
+        <li><a href="kali-nethunter.html">NetHunter</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../hacking-tools-index.html">Hacking Tools</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
