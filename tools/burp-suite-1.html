@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burp Suite Tutorial for Beginners: Proxy and Repeater | HackEr404</title>
+  <meta name="description" content="Burp Suite beginner guide: install on Kali, configure browser proxy and certificate, use Proxy, Repeater and Intruder concepts, scope and practise on DVWA or Juice Shop.">
+  <meta name="keywords" content="burp suite tutorial, burp suite kali, burp proxy setup, burp repeater, burp suite community, dvwa burp, web application testing beginner">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/burp-suite-1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Burp Suite Tutorial for Beginners: Proxy and Repeater | HackEr404">
+  <meta property="og:description" content="Burp Suite beginner guide: install on Kali, configure browser proxy and certificate, use Proxy, Repeater and Intruder concepts, scope and practise on DVWA or Juice Shop.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/burp-suite-1.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/burp-suite-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Burp Suite Tutorial for Beginners: Proxy and Repeater | HackEr404">
+  <meta name="twitter:description" content="Burp Suite beginner guide: install on Kali, configure browser proxy and certificate, use Proxy, Repeater and Intruder concepts, scope and practise on DVWA or Juice Shop.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/burp-suite-1.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Burp Suite Tutorial: Intercept and Analyse Web Traffic", "description": "Burp Suite beginner guide: install on Kali, configure browser proxy and certificate, use Proxy, Repeater and Intruder concepts, scope and practise on DVWA or Juice Shop.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/tools/burp-suite-1.html", "image": "https://techacks404.github.io/404/images/kali/burp-suite-1.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Burp Suite Tutorial: Intercept and Analyse Web Traffic", "item": "https://techacks404.github.io/404/tools/burp-suite-1.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Burp Suite free?", "acceptedAnswer": {"@type": "Answer", "text": "Burp Suite Community Edition is free and included in Kali. Professional adds automated scanning and more features."}}, {"@type": "Question", "name": "Why does my browser show certificate errors with Burp?", "acceptedAnswer": {"@type": "Answer", "text": "Import Burp's CA certificate into the browser, or use Burp's built-in browser."}}, {"@type": "Question", "name": "Can I use Burp on any website?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only test sites you own or are authorised to test, such as bug bounty targets within scope."}}, {"@type": "Question", "name": "Which practice apps work with Burp?", "acceptedAnswer": {"@type": "Answer", "text": "DVWA, OWASP Juice Shop, WebGoat and similar deliberately vulnerable apps."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../te/index.html">తెలుగు</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../tools/hacking-tools-index.html">Hacking Tools</a> &rsaquo; <span>Burp Suite Tutorial: Intercept and Analyse Web Traffic</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Tool tutorials"><ul><li><a href="hacking-tools-index.html">&#127968; All Hacking Tools</a></li><li><a href="kali-linux-commands/kali-linux-tut-home.html">Kali Linux Roadmap</a></li></ul><h4>Tool tutorials</h4><ul><li><a href="nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="wireshark.html">Wireshark Tutorial</a></li><li><a href="burp-suite-1.html" class="on">Burp Suite Tutorial</a></li><li><a href="sql-injection.html">SQL Injection + sqlmap</a></li></ul><h4>Kali help</h4><ul><li><a href="kali-linux-commands/kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-commands/kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-linux-commands/kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="kali-linux-commands/apt-update-errors-kali.html">apt update Errors: Fixes</a></li></ul></aside>
+    <article class="article" data-lesson="burp-suite-1">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Burp Suite Tutorial: Intercept and Analyse Web Traffic</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">Burp Suite sits between your browser and a web application so you can see, pause and modify every request. It is the core tool of web security testing. Learn it on deliberately vulnerable apps such as DVWA or OWASP Juice Shop that you run yourself.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install Burp and route your browser through it</li><li>Install Burp's CA certificate</li><li>Use Proxy history, Repeater and scope</li><li>Practise safely on your own vulnerable app</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#lab">Safe practice target</a></li><li><a href="#start">Start Burp Suite</a></li><li><a href="#proxy">Configure the proxy</a></li><li><a href="#intercept">Intercept and history</a></li><li><a href="#repeater">Repeater: replay and edit</a></li><li><a href="#scope">Scope and good habits</a></li><li><a href="#owasp">What to learn next</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/kali/burp-suite-1.png" alt="Burp Suite Tutorial: Intercept and Analyse Web Traffic" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="lab">
+<h2>Safe practice target</h2>
+<div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div><p>Run DVWA or OWASP Juice Shop in a VM or <a href="kali-linux-commands/kali-linux-containers-docker.html">Docker</a>. Example (Juice Shop):</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo docker run --rm -p 3000:3000 bkimminich/juice-shop
+# open http://127.0.0.1:3000</code></pre></div>
+</section>
+      <section class="art-sec prose" id="start">
+<h2>Start Burp Suite</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>burpsuite        # Community Edition ships with Kali
+# choose Temporary project, Use Burp defaults</code></pre></div><p>Burp needs about 2 GB RAM or more; <a href="kali-linux-commands/install-kali-linux-desktop.html">8 GB is recommended</a> for heavy use.</p>
+</section>
+      <section class="art-sec prose" id="proxy">
+<h2>Configure the proxy</h2>
+<ol><li>In Burp: <em>Proxy &gt; Proxy settings</em>: listener is <code>127.0.0.1:8080</code>.</li><li>Easiest: click <em>Open browser</em> in the Proxy tab (a built-in browser already configured).</li><li>Or set Firefox proxy to <code>127.0.0.1</code> port <code>8080</code> and browse to <code>http://burpsuite</code> to download the CA certificate; import it in Firefox certificates for HTTPS.</li></ol>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="intercept">
+<h2>Intercept and history</h2>
+<ul><li><em>Intercept on</em> pauses each request: Forward or Drop.</li><li>Turn intercept <em>off</em> and browse normally: everything appears in <em>HTTP history</em>.</li><li>Click a request to see headers, cookies and parameters.</li></ul>
+</section>
+      <section class="art-sec prose" id="repeater">
+<h2>Repeater: replay and edit</h2>
+<ol><li>Right-click a request &gt; <em>Send to Repeater</em>.</li><li>Change a parameter and click <em>Send</em>.</li><li>Compare the responses: status codes, length and body.</li></ol><p>Repeater helps you understand how an application validates input, such as a login form or an <code>id</code> parameter in your own lab.</p>
+</section>
+      <section class="art-sec prose" id="scope">
+<h2>Scope and good habits</h2>
+<ul><li>Define <em>Target &gt; Scope</em> and tick <em>Do not send out-of-scope requests</em>.</li><li>Save the project for notes and evidence.</li><li>Do not run automated scanners or Intruder against sites you do not own.</li></ul>
+</section>
+      <section class="art-sec prose" id="owasp">
+<h2>What to learn next</h2>
+<ul><li>The OWASP Top 10 categories: injection, broken access control, XSS, misconfiguration.</li><li>Read the <a href="sql-injection.html">SQL injection guide</a> and practise on DVWA.</li><li>Learn HTTP basics with Wireshark: <a href="wireshark.html">Wireshark tutorial</a>.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is Burp Suite free?</summary><p>Burp Suite Community Edition is free and included in Kali. Professional adds automated scanning and more features.</p></details><details class="faq"><summary>Why does my browser show certificate errors with Burp?</summary><p>Import Burp's CA certificate into the browser, or use Burp's built-in browser.</p></details><details class="faq"><summary>Can I use Burp on any website?</summary><p>No. Only test sites you own or are authorised to test, such as bug bounty targets within scope.</p></details><details class="faq"><summary>Which practice apps work with Burp?</summary><p>DVWA, OWASP Juice Shop, WebGoat and similar deliberately vulnerable apps.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="sql-injection.html"><small>Guide</small><b>SQL Injection + sqlmap</b></a><a href="wireshark.html"><small>Guide</small><b>Wireshark Tutorial</b></a><a href="kali-linux-commands/kali-linux-tools-list.html"><small>Guide</small><b>Kali Tools List</b></a><a href="kali-linux-commands/kali-linux-containers-docker.html"><small>Guide</small><b>Containers (Docker)</b></a></div></section>
+
+      <div class="prevnext"><a href="wireshark.html"><small>&larr; Previous</small><b>Wireshark Tutorial</b></a><a class="r" href="sql-injection.html"><small>Next &rarr;</small><b>SQL Injection + sqlmap</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

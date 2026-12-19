@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nmap Tutorial for Beginners: Scan Your Lab Network | HackEr404</title>
+  <meta name="description" content="Learn Nmap step by step: host discovery, port scanning, service versions, OS detection, NSE scripts and saving results, using your own lab network.">
+  <meta name="keywords" content="nmap tutorial, nmap commands, nmap for beginners, nmap port scan, nmap service version, nmap nse scripts, nmap cheat sheet, kali nmap">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/nmap-tutorial-1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Nmap Tutorial for Beginners: Scan Your Lab Network | HackEr404">
+  <meta property="og:description" content="Learn Nmap step by step: host discovery, port scanning, service versions, OS detection, NSE scripts and saving results, using your own lab network.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/nmap-tutorial-1.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/nmap-tutorial-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nmap Tutorial for Beginners: Scan Your Lab Network | HackEr404">
+  <meta name="twitter:description" content="Learn Nmap step by step: host discovery, port scanning, service versions, OS detection, NSE scripts and saving results, using your own lab network.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/nmap-tutorial-1.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Nmap Tutorial for Beginners: Discover Hosts, Ports and Services", "description": "Learn Nmap step by step: host discovery, port scanning, service versions, OS detection, NSE scripts and saving results, using your own lab network.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/tools/nmap-tutorial-1.html", "image": "https://techacks404.github.io/404/images/kali/nmap-tutorial-1.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Nmap Tutorial for Beginners: Discover Hosts, Ports and Services", "item": "https://techacks404.github.io/404/tools/nmap-tutorial-1.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Nmap legal?", "acceptedAnswer": {"@type": "Answer", "text": "Nmap is legal software. Scanning systems you do not own or have permission to test can be illegal."}}, {"@type": "Question", "name": "What is the best Nmap command for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "nmap -sC -sV target on your own lab target shows open ports, versions and basic script results."}}, {"@type": "Question", "name": "Why does Nmap show filtered ports?", "acceptedAnswer": {"@type": "Answer", "text": "A firewall is blocking or silently dropping the probe packets."}}, {"@type": "Question", "name": "How long does a full port scan take?", "acceptedAnswer": {"@type": "Answer", "text": "From seconds to many minutes depending on network speed and rate options."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../te/index.html">తెలుగు</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../tools/hacking-tools-index.html">Hacking Tools</a> &rsaquo; <span>Nmap Tutorial for Beginners: Discover Hosts, Ports and Services</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Tool tutorials"><ul><li><a href="hacking-tools-index.html">&#127968; All Hacking Tools</a></li><li><a href="kali-linux-commands/kali-linux-tut-home.html">Kali Linux Roadmap</a></li></ul><h4>Tool tutorials</h4><ul><li><a href="nmap-tutorial-1.html" class="on">Nmap Tutorial</a></li><li><a href="wireshark.html">Wireshark Tutorial</a></li><li><a href="burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="sql-injection.html">SQL Injection + sqlmap</a></li></ul><h4>Kali help</h4><ul><li><a href="kali-linux-commands/kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-commands/kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-linux-commands/kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="kali-linux-commands/apt-update-errors-kali.html">apt update Errors: Fixes</a></li></ul></aside>
+    <article class="article" data-lesson="nmap-tutorial-1">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Nmap Tutorial for Beginners: Discover Hosts, Ports and Services</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">Nmap (Network Mapper) answers three questions: which devices are on this network, which ports are open and which services run on them. It is the first tool every network defender and tester learns. This lesson uses only your own lab.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Understand ports, states and services</li><li>Run host discovery, port and version scans</li><li>Use NSE scripts and timing options responsibly</li><li>Save and read scan results</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#lab">Set up a safe lab</a></li><li><a href="#basics">Ports and states</a></li><li><a href="#discover">Host discovery</a></li><li><a href="#ports">Port scans</a></li><li><a href="#service">Service, version and OS detection</a></li><li><a href="#nse">Nmap Scripting Engine (NSE)</a></li><li><a href="#speed">Timing and stealth in labs</a></li><li><a href="#save">Save and read results</a></li><li><a href="#defend">Using Nmap for defence</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/kali/nmap-tutorial-1.png" alt="Nmap Tutorial for Beginners: Discover Hosts, Ports and Services" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="lab">
+<h2>Set up a safe lab</h2>
+<div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div><p>Create two virtual machines on a host-only network: Kali and a practice target such as Metasploitable or an Ubuntu VM (<a href="kali-linux-commands/kali-linux-virtual-machines.html">VM guide</a>). Find your addresses:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ip a                      # your Kali IP, e.g. 192.168.56.10
+nmap --version</code></pre></div>
+</section>
+      <section class="art-sec prose" id="basics">
+<h2>Ports and states</h2>
+<table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>open</td><td>A service is accepting connections</td></tr><tr><td>closed</td><td>Reachable, but nothing listens</td></tr><tr><td>filtered</td><td>A firewall drops or hides the probe</td></tr><tr><td>open|filtered</td><td>Nmap cannot tell (common with UDP)</td></tr></tbody></table><p>A <strong>port</strong> is a numbered door on a host (22 SSH, 80 HTTP, 443 HTTPS, 445 SMB). Nmap checks which doors answer.</p>
+</section>
+      <section class="art-sec prose" id="discover">
+<h2>Host discovery</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>nmap -sn 192.168.56.0/24          # ping scan: which hosts are up?
+nmap -sn -oG - 192.168.56.0/24 | awk &#x27;/Up$/{print $2}&#x27; &gt; live.txt
+nmap -Pn 192.168.56.101           # skip discovery (host blocks ping)</code></pre></div>
+</section>
+      <section class="art-sec prose" id="ports">
+<h2>Port scans</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>nmap 192.168.56.101               # top 1000 TCP ports
+nmap -p 22,80,443 192.168.56.101  # chosen ports
+nmap -p- 192.168.56.101           # all 65535 ports
+nmap -sS 192.168.56.101           # SYN scan (needs sudo)
+sudo nmap -sU --top-ports 50 192.168.56.101   # common UDP ports</code></pre></div><div class="callout tip"><strong>Tip</strong><p>Two-step method: a fast full-port scan first, then a detailed scan only on the ports that were open.</p></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="service">
+<h2>Service, version and OS detection</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>nmap -sV 192.168.56.101           # service versions
+sudo nmap -O 192.168.56.101       # operating system guess
+nmap -sC -sV -p 22,80 192.168.56.101   # default scripts + versions
+nmap -A 192.168.56.101            # -O -sV -sC and traceroute together</code></pre></div><p>Version information tells a defender which software needs updating.</p>
+</section>
+      <section class="art-sec prose" id="nse">
+<h2>Nmap Scripting Engine (NSE)</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ls /usr/share/nmap/scripts | head
+nmap --script-help http-enum
+nmap --script http-headers,http-title -p 80 192.168.56.101
+nmap --script safe 192.168.56.101</code></pre></div><div class="callout warn"><strong>Careful</strong><p>Some scripts are intrusive or can crash services. Read <code>--script-help</code> and run them only on your lab.</p></div>
+</section>
+      <section class="art-sec prose" id="speed">
+<h2>Timing and stealth in labs</h2>
+<table><thead><tr><th>Option</th><th>Use</th></tr></thead><tbody><tr><td><code>-T3</code></td><td>Default timing</td></tr><tr><td><code>-T4</code></td><td>Faster on reliable lab networks</td></tr><tr><td><code>--min-rate 1000</code></td><td>Send at least 1000 packets/second</td></tr><tr><td><code>-n</code></td><td>No DNS lookups (faster)</td></tr><tr><td><code>--reason</code></td><td>Show why a port has a state</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="save">
+<h2>Save and read results</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p scans
+nmap -sC -sV -oA scans/lab1 192.168.56.101   # .nmap .gnmap .xml
+grep open scans/lab1.gnmap
+xsltproc scans/lab1.xml -o scans/lab1.html   # HTML report</code></pre></div>
+</section>
+      <section class="art-sec prose" id="defend">
+<h2>Using Nmap for defence</h2>
+<ul><li>Scan your own servers regularly and compare with the list of ports you intend to expose.</li><li>Close unused services, patch versions and add firewall rules.</li><li>Use results to document your network in a spreadsheet.</li></ul><p>Next: capture the traffic Nmap creates in the <a href="wireshark.html">Wireshark tutorial</a>. Command list: <a href="kali-linux-commands/kali-linux-cheat-sheet.html">cheat sheet</a>.</p>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is Nmap legal?</summary><p>Nmap is legal software. Scanning systems you do not own or have permission to test can be illegal.</p></details><details class="faq"><summary>What is the best Nmap command for beginners?</summary><p><code>nmap -sC -sV target</code> on your own lab target shows open ports, versions and basic script results.</p></details><details class="faq"><summary>Why does Nmap show filtered ports?</summary><p>A firewall is blocking or silently dropping the probe packets.</p></details><details class="faq"><summary>How long does a full port scan take?</summary><p>From seconds to many minutes depending on network speed and rate options.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="wireshark.html"><small>Guide</small><b>Wireshark Tutorial</b></a><a href="kali-linux-commands/kali-linux-intermediate-commands.html"><small>Guide</small><b>Intermediate Commands</b></a><a href="kali-linux-commands/kali-linux-pro-commands.html"><small>Guide</small><b>Pro Level Commands</b></a><a href="kali-linux-commands/kali-linux-cheat-sheet.html"><small>Guide</small><b>Kali Linux Cheat Sheet (A-Z)</b></a></div></section>
+
+      <div class="prevnext"><a href="kali-linux-commands/kali-linux-tut-home.html"><small>&larr; Start</small><b>Kali Linux Roadmap</b></a><a class="r" href="wireshark.html"><small>Next &rarr;</small><b>Wireshark Tutorial</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

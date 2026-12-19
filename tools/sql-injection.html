@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Injection Explained: How It Works and How to Prevent It | HackEr404</title>
+  <meta name="description" content="SQL injection for beginners: what it is, types, how testers find it in a lab with DVWA and sqlmap, real impact and the fixes developers must apply (prepared statements).">
+  <meta name="keywords" content="sql injection, sql injection tutorial, sqli prevention, sqlmap tutorial, dvwa sql injection, prepared statements, owasp injection, parameterized queries">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/sql-injection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="SQL Injection Explained: How It Works and How to Prevent It | HackEr404">
+  <meta property="og:description" content="SQL injection for beginners: what it is, types, how testers find it in a lab with DVWA and sqlmap, real impact and the fixes developers must apply (prepared statements).">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/sql-injection.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/sql-injection.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL Injection Explained: How It Works and How to Prevent It | HackEr404">
+  <meta name="twitter:description" content="SQL injection for beginners: what it is, types, how testers find it in a lab with DVWA and sqlmap, real impact and the fixes developers must apply (prepared statements).">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/sql-injection.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SQL Injection Explained: How It Works and How to Prevent It", "description": "SQL injection for beginners: what it is, types, how testers find it in a lab with DVWA and sqlmap, real impact and the fixes developers must apply (prepared statements).", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/tools/sql-injection.html", "image": "https://techacks404.github.io/404/images/kali/sql-injection.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL Injection Explained: How It Works and How to Prevent It", "item": "https://techacks404.github.io/404/tools/sql-injection.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SQL injection in simple words?", "acceptedAnswer": {"@type": "Answer", "text": "Tricking an application into running database commands by hiding them in normal-looking input."}}, {"@type": "Question", "name": "Is sqlmap legal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the tool is legal. Using it against sites you do not own or have permission to test is illegal."}}, {"@type": "Question", "name": "How do developers stop SQL injection?", "acceptedAnswer": {"@type": "Answer", "text": "Use prepared statements with parameters, least-privilege database accounts and input validation."}}, {"@type": "Question", "name": "Does a WAF fully protect against SQLi?", "acceptedAnswer": {"@type": "Answer", "text": "No. A WAF helps but secure code with parameterised queries is the real fix."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../te/index.html">తెలుగు</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../tools/hacking-tools-index.html">Hacking Tools</a> &rsaquo; <span>SQL Injection Explained: How It Works and How to Prevent It</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Tool tutorials"><ul><li><a href="hacking-tools-index.html">&#127968; All Hacking Tools</a></li><li><a href="kali-linux-commands/kali-linux-tut-home.html">Kali Linux Roadmap</a></li></ul><h4>Tool tutorials</h4><ul><li><a href="nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="wireshark.html">Wireshark Tutorial</a></li><li><a href="burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="sql-injection.html" class="on">SQL Injection + sqlmap</a></li></ul><h4>Kali help</h4><ul><li><a href="kali-linux-commands/kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-commands/kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-linux-commands/kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="kali-linux-commands/apt-update-errors-kali.html">apt update Errors: Fixes</a></li></ul></aside>
+    <article class="article" data-lesson="sql-injection">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>SQL Injection Explained: How It Works and How to Prevent It</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">SQL injection (SQLi) happens when an application builds a database query by pasting user input into it. An attacker can then change the meaning of the query. It is one of the most important web vulnerabilities to understand, and also one of the easiest to prevent.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Understand why SQLi happens</li><li>Know the main SQLi types</li><li>Test a deliberately vulnerable lab app</li><li>Fix SQLi with prepared statements and defence in depth</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What is SQL injection?</a></li><li><a href="#types">Types of SQL injection</a></li><li><a href="#impact">Impact</a></li><li><a href="#lab">Practise legally: DVWA lab</a></li><li><a href="#sqlmap">sqlmap in your own lab</a></li><li><a href="#fix">How to prevent SQL injection</a></li><li><a href="#next">Next steps</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/kali/sql-injection.png" alt="SQL Injection Explained: How It Works and How to Prevent It" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What is SQL injection?</h2>
+<div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div><p>Imagine a login that runs this query by joining strings:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code># VULNERABLE example (never write code like this)
+query = &quot;SELECT * FROM users WHERE name=&#x27;&quot; + name + &quot;&#x27; AND pass=&#x27;&quot; + password + &quot;&#x27;&quot;</code></pre></div><p>Because the input becomes part of the SQL text, special characters in the input can change the logic of the query. The database cannot tell your code from the input.</p>
+</section>
+      <section class="art-sec prose" id="types">
+<h2>Types of SQL injection</h2>
+<table><thead><tr><th>Type</th><th>Idea</th></tr></thead><tbody><tr><td>In-band (error / union)</td><td>Results or errors are shown directly in the page</td></tr><tr><td>Blind (boolean)</td><td>The page behaves differently for true/false conditions</td></tr><tr><td>Blind (time-based)</td><td>The response time reveals information</td></tr><tr><td>Out-of-band</td><td>Data leaves through another channel such as DNS</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="impact">
+<h2>Impact</h2>
+<ul><li>Reading data the user should not see (customer records, password hashes).</li><li>Changing or deleting data.</li><li>Bypassing login.</li><li>In some configurations, access to the database server or further systems.</li></ul><p>This is why injection stays in the OWASP Top 10 categories year after year.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="lab">
+<h2>Practise legally: DVWA lab</h2>
+<ol><li>Install DVWA in a VM or container and set Security level to <em>Low</em> (lab only).</li><li>Open <em>SQL Injection</em> and enter a normal ID such as <code>1</code>; observe the output.</li><li>Study how the page changes with unexpected input; use the page's own source viewer to learn what the code does.</li><li>Raise the security level to see how the code gets safer.</li></ol><div class="callout note"><strong>Note</strong><p>Never test injection on a live site without written permission, even "just to check".</p></div>
+</section>
+      <section class="art-sec prose" id="sqlmap">
+<h2>sqlmap in your own lab</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sqlmap --version
+# lab target only (your DVWA); sqlmap needs the session cookie for logged-in pages
+sqlmap -u &quot;http://192.168.56.101/dvwa/vulnerabilities/sqli/?id=1&amp;Submit=Submit&quot; --cookie=&quot;PHPSESSID=...; security=low&quot; --batch --dbs
+sqlmap --help | less</code></pre></div><p>sqlmap automates detection so you can see how many pages are vulnerable. Read its output to learn which parameter and technique worked, then fix that code.</p>
+</section>
+      <section class="art-sec prose" id="fix">
+<h2>How to prevent SQL injection</h2>
+<ol><li><strong>Prepared statements (parameterised queries)</strong> for every database call.</li><li>Use an ORM or query builder correctly (never concatenate raw input).</li><li>Validate input type and length (allow-lists).</li><li>Give the database account <strong>least privilege</strong>.</li><li>Hide detailed database errors from users and log them privately.</li><li>Use a web application firewall as an extra layer, not the only layer.</li></ol><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code># SAFE: placeholders keep input as data, never as SQL
+cur.execute(&quot;SELECT * FROM users WHERE name = %s AND pass_hash = %s&quot;, (name, pass_hash))</code></pre></div><div class="codebox"><div class="code-head"><span>php</span><button class="copy" type="button">Copy</button></div><pre><code>// SAFE (PDO)
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM users WHERE name = :n&#x27;);
+$stmt-&gt;execute([&#x27;n&#x27; =&gt; $name]);</code></pre></div>
+</section>
+      <section class="art-sec prose" id="next">
+<h2>Next steps</h2>
+<ul><li>Intercept requests with <a href="burp-suite-1.html">Burp Suite</a>.</li><li>Learn the database basics: tables, SELECT, WHERE.</li><li>Join a lab platform and complete the injection rooms.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is SQL injection in simple words?</summary><p>Tricking an application into running database commands by hiding them in normal-looking input.</p></details><details class="faq"><summary>Is sqlmap legal?</summary><p>Yes, the tool is legal. Using it against sites you do not own or have permission to test is illegal.</p></details><details class="faq"><summary>How do developers stop SQL injection?</summary><p>Use prepared statements with parameters, least-privilege database accounts and input validation.</p></details><details class="faq"><summary>Does a WAF fully protect against SQLi?</summary><p>No. A WAF helps but secure code with parameterised queries is the real fix.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="burp-suite-1.html"><small>Guide</small><b>Burp Suite Tutorial</b></a><a href="nmap-tutorial-1.html"><small>Guide</small><b>Nmap Tutorial</b></a><a href="kali-linux-commands/kali-linux-tools-list.html"><small>Guide</small><b>Kali Tools List</b></a><a href="wireshark.html"><small>Guide</small><b>Wireshark Tutorial</b></a></div></section>
+
+      <div class="prevnext"><a href="burp-suite-1.html"><small>&larr; Previous</small><b>Burp Suite Tutorial</b></a><a class="r" href="kali-linux-commands/kali-linux-tut-home.html"><small>Done</small><b>Back to Roadmap</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
