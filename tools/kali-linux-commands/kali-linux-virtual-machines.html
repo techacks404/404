@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Virtual Machine: VirtualBox, VMware | HackEr404</title>
+  <meta name="description" content="Run Kali in VirtualBox, VMware, Hyper-V or KVM with pre-built images. Network modes, guest tools, snapshots, USB Wi-Fi passthrough and a safe lab.">
+  <meta name="keywords" content="kali linux virtualbox, kali linux vmware, kali linux hyper-v, kali linux kvm, kali linux virtual machine, kali pre-built vm, kali linux snapshot, kali linux lab">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-virtual-machines.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Virtual Machine: VirtualBox, VMware | HackEr404">
+  <meta property="og:description" content="Run Kali in VirtualBox, VMware, Hyper-V or KVM with pre-built images. Network modes, guest tools, snapshots, USB Wi-Fi passthrough and a safe lab.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-virtual-machines.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Virtual Machine: VirtualBox, VMware | HackEr404">
+  <meta name="twitter:description" content="Run Kali in VirtualBox, VMware, Hyper-V or KVM with pre-built images. Network modes, guest tools, snapshots, USB Wi-Fi passthrough and a safe lab.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kali Linux in a Virtual Machine: VirtualBox, VMware, Hyper-V and KVM", "description": "Run Kali in VirtualBox, VMware, Hyper-V or KVM with pre-built images. Network modes, guest tools, snapshots, USB Wi-Fi passthrough and a safe lab.", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "image": "https://techacks404.github.io/404/images/kalicmd.jpg", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-virtual-machines.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tutorial", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Virtual Machines", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-virtual-machines.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is best for Kali, VirtualBox or VMware?", "acceptedAnswer": {"@type": "Answer", "text": "Both work well. VirtualBox is free and simple. VMware often feels smoother. Use the one you already know."}}, {"@type": "Question", "name": "How much RAM should I give the Kali VM?", "acceptedAnswer": {"@type": "Answer", "text": "4 GB is a comfortable minimum for the Xfce desktop. Use 2 GB for a command-line VM."}}, {"@type": "Question", "name": "Why does my Kali VM not start?", "acceptedAnswer": {"@type": "Answer", "text": "Virtualisation is probably disabled in BIOS or another hypervisor such as Hyper-V is conflicting."}}, {"@type": "Question", "name": "What is the default login of the pre-built VM?", "acceptedAnswer": {"@type": "Answer", "text": "Username kali and password kali. Change the password immediately."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Linux</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../hacking-tools-index.html">Tools</a> &rsaquo; <a href="kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Virtual Machines</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index">
+<ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul>
+<h4>Start here</h4>
+<ul>
+<li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li>
+<li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li>
+</ul>
+<h4>Install Kali</h4>
+<ul>
+<li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li>
+<li><a href="install-kali-linux-macos.html">Install on macOS</a></li>
+<li><a href="install-kali-linux-android.html">Install on Android</a></li>
+<li><a href="kali-linux-virtual-machines.html" class="on">Virtual Machines</a></li>
+<li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li>
+<li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li>
+<li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li>
+<li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li>
+<li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li>
+<li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li>
+<li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li>
+<li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li>
+<li><a href="kali-nethunter.html">Kali NetHunter</a></li>
+</ul>
+<h4>Commands and tools</h4>
+<ul>
+<li><a href="kali-linux-tools-list.html">Kali Tools List</a></li>
+<li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+<li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li>
+<li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li>
+<li><a href="kali-linux-tools-installation.html">Tools Installation</a></li>
+</ul>
+</aside>
+    <article class="article">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">Guide 6 of 20 &middot; 5 min read &middot; Updated Dec 2026</span>
+        <h1>Kali Linux in a Virtual Machine: VirtualBox, VMware, Hyper-V and KVM</h1>
+        <p class="lead">A virtual machine is the safest and most popular way to learn Kali. You can break things, take snapshots and roll back in seconds, and your main system stays untouched. This guide covers every major hypervisor and how to build a proper network lab.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Choose between pre-built VM and installer ISO</li><li>Set up VirtualBox, VMware, Hyper-V and KVM</li><li>Pick the right network mode for labs</li><li>Install guest tools, share files and pass USB devices</li><li>Use snapshots and build a vulnerable target network</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#prebuilt-vs-iso">Pre-built image or installer ISO?</a></li><li><a href="#requirements">Host requirements</a></li><li><a href="#virtualbox">VirtualBox (free, Windows, Linux, Intel Mac)</a></li><li><a href="#vmware">VMware Workstation, Player and Fusion</a></li><li><a href="#hyperv">Hyper-V (Windows Pro, Enterprise)</a></li><li><a href="#kvm">QEMU/KVM with virt-manager (Linux host)</a></li><li><a href="#vagrant">Vagrant (repeatable labs)</a></li><li><a href="#network">Choose the right network mode</a></li><li><a href="#tools">Clipboard, shared folders and USB devices</a></li><li><a href="#snapshots">Snapshots: your safety net</a></li><li><a href="#lab">Build a small practice lab</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <section class="art-sec prose" id="prebuilt-vs-iso">
+<h2>Pre-built image or installer ISO?</h2>
+<table>
+<thead><tr><th></th><th>Pre-built VM image</th><th>Installer ISO</th></tr></thead>
+<tbody>
+<tr><td>Setup time</td><td>Minutes: extract and import</td><td>20 to 30 minutes of installation</td></tr>
+<tr><td>Guest tools</td><td>Already installed</td><td>Install yourself</td></tr>
+<tr><td>Login</td><td><code>kali</code> / <code>kali</code> (change it!)</td><td>The user you create</td></tr>
+<tr><td>Disk encryption</td><td>No</td><td>Optional</td></tr>
+<tr><td>Best for</td><td>Beginners and quick labs</td><td>Custom partitioning or encryption</td></tr>
+</tbody>
+</table>
+<p>Download from <a href="https://www.kali.org/get-kali/#kali-virtual-machines" target="_blank" rel="noopener">kali.org/get-kali</a> under <em>Virtual Machines</em>, and verify the SHA256 value as shown in <a href="install-kali-linux-desktop.html">the desktop guide</a>. Pre-built images are packed as <code>.7z</code>, so you need 7-Zip.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># Linux
+sudo apt install -y p7zip-full
+7z x kali-linux-*-virtualbox-amd64.7z</code></pre></div>
+</section>
+      <section class="art-sec prose" id="requirements">
+<h2>Host requirements</h2>
+<ul>
+<li>64-bit CPU with <strong>virtualisation enabled in firmware</strong> (Intel VT-x or AMD-V, often called SVM). If the VM refuses to start, enable it in BIOS/UEFI.</li>
+<li>At least <strong>8 GB host RAM</strong>, so the VM can use 4 GB comfortably.</li>
+<li>40 GB of free disk space for the VM.</li>
+<li>On Windows, turn off conflicting features only if your hypervisor needs it (see Hyper-V note below).</li>
+</ul>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="virtualbox">
+<h2>VirtualBox (free, Windows, Linux, Intel Mac)</h2>
+<ol>
+<li>Install VirtualBox and its Extension Pack from virtualbox.org.</li>
+<li>Extract the pre-built <code>kali-linux-*-virtualbox-amd64.7z</code>.</li>
+<li>Open VirtualBox, choose <em>Machine, Add</em> and select the <code>.vbox</code> file.</li>
+<li>Open <em>Settings</em> and set <strong>System: 4096 MB RAM, 2 or more CPUs</strong>, <strong>Display: 128 MB video memory</strong> and enable 3D acceleration only if the screen glitches.</li>
+<li>Start the VM and log in with <code>kali</code> / <code>kali</code>, then run <code>passwd</code>.</li>
+</ol>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># Command line alternative
+VBoxManage import kali-linux.ova
+VBoxManage list vms
+VBoxManage startvm "Kali" --type headless</code></pre></div>
+<p>If you install from the ISO, install the guest additions packages afterwards:</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt install -y virtualbox-guest-x11 virtualbox-guest-utils
+sudo reboot</code></pre></div>
+</section>
+      <section class="art-sec prose" id="vmware">
+<h2>VMware Workstation, Player and Fusion</h2>
+<ol>
+<li>Extract the <code>kali-linux-*-vmware-amd64.7z</code> image.</li>
+<li>Open the <code>.vmx</code> file with VMware. Choose <em>I copied it</em> if asked.</li>
+<li>Edit the VM settings: memory 4 GB, 2 processors, network adapter NAT.</li>
+</ol>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt install -y open-vm-tools open-vm-tools-desktop
+sudo reboot</code></pre></div>
+<p>Guest tools give you clipboard sharing, drag and drop, automatic screen resize and shared folders.</p>
+</section>
+      <section class="art-sec prose" id="hyperv">
+<h2>Hyper-V (Windows Pro, Enterprise)</h2>
+<ol>
+<li>Enable Hyper-V: <code>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</code> (PowerShell as administrator) and reboot.</li>
+<li>Download the Hyper-V pre-built image from the Kali site or create a <strong>Generation 2</strong> VM with the installer ISO.</li>
+<li>For Generation 2 VMs, in <em>Security</em> turn off Secure Boot or choose the Microsoft UEFI Certificate Authority template.</li>
+<li>Use <em>Enhanced Session Mode</em> for clipboard and resizing:</li>
+</ol>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y xrdp
+sudo systemctl enable --now xrdp
+# Kali also ships a helper: run  sudo kali-tweaks  and check the virtualization / hypervisor options</code></pre></div>
+<div class="callout note"><strong>Hyper-V and other hypervisors</strong><p>Hyper-V can conflict with VirtualBox and older VMware versions because it takes over virtualisation. Modern versions cooperate but run slower. Use one hypervisor if you can.</p></div>
+</section>
+      <section class="art-sec prose" id="kvm">
+<h2>QEMU/KVM with virt-manager (Linux host)</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y qemu-system-x86 libvirt-daemon-system virt-manager
+sudo usermod -aG libvirt $USER   # log out and in again
+# Download the pre-built qemu image and run
+7z x kali-linux-*-qemu-amd64.7z
+virt-manager</code></pre></div>
+<p>In virt-manager choose <em>Import existing disk image</em>, point to the <code>.qcow2</code> file, set 4096 MB RAM and 2 CPUs and select the <em>Debian 12/12+</em> OS profile. Use the <strong>virtio</strong> disk and network models for speed, and install <code>spice-vdagent</code> in the guest for clipboard.</p>
+</section>
+      <section class="art-sec prose" id="vagrant">
+<h2>Vagrant (repeatable labs)</h2>
+<p>Kali publishes Vagrant boxes. They are perfect when you want to destroy and recreate a lab quickly.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>vagrant init kalilinux/rolling
+vagrant up
+vagrant ssh
+vagrant destroy -f</code></pre></div>
+</section>
+      <section class="art-sec prose" id="network">
+<h2>Choose the right network mode</h2>
+<table>
+<thead><tr><th>Mode</th><th>VM can reach internet</th><th>Reachable from other devices</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>NAT</td><td>Yes</td><td>No</td><td>Safe default, updates and downloads</td></tr>
+<tr><td>NAT Network</td><td>Yes</td><td>Only other VMs on the same NAT network</td><td>Attacker VM + vulnerable VMs together</td></tr>
+<tr><td>Bridged</td><td>Yes</td><td>Yes, appears on your LAN</td><td>Scanning real lab devices you own</td></tr>
+<tr><td>Host-only</td><td>No</td><td>Host and other VMs only</td><td>Isolated lab with no internet</td></tr>
+<tr><td>Internal network</td><td>No</td><td>Only VMs on the same name</td><td>Completely separate lab</td></tr>
+</tbody>
+</table>
+<div class="callout warn"><strong>Do not scan by accident</strong><p>In bridged mode your scans reach everything on your real network. Use NAT Network or Host-only for practice so you never touch devices that you do not own.</p></div>
+</section>
+      <section class="art-sec prose" id="tools">
+<h2>Clipboard, shared folders and USB devices</h2>
+<ul>
+<li><strong>Shared folders:</strong> add a folder in VM settings. VirtualBox mounts under <code>/media/sf_name</code> and needs the user in the <code>vboxsf</code> group: <code>sudo usermod -aG vboxsf $USER</code>.</li>
+<li><strong>USB Wi-Fi adapter:</strong> attach it through <em>Devices, USB</em> (VirtualBox needs the Extension Pack for USB 2/3). Many adapters support monitor mode only with the right driver, see <a href="kali-linux-bare-metal.html">Bare Metal</a>.</li>
+<li><strong>Time and keyboard:</strong> set the keyboard layout with <code>sudo dpkg-reconfigure keyboard-configuration</code>.</li>
+</ul>
+</section>
+      <section class="art-sec prose" id="snapshots">
+<h2>Snapshots: your safety net</h2>
+<p>A snapshot saves the exact state of the disk and memory. Take one after the first update, one before installing a large tool set and one before every risky experiment.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>VBoxManage snapshot "Kali" take "clean-updated"
+VBoxManage snapshot "Kali" restore "clean-updated"
+VBoxManage snapshot "Kali" list</code></pre></div>
+<p>Snapshots are not backups. Export the VM to <code>.ova</code> for real backups.</p>
+</section>
+      <section class="art-sec prose" id="lab">
+<h2>Build a small practice lab</h2>
+<p>A good beginner layout has one Kali attacker and two or three deliberately vulnerable machines on an isolated network:</p>
+<ul>
+<li><strong>Metasploitable 2</strong>: classic vulnerable Linux machine (Host-only or NAT Network).</li>
+<li><strong>DVWA</strong> or <strong>OWASP Juice Shop</strong>: vulnerable web apps, easy to run in Docker (see <a href="kali-linux-containers-docker.html">Docker guide</a>).</li>
+<li><strong>VulnHub machines</strong>: free downloadable VMs for CTF practice.</li>
+<li>A Windows evaluation VM from Microsoft for Active Directory practice.</li>
+</ul>
+<p>After the VM runs, continue with <a href="kali-linux-basic-commands.html">Basic Commands</a>.</p>
+<div class="callout warn"><strong>Legal and ethical note</strong><p>Use these skills only on systems you own or have written permission to test. Unauthorised access is a crime in almost every country (for example the IT Act 2000 in India, the CFAA in the USA and the Computer Misuse Act in the UK). Practise in your own lab: a virtual machine, Metasploitable, DVWA or a legal training platform.</p></div>
+</section>
+      <section class="art-sec prose faq" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Which is best for Kali, VirtualBox or VMware?</summary><p>Both work well. VirtualBox is free and simple. VMware often feels smoother. Use the one you already know.</p></details>
+<details><summary>How much RAM should I give the Kali VM?</summary><p>4 GB is a comfortable minimum for the Xfce desktop. Use 2 GB for a command-line VM.</p></details>
+<details><summary>Why does my Kali VM not start?</summary><p>Virtualisation is probably disabled in BIOS or another hypervisor such as Hyper-V is conflicting.</p></details>
+<details><summary>What is the default login of the pre-built VM?</summary><p>Username kali and password kali. Change the password immediately.</p></details>
+</section>
+      <section class="art-sec prose"><h2>Continue learning</h2><div class="rel">
+<a href="install-kali-linux-desktop.html"><b>Install on Desktop / PC</b><small>Step by step installation on a PC or laptop: download, verify, USB, BIOS, installer and first setup.</small></a>
+<a href="kali-linux-wsl.html"><b>Kali on WSL (Windows)</b><small>Install Kali in Windows Subsystem for Linux 2 with one command, then set up tools, systemd and backups.</small></a>
+<a href="kali-linux-containers-docker.html"><b>Containers (Docker)</b><small>Run Kali with Docker or Podman: images, volumes, networking, headless tools and GUI notes.</small></a>
+<a href="kali-linux-basic-commands.html"><b>Basic Commands</b><small>Navigation, files, permissions, processes, packages and networking commands for absolute beginners.</small></a>
+</div>
+<p>Back to the <a href="kali-linux-tut-home.html">complete Kali Linux roadmap</a> or browse all <a href="../hacking-tools-index.html">hacking tools tutorials</a>.</p></section>
+      <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      <div class="prevnext">
+        <a href="install-kali-linux-android.html"><small>&larr; Previous</small><b>Install on Android</b></a>
+        <a class="r" href="kali-linux-wsl.html"><small>Next &rarr;</small><b>Kali on WSL (Windows)</b></a>
+      </div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="kali-linux-introduction.html">Introduction</a></li>
+        <li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Install Kali</h4><ul>
+        <li><a href="install-kali-linux-desktop.html">On Desktop</a></li>
+        <li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+        <li><a href="kali-linux-wsl.html">WSL on Windows</a></li>
+        <li><a href="kali-nethunter.html">NetHunter</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../hacking-tools-index.html">Hacking Tools</a></li>
+        <li><a href="../../about.html">About Us</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
