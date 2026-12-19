@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techacks404.github.io/404/sitemap.xml
