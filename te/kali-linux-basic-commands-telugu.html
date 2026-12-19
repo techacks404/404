@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux బేసిక్ కమాండ్స్ తెలుగులో (ఉదాహరణలతో) | HackEr404</title>
+  <meta name="description" content="Kali Linux / Linux బేసిక్ కమాండ్స్ తెలుగులో: ls, cd, pwd, mkdir, cp, rm, cat, chmod, sudo, apt, ip a, ping. ఉదాహరణలతో బిగినర్స్ గైడ్.">
+  <meta name="keywords" content="kali linux commands telugu, linux commands telugu, basic linux commands in telugu, ls cd pwd telugu, kali terminal commands telugu, hacker404">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/te/kali-linux-basic-commands-telugu.html">
+  <link rel="alternate" hreflang="en" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux బేసిక్ కమాండ్స్ తెలుగులో (ఉదాహరణలతో) | HackEr404">
+  <meta property="og:description" content="Kali Linux / Linux బేసిక్ కమాండ్స్ తెలుగులో: ls, cd, pwd, mkdir, cp, rm, cat, chmod, sudo, apt, ip a, ping. ఉదాహరణలతో బిగినర్స్ గైడ్.">
+  <meta property="og:url" content="https://techacks404.github.io/404/te/kali-linux-basic-commands-telugu.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/kali-linux-basic-commands.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux బేసిక్ కమాండ్స్ తెలుగులో (ఉదాహరణలతో) | HackEr404">
+  <meta name="twitter:description" content="Kali Linux / Linux బేసిక్ కమాండ్స్ తెలుగులో: ls, cd, pwd, mkdir, cp, rm, cat, chmod, sudo, apt, ip a, ping. ఉదాహరణలతో బిగినర్స్ గైడ్.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/kali-linux-basic-commands.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Basic Commands తెలుగులో", "description": "Kali Linux / Linux బేసిక్ కమాండ్స్ తెలుగులో: ls, cd, pwd, mkdir, cp, rm, cat, chmod, sudo, apt, ip a, ping. ఉదాహరణలతో బిగినర్స్ గైడ్.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "te", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/te/kali-linux-basic-commands-telugu.html", "image": "https://techacks404.github.io/404/images/kali/kali-linux-basic-commands.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "తెలుగు", "item": "https://techacks404.github.io/404/te/index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Basic Commands తెలుగులో", "item": "https://techacks404.github.io/404/te/kali-linux-basic-commands-telugu.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Linux కమాండ్స్ త్వరగా ఎలా నేర్చుకోవాలి?", "acceptedAnswer": {"@type": "Answer", "text": "రోజూ 30 నిమిషాలు VM లో ప్రాక్టీస్ చేయండి, man పేజీలు చదవండి, Cheat sheet దగ్గర పెట్టుకోండి."}}, {"@type": "Question", "name": "sudo అంటే ఏమిటి?", "acceptedAnswer": {"@type": "Answer", "text": "ఒక్క కమాండ్ ని root (admin) అనుమతితో రన్ చేయడం."}}, {"@type": "Question", "name": "ls -la లో 'a' అంటే?", "acceptedAnswer": {"@type": "Answer", "text": "దాచిన (hidden) ఫైళ్లు కూడా చూపించు అని అర్థం."}}, {"@type": "Question", "name": "తర్వాత ఏం నేర్చుకోవాలి?", "acceptedAnswer": {"@type": "Answer", "text": "Intermediate మరియు Pro కమాండ్స్ (English పేజీలు) మరియు టూల్స్ లిస్ట్."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../te/index.html">తెలుగు</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../te/index.html">తెలుగు</a> &rsaquo; <span>Kali Linux Basic Commands తెలుగులో</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Telugu tutorials"><h4>తెలుగు ట్యుటోరియల్స్</h4><ul><li><a href="index.html">తెలుగు హోమ్</a></li><li><a href="kali-linux-telugu-intro.html">Kali Linux అంటే ఏమిటి?</a></li><li><a href="install-kali-linux-telugu.html">Kali Linux ఇన్‌స్టాల్ ఎలా?</a></li><li><a href="kali-linux-basic-commands-telugu.html" class="on">Basic Commands తెలుగులో</a></li></ul><h4>English guides</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li></ul></aside>
+    <article class="article" data-lesson="kali-linux-basic-commands-telugu">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">8 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Kali Linux Basic Commands తెలుగులో</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">Linux కమాండ్స్ నేర్చుకోవడం సైబర్ సెక్యూరిటీ లో మొదటి మెట్టు. ఇక్కడ ముఖ్యమైన కమాండ్స్ సరళమైన తెలుగు వివరణతో, నేరుగా కాపీ చేసి ప్రయత్నించగల ఉదాహరణలతో ఇచ్చాను.</p>
+        <div class="outcomes"><h3>ఈ పేజీలో నేర్చుకునేవి</h3><ul><li>ఫైళ్లు, ఫోల్డర్లలో తిరగడం</li><li>ఫైళ్లు తయారు చేయడం, కాపీ, డిలీట్</li><li>permissions మరియు sudo</li><li>apt తో ప్యాకేజీలు, నెట్‌వర్క్ చెకింగ్</li></ul></div>
+        <details class="toc" open><summary>విషయ సూచిక</summary><ol><li><a href="#nav">ఫోల్డర్లలో తిరగడం</a></li><li><a href="#files">ఫైళ్లు మరియు ఫోల్డర్లు</a></li><li><a href="#read">ఫైల్ చదవడం మరియు వెతకడం</a></li><li><a href="#perm">Permissions మరియు sudo</a></li><li><a href="#apt">ప్యాకేజీలు (apt)</a></li><li><a href="#net">నెట్‌వర్క్ బేసిక్స్</a></li><li><a href="#practice">ప్రాక్టీస్ టాస్క్‌లు</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/kali/kali-linux-basic-commands.png" alt="Kali Linux బేసిక్ కమాండ్స్ - తెలుగు చీట్ షీట్" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="nav">
+<h2>ఫోల్డర్లలో తిరగడం</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pwd            # ఇప్పుడు ఏ ఫోల్డర్ లో ఉన్నాం
+ls             # ఫైళ్ల జాబితా
+ls -la         # దాచిన ఫైళ్లతో పూర్తి వివరాలు
+cd /etc        # /etc ఫోల్డర్ కి వెళ్లు
+cd ~           # హోమ్ ఫోల్డర్ కి
+cd ..          # ఒక స్థాయి పైకి</code></pre></div>
+</section>
+      <section class="art-sec prose" id="files">
+<h2>ఫైళ్లు మరియు ఫోల్డర్లు</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir lab               # కొత్త ఫోల్డర్
+touch lab/a.txt         # ఖాళీ ఫైల్
+cp lab/a.txt lab/b.txt  # కాపీ
+mv lab/b.txt lab/c.txt  # పేరు మార్చు / తరలించు
+rm lab/c.txt            # ఫైల్ డిలీట్ (Recycle bin ఉండదు!)
+rm -r lab               # ఫోల్డర్ డిలీట్</code></pre></div><div class="callout warn"><strong>జాగ్రత్త</strong><p><code>rm</code> తో డిలీట్ చేసినవి తిరిగి రావు. <code>rm -rf /</code> లాంటివి ఎప్పుడూ రన్ చేయవద్దు.</p></div>
+</section>
+      <section class="art-sec prose" id="read">
+<h2>ఫైల్ చదవడం మరియు వెతకడం</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cat file.txt             # మొత్తం చూపించు
+less file.txt            # స్క్రోల్ చేస్తూ చూడు (q తో బయటకు)
+head -n 10 file.txt      # మొదటి 10 లైన్లు
+tail -n 10 file.txt      # చివరి 10 లైన్లు
+grep &quot;root&quot; /etc/passwd  # టెక్స్ట్ వెతుకు
+find ~ -name &quot;*.txt&quot;     # ఫైళ్లు వెతుకు</code></pre></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="perm">
+<h2>Permissions మరియు sudo</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>whoami            # ఎవరిగా లాగిన్ అయ్యాం
+id                # యూజర్, గ్రూప్స్
+chmod +x run.sh   # ఎగ్జిక్యూట్ అనుమతి
+sudo apt update   # root అనుమతితో కమాండ్ రన్</code></pre></div><p><code>sudo</code> మీ స్వంత పాస్‌వర్డ్ అడుగుతుంది (root పాస్‌వర్డ్ కాదు). వివరాలు: <a href="../tools/kali-linux-commands/kali-linux-root-password.html">Kali root password (English)</a>.</p>
+</section>
+      <section class="art-sec prose" id="apt">
+<h2>ప్యాకేజీలు (apt)</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update                 # లిస్ట్ రిఫ్రెష్
+sudo apt full-upgrade -y        # అన్నీ అప్‌గ్రేడ్
+sudo apt install -y tree        # ఇన్‌స్టాల్
+apt search wireshark            # వెతుకు</code></pre></div>
+</section>
+      <section class="art-sec prose" id="net">
+<h2>నెట్‌వర్క్ బేసిక్స్</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ip a                    # మీ IP అడ్రస్
+ping -c 4 8.8.8.8       # ఇంటర్నెట్ ఉందా?
+ping -c 4 kali.org      # DNS పనిచేస్తోందా?
+ss -tulpn               # ఏ పోర్టులు వింటున్నాయి</code></pre></div><p>ల్యాబ్ లో Nmap స్కాన్ నేర్చుకోవడానికి: <a href="../tools/nmap-tutorial-1.html">Nmap Tutorial (English)</a>.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>ప్రాక్టీస్ టాస్క్‌లు</h2>
+<ol><li><code>~/lab/day1</code> ఫోల్డర్ తయారు చేసి 3 ఫైళ్లు వేయండి.</li><li>మీ IP అడ్రస్ <code>ip a</code> తో కనుక్కోండి.</li><li><code>grep</code> తో /etc/passwd లో మీ యూజర్ పేరు వెతకండి.</li><li>పూర్తి లిస్ట్ కోసం: <a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li></ol>
+</section>
+      <section class="art-sec prose" id="faq"><h2>తరచుగా అడిగే ప్రశ్నలు</h2><details class="faq"><summary>Linux కమాండ్స్ త్వరగా ఎలా నేర్చుకోవాలి?</summary><p>రోజూ 30 నిమిషాలు VM లో ప్రాక్టీస్ చేయండి, man పేజీలు చదవండి, Cheat sheet దగ్గర పెట్టుకోండి.</p></details><details class="faq"><summary>sudo అంటే ఏమిటి?</summary><p>ఒక్క కమాండ్ ని root (admin) అనుమతితో రన్ చేయడం.</p></details><details class="faq"><summary>ls -la లో 'a' అంటే?</summary><p>దాచిన (hidden) ఫైళ్లు కూడా చూపించు అని అర్థం.</p></details><details class="faq"><summary>తర్వాత ఏం నేర్చుకోవాలి?</summary><p>Intermediate మరియు Pro కమాండ్స్ (English పేజీలు) మరియు టూల్స్ లిస్ట్.</p></details></section>
+      <section class="art-sec" id="related"><h2>సంబంధిత గైడ్‌లు</h2><div class="related-grid"><a href="kali-linux-telugu-intro.html"><small>Guide</small><b>Kali Linux అంటే ఏమిటి?</b></a><a href="install-kali-linux-telugu.html"><small>Guide</small><b>Kali Linux ఇన్‌స్టాల్ ఎలా?</b></a><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html"><small>Guide</small><b>Basic Commands</b></a><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html"><small>Guide</small><b>Kali Linux Cheat Sheet (A-Z)</b></a></div></section>
+
+      <div class="prevnext"><a href="install-kali-linux-telugu.html"><small>&larr; Previous</small><b>Kali Linux ఇన్‌స్టాల్ ఎలా?</b></a><a class="r" href="../tools/kali-linux-commands/kali-linux-tut-home.html"><small>Done</small><b>Back to Roadmap</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
