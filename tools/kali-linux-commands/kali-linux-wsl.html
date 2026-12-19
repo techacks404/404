@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux on Windows (WSL) | HackEr404</title>
+  <meta name="description" content="Install Kali inside Windows with WSL 2, update it and manage it from PowerShell.">
+  <meta name="keywords" content="kali linux wsl, install kali linux on windows, wsl 2 kali, kali linux windows 10 11, wsl install kali-linux">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-wsl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux on Windows (WSL) | HackEr404">
+  <meta property="og:description" content="Install Kali inside Windows with WSL 2, update it and manage it from PowerShell.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-wsl.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux on Windows (WSL) | HackEr404">
+  <meta name="twitter:description" content="Install Kali inside Windows with WSL 2, update it and manage it from PowerShell.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux on Windows (WSL)", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-wsl.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux on Windows (WSL)", "description": "Install Kali inside Windows with WSL 2, update it and manage it from PowerShell.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-wsl.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is WSL Kali the same as full Kali?", "acceptedAnswer": {"@type": "Answer", "text": "It is the same Debian-based userland and tools, but it runs inside Windows without direct hardware access, so a few features (like Wi-Fi monitor mode) are limited."}}, {"@type": "Question", "name": "How do I open Kali in WSL?", "acceptedAnswer": {"@type": "Answer", "text": "Run kali in Start or use wsl -d kali-linux in PowerShell."}}, {"@type": "Question", "name": "How do I uninstall Kali from WSL?", "acceptedAnswer": {"@type": "Answer", "text": "Run wsl --unregister kali-linux. This deletes all data in that distro, so export it first if needed."}}, {"@type": "Question", "name": "Can I get a GUI in WSL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Win-KeX or WSLg. See the Win-KeX lesson."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>WSL</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a class="on" href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Beginner</span><span class="step">Lesson 7 of 20 · Windows</span>
+  <h1>🪟 Kali Linux on Windows (WSL)</h1><p class="lead">Windows Subsystem for Linux (WSL) lets you run Kali inside Windows without a virtual machine window or dual boot. This lesson shows the one-line install, how to update and manage Kali with PowerShell, what WSL is good for and where it is limited, and how to continue to a full desktop with Win-KeX.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Requirements and the one-line install command</li><li>Manual install and the Microsoft Store method</li><li>Run, update, export and remove Kali from PowerShell</li><li>What works well in WSL and what does not</li><li>Next step: graphical desktop with Win-KeX</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#what">What is WSL?</a></li><li><a href="#install">Install Kali in WSL</a></li><li><a href="#manage">Daily management commands</a></li><li><a href="#first">First steps inside Kali (WSL)</a></li><li><a href="#gui">Want a desktop? Use Win-KeX</a></li><li><a href="#limits">Limits and security notes</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="what"><h2>What is WSL?</h2><p>WSL runs a real Linux environment on Windows. <strong>WSL 2</strong> uses a lightweight virtual machine and a real Linux kernel, so most Kali command-line tools run fine. It is ideal when you mostly want a Kali terminal beside your Windows apps.</p><ul><li>Needs Windows 10 build 19041+ or Windows 11.</li><li>Virtualization must be enabled in firmware.</li><li>Great for: Nmap, SQLmap, Gobuster, Python tools, scripting, learning Linux.</li><li>Not ideal for: Wi-Fi monitor mode, raw hardware access, USB attack hardware (use a VM or bare metal, see <a href="kali-linux-virtual-machines.html">Virtual Machines</a>).</li></ul></section>
+<section class="art-sec" id="install"><h2>Install Kali in WSL</h2><p>Open <strong>PowerShell as Administrator</strong> and run one of these (the second one is the shorter form):</p><div class="codebox"><div class="code-head"><span>powershell</span><button class="copy" type="button">Copy</button></div><pre><code>wsl --install --distribution kali-linux
+# or
+wsl --install kali-linux</code></pre></div><p>Restart if asked. On first launch Kali asks you to create a username and password. Start it any time with <code>kali</code> from the Start menu, or:</p><div class="codebox"><div class="code-head"><span>powershell</span><button class="copy" type="button">Copy</button></div><pre><code>wsl -d kali-linux</code></pre></div><h3>Manual way (if the one-liner fails)</h3><div class="codebox"><div class="code-head"><span>powershell</span><button class="copy" type="button">Copy</button></div><pre><code>dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+# restart Windows, then:
+wsl --set-default-version 2
+# install Kali from the Microsoft Store, or:
+wsl --install -d kali-linux</code></pre></div><p>If you need the WSL 2 kernel package manually, Microsoft provides it at <code>aka.ms/wsl2kernel</code>.</p></section>
+<section class="art-sec" id="manage"><h2>Daily management commands</h2><table><thead><tr><th>Command (PowerShell)</th><th>What it does</th></tr></thead><tbody><tr><td><code>wsl --status</code></td><td>Shows default distro and WSL version</td></tr><tr><td><code>wsl --version</code></td><td>Shows WSL component versions</td></tr><tr><td><code>wsl --update</code></td><td>Updates the WSL kernel and components</td></tr><tr><td><code>wsl --list --verbose</code></td><td>Lists installed distros, state and WSL version</td></tr><tr><td><code>wsl --set-version kali-linux 2</code></td><td>Convert a distro to WSL 2</td></tr><tr><td><code>wsl --shutdown</code></td><td>Stops all running distros</td></tr><tr><td><code>wsl --unregister kali-linux</code></td><td><strong>Deletes</strong> Kali and all its data. Export first if you care.</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>powershell</span><button class="copy" type="button">Copy</button></div><pre><code>wsl --export kali-linux C:\backup\kali.tar     # backup
+wsl --import kali-lab C:\wsl\kali-lab C:\backup\kali.tar   # restore as a new distro</code></pre></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="first"><h2>First steps inside Kali (WSL)</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt -y full-upgrade
+sudo apt install -y kali-linux-headless    # command-line tool set, no desktop
+nmap --version
+ls /mnt/c/Users                            # your Windows drives are under /mnt</code></pre></div><p>Install only what you need; the full default set is large. Options and package groups are explained in <a href="kali-linux-tools-installation.html">Tools Installation</a>.</p><div class="callout tip"><strong>💡 Tip</strong><p>Keep project files inside the Linux filesystem (<code>~/work</code>) for speed. Files under <code>/mnt/c</code> are slower.</p></div></section>
+<section class="art-sec" id="gui"><h2>Want a desktop? Use Win-KeX</h2><p>Kali in WSL starts as a terminal. To get the full Kali desktop, install <strong>Win-KeX</strong>:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt install -y kali-win-kex
+kex --win -s</code></pre></div><p>Complete guide, all three modes and troubleshooting: <a href="kali-win-kex.html">Win-KeX</a>.</p></section>
+<section class="art-sec" id="limits"><h2>Limits and security notes</h2><ul><li>Network scanning from WSL uses the Windows network stack; behaviour can differ from a real Kali machine.</li><li>Some tools that need special kernel modules or hardware (Wi-Fi injection, some USB tools) are not practical.</li><li>Service and init details (systemd) depend on your WSL version and configuration. Check Microsoft's WSL documentation for your build.</li><li>Windows Defender may flag some security tools. Only exclude folders you control and understand.</li></ul><div class="callout warn"><strong>⚠️ Careful</strong><p>Use Kali only on systems you own or have <strong>written permission</strong> to test. Practice in your own lab (virtual machines, Metasploitable, DVWA, Hack The Box / TryHackMe style labs). Unauthorised access is illegal. This page is for education.</p></div><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Install Kali with <code>wsl --install -d kali-linux</code>.</li><li>Update it and install <code>kali-linux-headless</code>.</li><li>Export a backup with <code>wsl --export</code>.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is WSL Kali the same as full Kali?</summary><p>It is the same Debian-based userland and tools, but it runs inside Windows without direct hardware access, so a few features (like Wi-Fi monitor mode) are limited.</p></details><details class="faq"><summary>How do I open Kali in WSL?</summary><p>Run <code>kali</code> in Start or use <code>wsl -d kali-linux</code> in PowerShell.</p></details><details class="faq"><summary>How do I uninstall Kali from WSL?</summary><p>Run <code>wsl --unregister kali-linux</code>. This deletes all data in that distro, so export it first if needed.</p></details><details class="faq"><summary>Can I get a GUI in WSL?</summary><p>Yes, with Win-KeX or WSLg. See the <a href="kali-win-kex.html">Win-KeX</a> lesson.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-win-kex.html"><small>🖼️ Intermediate</small><b>Win-KeX</b></a><a href="kali-linux-virtual-machines.html"><small>🧊 Beginner</small><b>Virtual Machines</b></a><a href="kali-linux-tools-installation.html"><small>🧩 Intermediate</small><b>Tools Installation</b></a><a href="kali-linux-basic-commands.html"><small>⌨️ Beginner</small><b>Basic Commands</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-usb.html"><small>← Previous</small><b>USB (Live + Persistence)</b></a><a class="r" href="kali-win-kex.html"><small>Next →</small><b>Win-KeX</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

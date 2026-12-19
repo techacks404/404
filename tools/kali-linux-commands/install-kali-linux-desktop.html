@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Kali Linux on Desktop / Laptop | HackEr404</title>
+  <meta name="description" content="Step-by-step installer walkthrough for a PC or laptop, from ISO download to first login.">
+  <meta name="keywords" content="install kali linux, kali linux installation guide, install kali linux on laptop, kali linux iso, kali linux usb install, kali installer steps">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-desktop.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Install Kali Linux on Desktop / Laptop | HackEr404">
+  <meta property="og:description" content="Step-by-step installer walkthrough for a PC or laptop, from ISO download to first login.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-desktop.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Kali Linux on Desktop / Laptop | HackEr404">
+  <meta name="twitter:description" content="Step-by-step installer walkthrough for a PC or laptop, from ISO download to first login.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Install Kali Linux on Desktop / Laptop", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-desktop.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Install Kali Linux on Desktop / Laptop", "description": "Step-by-step installer walkthrough for a PC or laptop, from ISO download to first login.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-desktop.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I install Kali Linux next to Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that is called dual boot. Back up first, shrink the Windows partition and choose the free space option. See the Bare Metal lesson."}}, {"@type": "Question", "name": "Should I install Kali on my main PC?", "acceptedAnswer": {"@type": "Answer", "text": "A VM or USB is safer for beginners. Installing on your main PC is fine if you keep backups and updates."}}, {"@type": "Question", "name": "How long does installation take?", "acceptedAnswer": {"@type": "Answer", "text": "About 15 to 30 minutes with the Installer image. Encrypted LVM adds the disk-wipe time."}}, {"@type": "Question", "name": "What is the default password?", "acceptedAnswer": {"@type": "Answer", "text": "On installer images you create your own account. Pre-built VMs, ARM and Live images use kali / kali, so change it after first login."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Install on Desktop</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a class="on" href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Beginner</span><span class="step">Lesson 3 of 20 · Install on Computers</span>
+  <h1>💻 Install Kali Linux on Desktop / Laptop</h1><p class="lead">This is the quick, step-by-step guide to installing Kali Linux on a desktop PC or laptop with the graphical installer: download and verify the ISO, make a USB, boot it, answer every installer screen and log in for the first time. For deeper hardware topics such as dual boot and encryption, continue to the bare metal lesson.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>System requirements for a normal desktop install</li><li>How to download the right image and verify its checksum</li><li>How to write the ISO to a USB drive on Windows, Linux and macOS</li><li>Every installer screen explained in order</li><li>First-boot tasks: update, snapshot-style backup, tweaks</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#req">Requirements</a></li><li><a href="#download">Download and verify the ISO</a></li><li><a href="#usb">Create the bootable USB</a></li><li><a href="#boot">Boot from the USB</a></li><li><a href="#installer">The installer screens, one by one</a></li><li><a href="#first">First boot checklist</a></li><li><a href="#trouble">Common problems</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="req"><h2>Requirements</h2><table><thead><tr><th>Setup</th><th>RAM</th><th>Disk</th></tr></thead><tbody><tr><td>Minimal, SSH only</td><td>128 MB (512 MB recommended)</td><td>2 GB</td></tr><tr><td>Default Xfce desktop + <code>kali-linux-default</code></td><td>2 GB minimum, 4 GB comfortable</td><td>20 GB minimum, 40 GB+ recommended</td></tr><tr><td>Heavy tools such as Burp Suite</td><td>8 GB recommended</td><td>40 GB+</td></tr></tbody></table><ul><li>CPU: amd64 (64-bit) for the installer image. For ARM see <a href="kali-linux-arm.html">ARM</a>.</li><li>Boot mode: both UEFI and legacy BIOS are supported.</li><li>Network: DHCP and internet access for the NetInstaller or to fetch updates.</li><li>A USB drive of 8 GB or more, and a backup of anything important on the PC.</li></ul></section>
+<section class="art-sec" id="download"><h2>Download and verify the ISO</h2><p>Open <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">kali.org/get-kali</a> and pick an image type:</p><table><thead><tr><th>Image</th><th>Meaning</th><th>Pick it when</th></tr></thead><tbody><tr><td>Installer</td><td>Full offline ISO that installs Kali</td><td>You want a normal install (recommended)</td></tr><tr><td>Live</td><td>Boots straight into Kali; can also install</td><td>You want to try first or do forensics</td></tr><tr><td>NetInstaller</td><td>Tiny ISO that downloads packages while installing</td><td>Good internet, custom package choice</td></tr><tr><td>Everything</td><td>Installer with all tools included</td><td>Air-gapped machines</td></tr><tr><td>Weekly</td><td>Fresh but untested build</td><td>Only if you need the newest fixes</td></tr></tbody></table><p>Always verify what you downloaded. Put <code>SHA256SUMS</code> and <code>SHA256SUMS.gpg</code> in the same folder as the image:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># 1. import the Kali signing key
+wget -q -O - https://archive.kali.org/archive-key.asc | gpg --import
+# 2. verify the signature of the checksum file
+gpg --verify SHA256SUMS.gpg SHA256SUMS
+# 3. check your ISO (Linux)
+sha256sum -c SHA256SUMS --ignore-missing
+# macOS: shasum -a 256 kali-linux-*.iso</code></pre></div><div class="callout warn"><strong>⚠️ Careful</strong><p>The signature output must say <em>Good signature</em>. If the hash does not match, delete the file and download again. Do not install it.</p></div></section>
+<section class="art-sec" id="usb"><h2>Create the bootable USB</h2><p>The easiest tools for beginners are <strong>balenaEtcher</strong> (Windows, macOS, Linux) and <strong>Rufus</strong> (Windows, choose <em>DD image mode</em> when asked). On Linux or macOS you can also use <code>dd</code>:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>lsblk                                   # find your USB, e.g. /dev/sdb  (NOT your system disk!)
+sudo dd if=kali-linux-2026.3-installer-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sync</code></pre></div><div class="callout warn"><strong>⚠️ Careful</strong><p>Writing to the wrong device destroys its data. Double-check the device name with <code>lsblk</code> before pressing Enter. Persistence and multi-boot USBs are in <a href="kali-linux-usb.html">USB (Live + Persistence)</a>.</p></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="boot"><h2>Boot from the USB</h2><ol><li>Plug the USB in and restart.</li><li>Press the boot-menu key: usually <kbd>F12</kbd>, <kbd>F9</kbd>, <kbd>F10</kbd>, <kbd>Esc</kbd> or <kbd>Del</kbd> (Dell F12, HP Esc/F9, Lenovo F12, ASUS Esc/F8).</li><li>Choose the USB entry (the one with UEFI in its name for UEFI machines).</li><li>If it will not boot, turn <strong>Secure Boot</strong> off in firmware settings. Kali's kernel is not signed for Secure Boot per the official docs.</li><li>At the Kali boot menu pick <strong>Graphical install</strong> (or <em>Install</em> for text mode).</li></ol></section>
+<section class="art-sec" id="installer"><h2>The installer screens, one by one</h2><table><thead><tr><th>Screen</th><th>What to choose</th></tr></thead><tbody><tr><td>Language / Location / Keyboard</td><td>Your language, country (sets time zone and mirrors) and keyboard layout.</td></tr><tr><td>Hostname</td><td>Any name, e.g. <code>kali-lab</code>.</td></tr><tr><td>Domain name</td><td>Leave empty at home.</td></tr><tr><td>User account</td><td>Full name, username and a strong password. You will use this account every day.</td></tr><tr><td>Clock</td><td>Pick your time zone.</td></tr><tr><td>Disk partitioning</td><td><strong>Guided - use entire disk</strong> wipes the disk. <strong>Largest continuous free space</strong> is for dual boot. <strong>Encrypted LVM</strong> wipes and encrypts everything. <strong>Manual</strong> is for experts.</td></tr><tr><td>Partition scheme</td><td>"All files in one partition" is the sensible default.</td></tr><tr><td>Write changes</td><td>Confirm only when you are sure the right disk is selected.</td></tr><tr><td>Package manager / proxy</td><td>Choose a network mirror when asked; leave proxy blank unless you use one.</td></tr><tr><td>Software selection</td><td>Keep the default desktop (Xfce) and the default tool set <code>kali-linux-default</code>, or untick items for a smaller install.</td></tr><tr><td>GRUB boot loader</td><td>Yes, install to the primary disk.</td></tr><tr><td>Finish</td><td>Remove the USB when asked and reboot.</td></tr></tbody></table><div class="callout note"><strong>📌 Note</strong><p>Encrypted LVM first wipes the whole disk with random data, which can take hours on a large drive. You also set a passphrase that you must type at every boot. Details in <a href="kali-linux-bare-metal.html">Bare Metal</a>.</p></div><div class="ad-slot" id="ad-installer-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div></section>
+<section class="art-sec" id="first"><h2>First boot checklist</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># update everything
+sudo apt update &amp;&amp; sudo apt -y full-upgrade
+# confirm your version
+grep VERSION /etc/os-release
+# open the Kali settings helper (metapackages, shell, power tweaks)
+kali-tweaks
+# set a root password only if you really need root login
+# sudo passwd root</code></pre></div><ul><li>Set the display scaling and keyboard shortcuts you like.</li><li>Install the tool groups you need with metapackages: see <a href="kali-linux-tools-installation.html">Tools Installation</a>.</li><li>Take note of your IP: <code>ip a</code>.</li><li>Back up your lab notes; learn commands in <a href="kali-linux-basic-commands.html">Basic Commands</a>.</li></ul><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Download an installer ISO and verify its SHA256 hash.</li><li>Write it to a USB and boot it in Live mode without installing.</li><li>If you are installing: write down hostname, username and disk choices before you start.</li></ul></div></section>
+<section class="art-sec" id="trouble"><h2>Common problems</h2><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>USB does not appear in boot menu</td><td>Re-write the ISO in DD mode, try another USB port, disable Secure Boot, check UEFI/Legacy mode.</td></tr><tr><td>Black screen after boot</td><td>Use <em>Live (failsafe)</em> or add <code>nomodeset</code> to the kernel line, then install GPU drivers later.</td></tr><tr><td>No Wi-Fi in installer</td><td>Use Ethernet or a USB tether, install firmware packages after first boot.</td></tr><tr><td>Installer says no root file system</td><td>You skipped partitioning: choose Guided or create an ext4 <code>/</code> partition.</td></tr><tr><td>Windows disappeared after install</td><td>You chose entire disk. For dual boot follow the <a href="kali-linux-bare-metal.html">Bare Metal</a> guide.</td></tr></tbody></table></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Can I install Kali Linux next to Windows?</summary><p>Yes, that is called dual boot. Back up first, shrink the Windows partition and choose the free space option. See the <a href="kali-linux-bare-metal.html">Bare Metal</a> lesson.</p></details><details class="faq"><summary>Should I install Kali on my main PC?</summary><p>A VM or USB is safer for beginners. Installing on your main PC is fine if you keep backups and updates.</p></details><details class="faq"><summary>How long does installation take?</summary><p>About 15 to 30 minutes with the Installer image. Encrypted LVM adds the disk-wipe time.</p></details><details class="faq"><summary>What is the default password?</summary><p>On installer images you create your own account. Pre-built VMs, ARM and Live images use kali / kali, so change it after first login.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-bare-metal.html"><small>🖥️ Intermediate</small><b>Bare Metal</b></a><a href="kali-linux-virtual-machines.html"><small>🧊 Beginner</small><b>Virtual Machines</b></a><a href="kali-linux-usb.html"><small>🔌 Beginner</small><b>USB (Live + Persistence)</b></a><a href="kali-linux-tools-installation.html"><small>🧩 Intermediate</small><b>Tools Installation</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-documentation.html"><small>← Previous</small><b>Documentation</b></a><a class="r" href="kali-linux-bare-metal.html"><small>Next →</small><b>Bare Metal</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

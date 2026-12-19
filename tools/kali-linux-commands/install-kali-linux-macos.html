@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Kali Linux on macOS | HackEr404</title>
+  <meta name="description" content="Intel Macs, Apple Silicon (UTM), Parallels, VMware Fusion and Docker options.">
+  <meta name="keywords" content="install kali linux on mac, kali linux m1 m2 m3, kali linux utm, kali linux apple silicon, kali linux parallels, kali linux macos">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-macos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Install Kali Linux on macOS | HackEr404">
+  <meta property="og:description" content="Intel Macs, Apple Silicon (UTM), Parallels, VMware Fusion and Docker options.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-macos.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Kali Linux on macOS | HackEr404">
+  <meta name="twitter:description" content="Intel Macs, Apple Silicon (UTM), Parallels, VMware Fusion and Docker options.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Install Kali Linux on macOS", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-macos.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Install Kali Linux on macOS", "description": "Intel Macs, Apple Silicon (UTM), Parallels, VMware Fusion and Docker options.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-macos.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I install Kali Linux on an M1, M2, M3 or M4 Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as a virtual machine with the ARM64 image (UTM, Parallels or VMware Fusion). Native booting is not practical."}}, {"@type": "Question", "name": "Can I dual boot Kali with macOS?", "acceptedAnswer": {"@type": "Answer", "text": "On older Intel Macs it is possible but risky. The official docs warn about T2 and M1 Macs, so use a VM."}}, {"@type": "Question", "name": "What is the easiest option on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "A UTM or Parallels VM with the correct ARM64 image."}}, {"@type": "Question", "name": "Is Docker enough for Kali on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "For command-line tools yes. For a full desktop or hardware tools use a VM."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Install on macOS</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a class="on" href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Intermediate</span><span class="step">Lesson 9 of 20 · Apple</span>
+  <h1>🍎 Install Kali Linux on macOS</h1><p class="lead">Kali on a Mac depends on the chip. Intel Macs can boot Kali directly (with caveats), while Apple Silicon (M1 to M4) Macs should use a virtual machine such as UTM, Parallels or VMware Fusion. This lesson gives exact steps for each case and shows the Docker alternative.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Which method fits Intel Macs vs Apple Silicon Macs</li><li>UTM setup for Apple Silicon with the serial-console fix</li><li>Intel Mac native install with the Option boot menu</li><li>Parallels, VMware Fusion and Docker options</li><li>macOS-specific checks: checksum, USB writing and troubleshooting</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#choose">Choose your method</a></li><li><a href="#verify">Download and verify on macOS</a></li><li><a href="#utm">UTM on Apple Silicon (step by step)</a></li><li><a href="#intel">Native install on an Intel Mac</a></li><li><a href="#others">Parallels, VMware Fusion and Docker</a></li><li><a href="#trouble">Troubleshooting on Mac</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="choose"><h2>Choose your method</h2><table><thead><tr><th>Mac type</th><th>Recommended method</th><th>Notes</th></tr></thead><tbody><tr><td>Apple Silicon (M-series)</td><td>VM: <strong>UTM</strong> (free), Parallels, VMware Fusion</td><td>Use the <strong>Apple M1/ARM64</strong> installer image. Linux does not boot natively like on a PC.</td></tr><tr><td>Intel Mac (no T2)</td><td>VM or native install</td><td>Native install works but Wi-Fi/trackpad may need work</td></tr><tr><td>Intel Mac with T2 chip</td><td>VM strongly recommended</td><td>The official docs warn that Linux support on T2/M1 Macs is poor or missing</td></tr><tr><td>Any Mac</td><td>Docker container (<a href="kali-linux-containers.html">Containers</a>)</td><td>Light, command-line tools only</td></tr></tbody></table></section>
+<section class="art-sec" id="verify"><h2>Download and verify on macOS</h2><p>Download the right image from kali.org/get-kali (Apple Silicon: the <em>Apple M1 installer</em> / ARM64 image; Intel: amd64). Then verify:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>shasum -a 256 ~/Downloads/kali-linux-*.iso
+# compare with the matching line in SHA256SUMS from kali.org</code></pre></div></section>
+<section class="art-sec" id="utm"><h2>UTM on Apple Silicon (step by step)</h2><ol><li>Install <strong>UTM</strong> (free from its website, or the paid App Store version).</li><li>Click <strong>Create a New Virtual Machine</strong> &gt; <strong>Virtualize</strong> &gt; <strong>Other</strong> &gt; <strong>Boot ISO Image</strong> and select the Kali ISO.</li><li>Give it RAM (4 GB+) and CPU cores (2+); keep the default disk size or raise it to 60 GB+.</li><li>Name the VM <em>Kali Linux</em>.</li><li><strong>Important workaround:</strong> before first boot, edit the VM and add a <strong>Serial</strong> device (the installer currently needs console mode).</li><li>Start the VM and choose <strong>Install</strong>. If the screen is blank, set the Display to <em>Serial</em>.</li><li>Follow the normal installer (<a href="install-kali-linux-desktop.html">Install on Desktop</a>).</li><li>After installation: stop the VM, <strong>clear the ISO</strong>, <strong>remove the Serial device</strong>, set the display card to <code>virtio-gpu-pci</code> and remove the ISO from the shared directory.</li></ol><div class="callout note"><strong>📌 Note</strong><p>UTM steps can change between releases. If a screen differs, follow the official Kali guide for UTM and note your UTM version.</p></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="intel"><h2>Native install on an Intel Mac</h2><ol><li>Back up with Time Machine.</li><li>Create a Kali USB (<a href="kali-linux-usb.html">USB (Live + Persistence)</a>).</li><li>Shut down, then power on while holding <kbd>Option</kbd> (<kbd>Alt</kbd>).</li><li>Pick <strong>EFI Boot</strong> for UEFI/GPT or <strong>Windows</strong> for BIOS/MBR USB sticks.</li><li>Install as in the desktop guide, selecting the right disk carefully.</li></ol><ul><li>Wi-Fi: Broadcom chips may need <code>firmware-b43-installer</code>; use Ethernet or a USB adapter during install.</li><li>The trackpad may not work in the installer; use a USB mouse.</li><li>If the boot menu is a problem, tools such as rEFInd can help.</li></ul><div class="callout warn"><strong>⚠️ Careful</strong><p>A native install repartitions your disk. If you want macOS and Kali together, use a VM instead of dual boot unless you are an experienced user.</p></div></section>
+<section class="art-sec" id="others"><h2>Parallels, VMware Fusion and Docker</h2><ul><li><strong>Parallels:</strong> create a VM from the pre-built Kali Parallels image or ISO; install Parallels Tools equivalent via <code>sudo apt install -y parallels-tools</code> if offered, or follow Kali's guide.</li><li><strong>VMware Fusion:</strong> import the pre-built ARM64 or amd64 VM image; use open-vm-tools.</li><li><strong>Docker Desktop:</strong> run a container for fast CLI tools:</li></ul><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>docker run --tty --interactive kalilinux/kali-rolling
+# inside the container
+apt update &amp;&amp; apt -y install kali-linux-headless</code></pre></div><p>More VM details in <a href="kali-linux-virtual-machines.html">Virtual Machines</a>.</p></section>
+<section class="art-sec" id="trouble"><h2>Troubleshooting on Mac</h2><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>VM boots to black screen</td><td>Add Serial device (UTM) or switch display to Serial; then follow the post-install cleanup</td></tr><tr><td>Wrong architecture image</td><td>Apple Silicon needs ARM64; Intel needs amd64</td></tr><tr><td>USB boot not shown (Intel)</td><td>Hold Option, check for firmware password, T2 security settings</td></tr><tr><td>Clipboard sharing</td><td>Install SPICE agent tools in the guest (<code>sudo apt install -y spice-vdagent</code>)</td></tr></tbody></table><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Check your Mac's chip in Apple menu &gt; About this Mac.</li><li>Pick the method from the first table and note your reason.</li><li>Create the VM and take a snapshot or clone before changes.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Can I install Kali Linux on an M1, M2, M3 or M4 Mac?</summary><p>Yes, as a virtual machine with the ARM64 image (UTM, Parallels or VMware Fusion). Native booting is not practical.</p></details><details class="faq"><summary>Can I dual boot Kali with macOS?</summary><p>On older Intel Macs it is possible but risky. The official docs warn about T2 and M1 Macs, so use a VM.</p></details><details class="faq"><summary>What is the easiest option on Mac?</summary><p>A UTM or Parallels VM with the correct ARM64 image.</p></details><details class="faq"><summary>Is Docker enough for Kali on Mac?</summary><p>For command-line tools yes. For a full desktop or hardware tools use a VM.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-virtual-machines.html"><small>🧊 Beginner</small><b>Virtual Machines</b></a><a href="kali-linux-containers.html"><small>🐳 Intermediate</small><b>Containers</b></a><a href="kali-linux-usb.html"><small>🔌 Beginner</small><b>USB (Live + Persistence)</b></a><a href="kali-linux-bare-metal.html"><small>🖥️ Intermediate</small><b>Bare Metal</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-win-kex.html"><small>← Previous</small><b>Win-KeX</b></a><a class="r" href="kali-linux-containers.html"><small>Next →</small><b>Containers</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

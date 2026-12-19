@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Tools Installation | HackEr404</title>
+  <meta name="description" content="Metapackages, apt, pipx, venvs, GitHub tools and kali-tweaks, done the right way.">
+  <meta name="keywords" content="kali linux tools installation, kali linux metapackages, kali-linux-default, pipx kali, externally-managed-environment kali, install tools kali linux github">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-installation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Tools Installation | HackEr404">
+  <meta property="og:description" content="Metapackages, apt, pipx, venvs, GitHub tools and kali-tweaks, done the right way.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-installation.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Tools Installation | HackEr404">
+  <meta name="twitter:description" content="Metapackages, apt, pipx, venvs, GitHub tools and kali-tweaks, done the right way.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tools Installation", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-installation.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Tools Installation", "description": "Metapackages, apt, pipx, venvs, GitHub tools and kali-tweaks, done the right way.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-installation.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I install all Kali tools?", "acceptedAnswer": {"@type": "Answer", "text": "Install kali-linux-everything. It is huge; most people install only kali-linux-default or specific kali-tools-* groups."}}, {"@type": "Question", "name": "Why does pip say externally-managed-environment?", "acceptedAnswer": {"@type": "Answer", "text": "Kali protects system Python. Use apt packages, pipx or a virtual environment."}}, {"@type": "Question", "name": "How do I update all tools?", "acceptedAnswer": {"@type": "Answer", "text": "sudo apt update && sudo apt full-upgrade -y for apt tools, pipx upgrade-all for pipx tools."}}, {"@type": "Question", "name": "Can I add Ubuntu repositories to Kali?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mixing repositories breaks dependencies. Use Kali's repository only."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Tools Installation</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a class="on" href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Intermediate</span><span class="step">Lesson 16 of 20 · Tools & Commands</span>
+  <h1>🧩 Kali Linux Tools Installation</h1><p class="lead">Installing tools on Kali the right way saves hours of broken dependencies. This lesson explains metapackages, apt basics, kali-tweaks, the Python externally-managed-environment error with pipx and virtual environments, installing from GitHub, Go and Ruby tools, and how to keep everything clean and updatable.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Metapackages: kali-linux-default, headless, large, everything and tool groups</li><li>apt commands you will use daily, plus updates and repository format</li><li>Fix the pip externally-managed-environment error with pipx or venv</li><li>Install tools from GitHub safely and manage Go/Ruby/Docker tools</li><li>Keep a tidy, reproducible tool setup</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#apt">apt basics</a></li><li><a href="#meta">Metapackages</a></li><li><a href="#tweaks">kali-tweaks</a></li><li><a href="#python">Python tools: fix externally-managed-environment</a></li><li><a href="#github">Installing tools from GitHub</a></li><li><a href="#others">Go, Ruby, Rust and Docker tools</a></li><li><a href="#clean">Keep it clean</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="apt"><h2>apt basics</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update                         # refresh package lists
+sudo apt full-upgrade -y                # upgrade everything (Kali is rolling)
+apt search sqlmap                       # find packages
+apt show sqlmap                         # details
+sudo apt install -y sqlmap              # install
+sudo apt remove sqlmap                  # remove, keep config
+sudo apt purge sqlmap                   # remove with config
+sudo apt autoremove -y                  # clean unused dependencies
+apt list --installed | grep -i nmap
+dpkg -l | wc -l                         # count installed packages</code></pre></div><div class="callout tip"><strong>💡 Tip</strong><p>Kali is a <em>rolling</em> distribution: use <code>full-upgrade</code>, not <code>upgrade</code>, so dependency changes are handled. Never mix random Debian or Ubuntu repositories into Kali.</p></div><p>Since Kali 2026.2 the repository definition uses the newer <code>deb822</code> format (<code>/etc/apt/sources.list.d/kali.sources</code>). A correct file looks like this; compare before editing and keep a backup:</p><div class="codebox"><div class="code-head"><span>ini</span><button class="copy" type="button">Copy</button></div><pre><code>Types: deb
+URIs: http://http.kali.org/kali/
+Suites: kali-rolling
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/kali-archive-keyring.gpg</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cat /etc/apt/sources.list.d/*.sources 2&gt;/dev/null
+cat /etc/apt/sources.list 2&gt;/dev/null
+grep VERSION /etc/os-release</code></pre></div></section>
+<section class="art-sec" id="meta"><h2>Metapackages</h2><p>A metapackage installs a whole group of tools with one command. Pick only what you need; the biggest sets take many GB.</p><table><thead><tr><th>Metapackage</th><th>What you get</th></tr></thead><tbody><tr><td><code>kali-linux-core</code></td><td>Base system only</td></tr><tr><td><code>kali-linux-headless</code></td><td>Command-line tools, no GUI (servers, containers, WSL)</td></tr><tr><td><code>kali-linux-default</code></td><td>The standard tool set shipped on the ISO</td></tr><tr><td><code>kali-linux-arm</code></td><td>Tool set tuned for ARM devices</td></tr><tr><td><code>kali-linux-nethunter</code></td><td>Tools for NetHunter</td></tr><tr><td><code>kali-linux-large</code></td><td>Default + many extra tools</td></tr><tr><td><code>kali-linux-everything</code></td><td>Every Kali package (huge)</td></tr><tr><td><code>kali-tools-*</code></td><td>Single groups: <code>kali-tools-web</code>, <code>-passwords</code>, <code>-wireless</code> (802-11), <code>-forensics</code>, <code>-reverse-engineering</code>, <code>-sniffing-spoofing</code>, <code>-information-gathering</code>, <code>-vulnerability</code>, <code>-exploitation</code>, <code>-post-exploitation</code>, <code>-database</code>, <code>-reporting</code>, <code>-social-engineering</code>, <code>-crypto-stego</code>, <code>-fuzzing</code>, <code>-gpu</code>, <code>-hardware</code>, <code>-bluetooth</code>, <code>-rfid</code>, <code>-sdr</code>, <code>-voip</code>, <code>-windows-resources</code></td></tr><tr><td><code>kali-desktop-*</code></td><td>Desktops: xfce, gnome, kde, mate, lxde, i3, e17, core</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-linux-default
+sudo apt install -y kali-tools-web kali-tools-passwords
+apt-cache depends kali-tools-web | head -30     # preview what a group contains
+du -sh /usr 2&gt;/dev/null; df -h /                # check disk space first</code></pre></div><p>A friendly alternative: run <code>kali-tweaks</code> and use the <strong>Metapackages</strong> tab to tick groups.</p></section>
+<section class="art-sec" id="tweaks"><h2>kali-tweaks</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>kali-tweaks</code></pre></div><p>It offers menus for metapackages, shell prompt style, virtualization guest tools, hardening network options and more. Good for beginners; every action is also possible from the command line. See the list of groups on the <a href="kali-linux-tools-list.html">Tools List</a> page.</p></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="python"><h2>Python tools: fix externally-managed-environment</h2><p>Since Kali 2024.4, system-wide <code>pip install</code> is discouraged. You will see:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>error: externally-managed-environment</code></pre></div><p>Use one of these, in this order:</p><ol><li><strong>apt first:</strong> if a package exists, <code>sudo apt install python3-requests</code>.</li><li><strong>pipx for tools/apps</strong> (recommended): isolated per-tool environments.</li><li><strong>venv for libraries or projects</strong>.</li></ol><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># pipx
+sudo apt install -y pipx
+pipx ensurepath
+pipx install xsstrike              # example tool; use any pip-installable CLI
+pipx list
+pipx upgrade-all
+
+# venv
+sudo apt install -y python3-full python3-venv
+python3 -m venv ~/venvs/lab
+~/venvs/lab/bin/pip install requests beautifulsoup4
+source ~/venvs/lab/bin/activate    # work inside it
+deactivate</code></pre></div><div class="callout warn"><strong>⚠️ Careful</strong><p>Avoid <code>pip install --break-system-packages</code>. It can break Kali's own tools that rely on system Python packages.</p></div></section>
+<section class="art-sec" id="github"><h2>Installing tools from GitHub</h2><ol><li>Check that the tool is not already packaged: <code>apt search toolname</code> and kali.org/tools.</li><li>Read the README and the code size; check stars, last commit and open issues.</li><li>Clone into a work folder, not into system folders.</li><li>Use the project's own install method inside a venv, pipx or container.</li><li>Never run <code>curl ... | sudo bash</code> from sources you have not read.</li></ol><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p ~/tools &amp;&amp; cd ~/tools
+git clone https://github.com/OWNER/REPO.git
+cd REPO
+less README.md
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+python3 tool.py --help</code></pre></div></section>
+<section class="art-sec" id="others"><h2>Go, Ruby, Rust and Docker tools</h2><table><thead><tr><th>Language</th><th>Install pattern</th></tr></thead><tbody><tr><td>Go</td><td><code>sudo apt install -y golang</code>, then <code>go install github.com/OWNER/REPO/cmd/tool@latest</code>; binaries land in <code>~/go/bin</code> (add it to PATH)</td></tr><tr><td>Ruby gems</td><td>Prefer apt packages; otherwise <code>sudo apt install -y ruby-full</code> and <code>gem install --user-install gemname</code></td></tr><tr><td>Rust</td><td><code>sudo apt install -y cargo</code> then <code>cargo install toolname</code></td></tr><tr><td>Docker</td><td>Run the tool's image so it never touches your system: <a href="kali-linux-containers.html">Containers</a></td></tr></tbody></table><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>echo &#x27;export PATH=$PATH:$HOME/go/bin:$HOME/.local/bin&#x27; &gt;&gt; ~/.zshrc
+source ~/.zshrc
+which katana dalfox 2&gt;/dev/null</code></pre></div><p>Recent releases (2026.3) added packages such as <code>dalfox</code>, <code>katana</code>, <code>qsreplace</code>, <code>rustscan</code> and <code>snaffler-ng</code> straight into apt, so check apt first.</p></section>
+<section class="art-sec" id="clean"><h2>Keep it clean</h2><ul><li>One folder for custom tools (<code>~/tools</code>), one for notes (<code>~/lab-notes</code>).</li><li>Keep a text file with every install command: it becomes your rebuild script.</li><li>Snapshot your VM (<a href="kali-linux-virtual-machines.html">Virtual Machines</a>) before big installs.</li><li>Run <code>sudo apt autoremove</code> and <code>sudo apt clean</code> now and then.</li><li>Upgrade regularly: <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y &amp;&amp; pipx upgrade-all</code>.</li></ul><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Install <code>kali-tools-web</code> in a VM and count the installed tools.</li><li>Create a venv and install one library, then delete it.</li><li>Install one pipx tool and run <code>pipx list</code>.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>How do I install all Kali tools?</summary><p>Install <code>kali-linux-everything</code>. It is huge; most people install only <code>kali-linux-default</code> or specific <code>kali-tools-*</code> groups.</p></details><details class="faq"><summary>Why does pip say externally-managed-environment?</summary><p>Kali protects system Python. Use apt packages, pipx or a virtual environment.</p></details><details class="faq"><summary>How do I update all tools?</summary><p><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code> for apt tools, <code>pipx upgrade-all</code> for pipx tools.</p></details><details class="faq"><summary>Can I add Ubuntu repositories to Kali?</summary><p>No. Mixing repositories breaks dependencies. Use Kali's repository only.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-tools-list.html"><small>🛠️ Beginner</small><b>Tools List</b></a><a href="kali-linux-basic-commands.html"><small>⌨️ Beginner</small><b>Basic Commands</b></a><a href="kali-linux-containers.html"><small>🐳 Intermediate</small><b>Containers</b></a><a href="kali-linux-documentation.html"><small>📚 Beginner</small><b>Documentation</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-nethunter.html"><small>← Previous</small><b>NetHunter</b></a><a class="r" href="kali-linux-tools-list.html"><small>Next →</small><b>Tools List</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

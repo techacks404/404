@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Basic Commands | HackEr404</title>
+  <meta name="description" content="Navigation, files, permissions, users, packages and networking for first-time users.">
+  <meta name="keywords" content="kali linux basic commands, kali linux commands for beginners, linux terminal commands, kali linux command list, kali linux cheat sheet">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Basic Commands | HackEr404">
+  <meta property="og:description" content="Navigation, files, permissions, users, packages and networking for first-time users.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Basic Commands | HackEr404">
+  <meta name="twitter:description" content="Navigation, files, permissions, users, packages and networking for first-time users.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Basic Commands", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Basic Commands", "description": "Navigation, files, permissions, users, packages and networking for first-time users.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most important Kali Linux commands?", "acceptedAnswer": {"@type": "Answer", "text": "ls, cd, pwd, cat, cp, mv, rm, mkdir, chmod, sudo, apt, ip a, ping and grep cover most daily work."}}, {"@type": "Question", "name": "Is Kali Linux command the same as Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kali is Debian-based, so general Linux and Debian commands work the same."}}, {"@type": "Question", "name": "How do I become root in Kali?", "acceptedAnswer": {"@type": "Answer", "text": "Use sudo for single commands or sudo -i for a root shell. Avoid staying logged in as root."}}, {"@type": "Question", "name": "Where do I go after the basics?", "acceptedAnswer": {"@type": "Answer", "text": "Continue with the Intermediate Commands lesson."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Basic Commands</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a class="on" href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Beginner</span><span class="step">Lesson 18 of 20 · Tools & Commands</span>
+  <h1>⌨️ Kali Linux Basic Commands</h1><p class="lead">These are the basic Kali Linux (Linux terminal) commands every beginner must know: moving around, viewing and editing files, permissions, users, packages, processes and basic networking. Each command has a clear example you can type in your own VM.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Navigate the file system and read files confidently</li><li>Create, copy, move and delete files safely</li><li>Understand permissions, users and sudo</li><li>Use apt, processes and network basics</li><li>Shell shortcuts that save time</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#shell">The shell and the prompt</a></li><li><a href="#nav">Navigation</a></li><li><a href="#files">Files and folders</a></li><li><a href="#read">Reading and editing text</a></li><li><a href="#find">Finding things</a></li><li><a href="#perm">Permissions, users and sudo</a></li><li><a href="#pkg">Packages and updates</a></li><li><a href="#proc">Processes and system info</a></li><li><a href="#net">Network basics</a></li><li><a href="#short">Shortcuts and habits</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="shell"><h2>The shell and the prompt</h2><p>The terminal runs a shell (<code>zsh</code> by default on current Kali, <code>bash</code> also available). The prompt shows user, host and current folder. Commands have the form <code>command [options] [arguments]</code>.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>whoami            # who am I?
+hostname          # computer name
+pwd               # print working directory
+date; uptime      # time and load
+echo $SHELL       # which shell
+history | tail    # last commands
+clear             # clean screen  (Ctrl+L)</code></pre></div></section>
+<section class="art-sec" id="nav"><h2>Navigation</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pwd                      # where am I
+ls                       # list files
+ls -la                   # long list incl. hidden files
+ls -lh /var/log          # human-readable sizes
+cd /etc                  # go to /etc
+cd ~                     # go home (also just: cd)
+cd ..                    # one level up
+cd -                     # previous folder
+tree -L 2 ~              # folder tree (sudo apt install tree)</code></pre></div><table><thead><tr><th>Folder</th><th>Meaning</th></tr></thead><tbody><tr><td><code>/</code></td><td>Root of the filesystem</td></tr><tr><td><code>/home/kali</code></td><td>Your home (<code>~</code>)</td></tr><tr><td><code>/etc</code></td><td>Configuration files</td></tr><tr><td><code>/var/log</code></td><td>Logs</td></tr><tr><td><code>/usr/bin</code></td><td>Programs</td></tr><tr><td><code>/usr/share/wordlists</code></td><td>Wordlists in Kali</td></tr><tr><td><code>/tmp</code></td><td>Temporary files</td></tr><tr><td><code>/opt</code></td><td>Extra software</td></tr></tbody></table></section>
+<section class="art-sec" id="files"><h2>Files and folders</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir lab                    # create folder
+mkdir -p lab/notes/day1      # create nested folders
+touch lab/notes/day1/a.txt   # create empty file
+cp a.txt b.txt               # copy
+cp -r lab lab-backup         # copy folder
+mv b.txt c.txt               # rename or move
+rm c.txt                     # delete a file
+rm -r lab-backup             # delete folder
+rm -i *.txt                  # ask before each delete
+file a.txt                   # file type
+stat a.txt                   # details
+du -sh lab                   # folder size
+df -h                        # disk free</code></pre></div><div class="callout warn"><strong>⚠️ Careful</strong><p><code>rm</code> has no recycle bin. Never run <code>rm -rf /</code> or <code>rm -rf *</code> unless you know exactly where you are (<code>pwd</code> first).</p></div></section>
+<section class="art-sec" id="read"><h2>Reading and editing text</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cat file.txt                 # print whole file
+less /var/log/syslog         # scroll (q quits, / searches)
+head -n 20 file.txt          # first 20 lines
+tail -n 20 file.txt          # last 20 lines
+tail -f /var/log/auth.log    # follow live
+wc -l file.txt               # count lines
+nano notes.txt               # simple editor (Ctrl+O save, Ctrl+X exit)
+vim notes.txt                # advanced editor (:wq save, :q! quit)</code></pre></div></section>
+<section class="art-sec" id="find"><h2>Finding things</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>which nmap                       # where is a command
+whereis python3
+locate passwd                    # fast, needs: sudo updatedb
+find / -name &quot;*.conf&quot; 2&gt;/dev/null
+find ~ -type f -mtime -1         # changed in the last day
+grep &quot;root&quot; /etc/passwd          # search text in a file
+grep -ri &quot;password&quot; ~/lab        # recursive, ignore case</code></pre></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="perm"><h2>Permissions, users and sudo</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ls -l file.sh                    # -rwxr-xr-- owner group others
+chmod +x file.sh                 # make executable
+chmod 640 secret.txt             # rw- r-- ---
+chown kali:kali file.sh          # change owner
+id                               # your user and groups
+sudo whoami                      # run as root
+sudo adduser analyst             # new user
+sudo passwd analyst              # set a password
+su - analyst                     # switch user
+exit</code></pre></div><table><thead><tr><th>Number</th><th>Permission</th></tr></thead><tbody><tr><td>4</td><td>read (r)</td></tr><tr><td>2</td><td>write (w)</td></tr><tr><td>1</td><td>execute (x)</td></tr><tr><td>7 = 4+2+1</td><td>rwx</td></tr><tr><td>644</td><td>owner rw, others read</td></tr><tr><td>755</td><td>owner rwx, others rx</td></tr></tbody></table><div class="callout note"><strong>📌 Note</strong><p>Kali uses a normal user plus <code>sudo</code>. Avoid logging in as root for everyday work; one typo as root can destroy the system.</p></div></section>
+<section class="art-sec" id="pkg"><h2>Packages and updates</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update
+sudo apt full-upgrade -y
+sudo apt install -y tree curl wget git
+sudo apt remove tree
+apt search wireshark | head
+reboot                             # restart (or: sudo reboot)</code></pre></div><p>More in <a href="kali-linux-tools-installation.html">Tools Installation</a>.</p></section>
+<section class="art-sec" id="proc"><h2>Processes and system info</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ps aux | head                    # processes
+top                              # live view (q quits)  | htop is nicer
+kill 1234                        # stop by PID
+pkill firefox                    # stop by name
+free -h                          # memory
+lscpu                            # CPU info
+uname -a                         # kernel
+cat /etc/os-release              # Kali version
+lsusb; lspci                     # hardware</code></pre></div></section>
+<section class="art-sec" id="net"><h2>Network basics</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ip a                             # your IP addresses
+ip route                         # default gateway
+ping -c 4 8.8.8.8                # test connectivity
+ping -c 4 kali.org               # test DNS
+traceroute kali.org              # path to host
+dig kali.org                     # DNS lookup
+curl -I https://www.kali.org     # HTTP headers
+wget https://example.com/file.txt
+ss -tulpn                        # listening ports
+sudo systemctl status ssh        # a service</code></pre></div><p>Understand what the output means with a short networking lesson (IP, port, DNS) before scanning. Scanning basics come in the <a href="kali-linux-intermediate-commands.html">Intermediate Commands</a> lesson.</p></section>
+<section class="art-sec" id="short"><h2>Shortcuts and habits</h2><table><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Tab</kbd></td><td>Auto-complete files and commands</td></tr><tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Browse history</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Stop the running command</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Search history</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>E</kbd></td><td>Start / end of line</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Clear screen</td></tr><tr><td><code>!!</code></td><td>Repeat last command</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo !!                          # re-run the last command with sudo
+alias ll=&#x27;ls -lah&#x27;               # create an alias
+echo &quot;alias ll=&#x27;ls -lah&#x27;&quot; &gt;&gt; ~/.zshrc</code></pre></div><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Create <code>~/lab/day1</code>, put three files in it and copy the folder.</li><li>Find your IP, gateway and DNS server using only commands.</li><li>Use <code>grep</code> to find your username in <code>/etc/passwd</code>.</li><li>Change a file's permissions to 640 and verify with <code>ls -l</code>.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What are the most important Kali Linux commands?</summary><p>ls, cd, pwd, cat, cp, mv, rm, mkdir, chmod, sudo, apt, ip a, ping and grep cover most daily work.</p></details><details class="faq"><summary>Is Kali Linux command the same as Linux?</summary><p>Yes. Kali is Debian-based, so general Linux and Debian commands work the same.</p></details><details class="faq"><summary>How do I become root in Kali?</summary><p>Use <code>sudo</code> for single commands or <code>sudo -i</code> for a root shell. Avoid staying logged in as root.</p></details><details class="faq"><summary>Where do I go after the basics?</summary><p>Continue with the <a href="kali-linux-intermediate-commands.html">Intermediate Commands</a> lesson.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-intermediate-commands.html"><small>⚙️ Intermediate</small><b>Intermediate Commands</b></a><a href="kali-linux-tools-installation.html"><small>🧩 Intermediate</small><b>Tools Installation</b></a><a href="kali-linux-tools-list.html"><small>🛠️ Beginner</small><b>Tools List</b></a><a href="kali-linux-introduction.html"><small>📘 Beginner</small><b>Introduction</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-tools-list.html"><small>← Previous</small><b>Tools List</b></a><a class="r" href="kali-linux-intermediate-commands.html"><small>Next →</small><b>Intermediate Commands</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Intermediate Commands | HackEr404</title>
+  <meta name="description" content="Pipes, grep, find, processes, services, ssh, archives and bash scripting.">
+  <meta name="keywords" content="kali linux intermediate commands, linux pipes grep sed, ssh scp rsync, bash scripting kali, nmap basic scan, cron kali linux">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-intermediate-commands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Intermediate Commands | HackEr404">
+  <meta property="og:description" content="Pipes, grep, find, processes, services, ssh, archives and bash scripting.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-intermediate-commands.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Intermediate Commands | HackEr404">
+  <meta name="twitter:description" content="Pipes, grep, find, processes, services, ssh, archives and bash scripting.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Intermediate Commands", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-intermediate-commands.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Intermediate Commands", "description": "Pipes, grep, find, processes, services, ssh, archives and bash scripting.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-intermediate-commands.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a pipe in Linux?", "acceptedAnswer": {"@type": "Answer", "text": "The pipe | sends the output of one command as input to the next, e.g. ps aux | grep ssh."}}, {"@type": "Question", "name": "How do I run a command in the background?", "acceptedAnswer": {"@type": "Answer", "text": "Add & at the end, or use nohup so it survives logout."}}, {"@type": "Question", "name": "How do I SSH into another machine?", "acceptedAnswer": {"@type": "Answer", "text": "ssh user@ip, and set up keys with ssh-keygen and ssh-copy-id."}}, {"@type": "Question", "name": "Is Nmap legal?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning your own devices and authorised targets is legal. Scanning others without permission can be illegal."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Intermediate Commands</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a class="on" href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Intermediate</span><span class="step">Lesson 19 of 20 · Tools & Commands</span>
+  <h1>⚙️ Kali Linux Intermediate Commands</h1><p class="lead">Intermediate commands turn single commands into workflows: pipes and redirection, grep/sed/cut, find with actions, processes and services, archives, ssh/scp, cron, environment variables and a first Bash script. Plus first lab-safe network scans with Nmap.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Pipes, redirection and text processing</li><li>Process, service and log management</li><li>SSH, SCP and file transfer</li><li>Archives, cron, environment variables and simple scripts</li><li>First safe Nmap scans in your own lab</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#pipes">Pipes and redirection</a></li><li><a href="#text">Text processing: grep, cut, sort, sed, tr</a></li><li><a href="#find">find with actions</a></li><li><a href="#proc">Processes, jobs and services</a></li><li><a href="#ssh">SSH, SCP and file transfer</a></li><li><a href="#arch">Archives and compression</a></li><li><a href="#env">Environment variables, PATH and cron</a></li><li><a href="#script">Your first Bash script</a></li><li><a href="#nmap">First Nmap scans (own lab only)</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="pipes"><h2>Pipes and redirection</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ls -l | less                      # send output into another command
+ls -l &gt; files.txt                # write (overwrite)
+ls -l &gt;&gt; files.txt               # append
+command 2&gt; errors.txt            # errors only
+command &gt; out.txt 2&gt;&amp;1           # both
+command &amp;&gt; /dev/null             # discard everything
+cat /etc/passwd | cut -d: -f1 | sort | uniq -c
+ps aux | grep -i ssh | grep -v grep</code></pre></div></section>
+<section class="art-sec" id="text"><h2>Text processing: grep, cut, sort, sed, tr</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>grep -n &quot;error&quot; app.log                 # show line numbers
+grep -v &quot;debug&quot; app.log                 # invert match
+grep -E &quot;fail|denied&quot; /var/log/auth.log # regex (extended)
+cut -d&#x27;,&#x27; -f1,3 data.csv                # columns 1 and 3
+sort -u names.txt                       # sort, unique
+sort -n numbers.txt | tail -3
+uniq -c sorted.txt                      # count duplicates
+sed &#x27;s/http:/https:/g&#x27; urls.txt         # replace
+sed -n &#x27;5,10p&#x27; file.txt                 # print lines 5-10
+tr &#x27;a-z&#x27; &#x27;A-Z&#x27; &lt; file.txt               # uppercase
+tee out.txt &lt; in.txt                    # show and save</code></pre></div></section>
+<section class="art-sec" id="find"><h2>find with actions</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>find / -type f -perm -4000 2&gt;/dev/null          # SUID files (privilege-escalation checks in labs)
+find ~/lab -name &quot;*.txt&quot; -exec wc -l {} \;
+find . -type f -size +50M
+find /var/log -mtime -2 -name &quot;*.log&quot;
+find . -type f -name &quot;*.sh&quot; -exec chmod +x {} +</code></pre></div></section>
+<section class="art-sec" id="proc"><h2>Processes, jobs and services</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>command &amp;                         # run in background
+jobs; fg %1; bg %1                # manage jobs
+nohup long_task.sh &amp;              # survive closing the terminal
+systemctl status ssh
+sudo systemctl start ssh
+sudo systemctl enable ssh         # start at boot
+sudo systemctl restart apache2
+journalctl -u ssh --since &quot;1 hour ago&quot;
+sudo journalctl -xe | tail -50
+lsof -i :22                       # who uses port 22
+nice -n 10 command</code></pre></div><div class="callout note"><strong>📌 Note</strong><p>Kali disables network services such as SSH, Apache and PostgreSQL at boot. Start them only when you need them in your lab and stop them afterwards.</p></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="ssh"><h2>SSH, SCP and file transfer</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo systemctl enable --now ssh
+ssh-keygen -t ed25519                       # create a key pair
+ssh-copy-id user@192.168.56.20              # install your public key
+ssh user@192.168.56.20
+scp file.txt user@192.168.56.20:/tmp/        # copy to remote
+scp -r user@host:/var/log/app ./logs         # copy from remote
+rsync -avz ~/lab/ user@host:~/backup/        # efficient sync
+python3 -m http.server 8000                  # quick file server in the current folder</code></pre></div></section>
+<section class="art-sec" id="arch"><h2>Archives and compression</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>tar -czvf lab.tar.gz ~/lab        # create gzip archive
+tar -xzvf lab.tar.gz              # extract
+tar -tf lab.tar.gz                # list contents
+zip -r lab.zip ~/lab; unzip lab.zip
+gzip file.txt; gunzip file.txt.gz
+7z a lab.7z ~/lab</code></pre></div></section>
+<section class="art-sec" id="env"><h2>Environment variables, PATH and cron</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>echo $PATH
+export TARGET=192.168.56.101      # set for this session
+echo $TARGET
+env | sort | head
+echo &#x27;export PATH=$PATH:$HOME/tools&#x27; &gt;&gt; ~/.zshrc
+crontab -e                        # edit scheduled jobs
+# m h dom mon dow  command
+# 0 2 * * *  /home/kali/backup.sh</code></pre></div></section>
+<section class="art-sec" id="script"><h2>Your first Bash script</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>#!/bin/bash
+# ping-sweep.sh  -  check which lab hosts answer ping
+subnet=&quot;192.168.56&quot;
+for i in $(seq 1 20); do
+  if ping -c1 -W1 &quot;$subnet.$i&quot; &gt; /dev/null 2&gt;&amp;1; then
+    echo &quot;$subnet.$i is up&quot;
+  fi
+done</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>chmod +x ping-sweep.sh
+./ping-sweep.sh</code></pre></div><p>Use variables, loops and conditions to automate lab tasks. Keep scripts in <code>~/scripts</code>.</p></section>
+<section class="art-sec" id="nmap"><h2>First Nmap scans (own lab only)</h2><div class="callout warn"><strong>⚠️ Careful</strong><p>Use Kali only on systems you own or have <strong>written permission</strong> to test. Practice in your own lab (virtual machines, Metasploitable, DVWA, Hack The Box / TryHackMe style labs). Unauthorised access is illegal. This page is for education.</p></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># find your lab network
+ip a
+# host discovery (ping scan) on your host-only network
+nmap -sn 192.168.56.0/24
+# top 1000 ports + service versions on ONE lab machine
+nmap -sV 192.168.56.101
+# all ports, default scripts, save output
+nmap -p- -sC -sV -oA scans/lab1 192.168.56.101
+# OS detection needs root
+sudo nmap -O 192.168.56.101</code></pre></div><p>Read results as: <code>PORT STATE SERVICE VERSION</code>. Learn what each service does before attacking. Full tool overview: <a href="kali-linux-tools-list.html">Tools List</a>. Advanced flags: <a href="kali-linux-pro-commands.html">Pro Commands</a>.</p><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Write a script that prints the <code>whoami</code>, IP and date into <code>report.txt</code>.</li><li>Use <code>tar</code> to back up <code>~/lab</code> every day with cron (test with a one-minute schedule).</li><li>Scan your own Metasploitable VM with nmap and save the output to a file.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is a pipe in Linux?</summary><p>The pipe <code>|</code> sends the output of one command as input to the next, e.g. <code>ps aux | grep ssh</code>.</p></details><details class="faq"><summary>How do I run a command in the background?</summary><p>Add <code>&amp;</code> at the end, or use <code>nohup</code> so it survives logout.</p></details><details class="faq"><summary>How do I SSH into another machine?</summary><p><code>ssh user@ip</code>, and set up keys with <code>ssh-keygen</code> and <code>ssh-copy-id</code>.</p></details><details class="faq"><summary>Is Nmap legal?</summary><p>Scanning your own devices and authorised targets is legal. Scanning others without permission can be illegal.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-basic-commands.html"><small>⌨️ Beginner</small><b>Basic Commands</b></a><a href="kali-linux-pro-commands.html"><small>🚀 Advanced</small><b>Pro Commands</b></a><a href="kali-linux-tools-list.html"><small>🛠️ Beginner</small><b>Tools List</b></a><a href="kali-linux-virtual-machines.html"><small>🧊 Beginner</small><b>Virtual Machines</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-basic-commands.html"><small>← Previous</small><b>Basic Commands</b></a><a class="r" href="kali-linux-pro-commands.html"><small>Next →</small><b>Pro Commands</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

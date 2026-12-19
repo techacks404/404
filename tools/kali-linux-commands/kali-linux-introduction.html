@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Introduction | HackEr404</title>
+  <meta name="description" content="What Kali Linux is, who makes it, what is inside, legal use and how to study it.">
+  <meta name="keywords" content="what is kali linux, kali linux introduction, kali linux for beginners, kali linux history, offsec kali, ethical hacking os">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-introduction.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Introduction | HackEr404">
+  <meta property="og:description" content="What Kali Linux is, who makes it, what is inside, legal use and how to study it.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-introduction.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Introduction | HackEr404">
+  <meta name="twitter:description" content="What Kali Linux is, who makes it, what is inside, legal use and how to study it.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Introduction", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-introduction.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Introduction", "description": "What Kali Linux is, who makes it, what is inside, legal use and how to study it.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-introduction.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Kali Linux free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kali is free and open source. You only pay for hardware or cloud time."}}, {"@type": "Question", "name": "Is Kali Linux legal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, downloading and using Kali is legal. What you do with it must be legal: only test systems you own or are authorised to test."}}, {"@type": "Question", "name": "Is Kali good for beginners?", "acceptedAnswer": {"@type": "Answer", "text": "It is fine to learn on, but Kali is not meant as a daily OS. Start in a VM, learn Linux basics first and keep it updated."}}, {"@type": "Question", "name": "What is the difference between Kali Linux and Parrot or Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "All three are Debian-family systems. Kali focuses on security tools and official OffSec support; Ubuntu is a general desktop; Parrot is another security distro with a different tool set and desktop."}}, {"@type": "Question", "name": "Do I need a powerful PC for Kali?", "acceptedAnswer": {"@type": "Answer", "text": "No. A VM with 4 GB RAM and 2 CPU cores is comfortable. Hard requirements are listed in the Bare Metal lesson."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Introduction</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a class="on" href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Beginner</span><span class="step">Lesson 1 of 20 · Start Here</span>
+  <h1>📘 Kali Linux Introduction</h1><p class="lead">Kali Linux is a free, Debian-based Linux distribution built for penetration testing, security research, digital forensics and reverse engineering. This lesson explains what Kali is, who maintains it, what comes inside, how it is different from Ubuntu or Windows, and how to study it the right way.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>What Kali Linux is and its history (BackTrack to Kali)</li><li>Who builds it and how releases work (rolling model)</li><li>How Kali differs from a normal Linux desktop</li><li>Legal and ethical rules every learner must follow</li><li>Which lesson to open next based on your device</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#what">What is Kali Linux?</a></li><li><a href="#uses">What is Kali Linux used for?</a></li><li><a href="#different">How is Kali different from Ubuntu or Windows?</a></li><li><a href="#legal">Legal and ethical rules</a></li><li><a href="#ways">Ways to run Kali (pick one)</a></li><li><a href="#study">How to study this course</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="what"><h2>What is Kali Linux?</h2><p><strong>Kali Linux</strong> is an open-source operating system maintained by <strong>OffSec</strong> (formerly Offensive Security). It is based on Debian and ships with 600+ security tools already installed and configured, so you do not have to hunt for them one by one. Kali was first released on <strong>13 March 2013</strong> as the rewrite of <em>BackTrack Linux</em>.</p><p>Think of it as a <em>toolbox with a workbench</em>: the toolbox is the tools (Nmap, Burp Suite, Wireshark, Metasploit, John the Ripper, Aircrack-ng and many more) and the workbench is a stable Debian system with a security-friendly desktop, kernel and drivers.</p><table><thead><tr><th>Fact</th><th>Detail</th></tr></thead><tbody><tr><td>Base</td><td>Debian (the <code>kali-rolling</code> branch)</td></tr><tr><td>Maintainer</td><td>OffSec (Offensive Security)</td></tr><tr><td>First release</td><td>13 March 2013 (successor of BackTrack)</td></tr><tr><td>Release style</td><td>Rolling: you keep one install and update it with <code>apt</code>; new ISO images are published several times a year</td></tr><tr><td>Default desktop</td><td>Xfce (GNOME and KDE Plasma are also available)</td></tr><tr><td>Architectures</td><td>amd64, arm64, armhf, i386 images for ARM devices and VMs</td></tr><tr><td>Latest release at time of writing</td><td>Kali 2026.3 (October 2026), always check <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">kali.org</a> for newer</td></tr></tbody></table></section>
+<section class="art-sec" id="uses"><h2>What is Kali Linux used for?</h2><ul><li><strong>Penetration testing:</strong> authorised attack simulation on networks, web apps and servers.</li><li><strong>Bug bounty and red teaming:</strong> recon, scanning and exploitation inside the scope of a programme.</li><li><strong>Digital forensics:</strong> a Live mode that does not touch the internal disk, plus forensic tools.</li><li><strong>Wireless and hardware testing:</strong> Wi-Fi, Bluetooth, RFID and SDR tool groups.</li><li><strong>Reverse engineering and malware analysis:</strong> Ghidra, radare2, Binwalk and friends.</li><li><strong>Learning:</strong> CTFs, labs and certifications such as OSCP, eJPT and CEH preparation.</li></ul><p>You will meet most of these categories in the <a href="kali-linux-tools-list.html">Kali Linux tools list</a>.</p></section>
+<section class="art-sec" id="different"><h2>How is Kali different from Ubuntu or Windows?</h2><p>Kali is built for <em>testing</em>, not for daily office use. Packages are tuned for security work, services such as Apache or PostgreSQL are <strong>disabled by default</strong> so you do not accidentally expose them, and the project avoids pushing unneeded updates that could break tools. Since 2020 the default login is a normal <strong>non-root user</strong> (pre-built images use <code>kali</code> / <code>kali</code>), and you use <code>sudo</code> for admin tasks.</p><div class="callout note"><strong>📌 Note</strong><p>Kali is not a "hacking OS" that makes you a hacker. It is a convenient environment. Your skill comes from networking, Linux, web and scripting basics.</p></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="legal"><h2>Legal and ethical rules</h2><div class="callout warn"><strong>⚠️ Careful</strong><p>Use Kali only on systems you own or have <strong>written permission</strong> to test. Practice in your own lab (virtual machines, Metasploitable, DVWA, Hack The Box / TryHackMe style labs). Unauthorised access is illegal. This page is for education.</p></div><ul><li>Only test assets that you <strong>own</strong> or that have a <strong>written scope</strong> (a bug bounty policy or a signed contract).</li><li>Keep a lab: a Kali VM plus a deliberately vulnerable VM (Metasploitable, DVWA, OWASP Juice Shop) on a host-only network.</li><li>Never run scans against school, office or random websites to "just check".</li><li>Report what you find responsibly and do not keep or share other people's data.</li></ul></section>
+<section class="art-sec" id="ways"><h2>Ways to run Kali (pick one)</h2><table><thead><tr><th>Method</th><th>Best for</th><th>Lesson</th></tr></thead><tbody><tr><td>Virtual machine</td><td>Beginners, safest, snapshots</td><td><a href="kali-linux-virtual-machines.html">Virtual Machines</a></td></tr><tr><td>Live USB</td><td>Try without installing, forensics</td><td><a href="kali-linux-usb.html">USB (Live + Persistence)</a></td></tr><tr><td>Install on a PC / laptop</td><td>Best performance and Wi-Fi hardware</td><td><a href="install-kali-linux-desktop.html">Install on Desktop</a> and <a href="kali-linux-bare-metal.html">Bare Metal</a></td></tr><tr><td>Windows (WSL 2)</td><td>Command-line tools on Windows</td><td><a href="kali-linux-wsl.html">WSL</a> + <a href="kali-win-kex.html">Win-KeX</a></td></tr><tr><td>macOS</td><td>Apple Silicon or Intel Macs</td><td><a href="install-kali-linux-macos.html">Install on macOS</a></td></tr><tr><td>Docker / LXC</td><td>Fast disposable tool containers</td><td><a href="kali-linux-containers.html">Containers</a></td></tr><tr><td>Cloud (AWS, Azure...)</td><td>Always-on remote lab</td><td><a href="kali-linux-cloud.html">Cloud</a></td></tr><tr><td>Raspberry Pi / ARM</td><td>Portable drop-box style projects</td><td><a href="kali-linux-arm.html">ARM</a></td></tr><tr><td>Android phone</td><td>Pocket pen-test kit</td><td><a href="install-kali-linux-android.html">Install on Android</a>, <a href="kali-linux-nethunter.html">NetHunter</a>, <a href="kali-linux-mobile.html">Mobile</a></td></tr></tbody></table></section>
+<section class="art-sec" id="study"><h2>How to study this course</h2><ol><li>Finish the <a href="kali-linux-documentation.html">Documentation</a> lesson so you know where official help lives.</li><li>Install Kali in a VM or on a USB first. Take a snapshot.</li><li>Learn <a href="kali-linux-basic-commands.html">Basic Commands</a> then <a href="kali-linux-intermediate-commands.html">Intermediate Commands</a> for a week.</li><li>Open the <a href="kali-linux-tools-list.html">Tools List</a> and try one tool per day inside your lab.</li><li>Move to <a href="kali-linux-pro-commands.html">Pro Commands</a> and the next tutorials on the <a href="../hacking-tools-index.html">Hacking Tools hub</a>.</li></ol><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Write down in your own words: what is Kali, who maintains it, and why is it rolling?</li><li>List your device and pick one install method from the table above.</li><li>Create a folder <code>~/lab-notes</code> where you will save everything you learn.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is Kali Linux free?</summary><p>Yes. Kali is free and open source. You only pay for hardware or cloud time.</p></details><details class="faq"><summary>Is Kali Linux legal?</summary><p>Yes, downloading and using Kali is legal. What you do with it must be legal: only test systems you own or are authorised to test.</p></details><details class="faq"><summary>Is Kali good for beginners?</summary><p>It is fine to learn on, but Kali is not meant as a daily OS. Start in a VM, learn Linux basics first and keep it updated.</p></details><details class="faq"><summary>What is the difference between Kali Linux and Parrot or Ubuntu?</summary><p>All three are Debian-family systems. Kali focuses on security tools and official OffSec support; Ubuntu is a general desktop; Parrot is another security distro with a different tool set and desktop.</p></details><details class="faq"><summary>Do I need a powerful PC for Kali?</summary><p>No. A VM with 4 GB RAM and 2 CPU cores is comfortable. Hard requirements are listed in the <a href="kali-linux-bare-metal.html">Bare Metal</a> lesson.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-documentation.html"><small>📚 Beginner</small><b>Documentation</b></a><a href="install-kali-linux-desktop.html"><small>💻 Beginner</small><b>Install on Desktop</b></a><a href="kali-linux-virtual-machines.html"><small>🧊 Beginner</small><b>Virtual Machines</b></a><a href="kali-linux-basic-commands.html"><small>⌨️ Beginner</small><b>Basic Commands</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-tut-home.html"><small>← Back</small><b>Roadmap</b></a><a class="r" href="kali-linux-documentation.html"><small>Next →</small><b>Documentation</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

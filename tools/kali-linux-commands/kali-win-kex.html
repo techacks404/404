@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Win-KeX: Kali Desktop on WSL | HackEr404</title>
+  <meta name="description" content="Run the full Kali desktop on Windows in Window, Enhanced Session and Seamless modes.">
+  <meta name="keywords" content="win-kex, kali win kex, kali linux gui windows, kex --win, kali wsl desktop, kali win-kex enhanced session mode">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-win-kex.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Win-KeX: Kali Desktop on WSL | HackEr404">
+  <meta property="og:description" content="Run the full Kali desktop on Windows in Window, Enhanced Session and Seamless modes.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-win-kex.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Win-KeX: Kali Desktop on WSL | HackEr404">
+  <meta name="twitter:description" content="Run the full Kali desktop on Windows in Window, Enhanced Session and Seamless modes.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Win-KeX: Kali Desktop on WSL", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-win-kex.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Win-KeX: Kali Desktop on WSL", "description": "Run the full Kali desktop on Windows in Window, Enhanced Session and Seamless modes.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-win-kex.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best Win-KeX mode?", "acceptedAnswer": {"@type": "Answer", "text": "ESM gives the best experience and is the only mode on ARM. Window mode is the simplest; Seamless blends Kali windows with Windows."}}, {"@type": "Question", "name": "Does Win-KeX work on WSL 1?", "acceptedAnswer": {"@type": "Answer", "text": "No. It needs WSL 2."}}, {"@type": "Question", "name": "How do I stop Win-KeX?", "acceptedAnswer": {"@type": "Answer", "text": "Run kex --stop."}}, {"@type": "Question", "name": "Win-KeX or WSLg?", "acceptedAnswer": {"@type": "Answer", "text": "Both can work together. Win-KeX gives a complete Kali desktop session; WSLg shows individual Linux GUI apps."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Win-KeX</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a class="on" href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Intermediate</span><span class="step">Lesson 8 of 20 · Windows</span>
+  <h1>🖼️ Win-KeX: Kali Desktop on WSL</h1><p class="lead">Win-KeX (Windows + Kali Desktop EXperience) brings the full Kali desktop to Windows through WSL 2. It has three modes, Window, Enhanced Session and Seamless, plus sound, shared clipboard, multi-session and root support. This lesson explains how to install it, which mode to choose and how to fix common issues.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>What Win-KeX is and the three modes</li><li>Install and first launch commands</li><li>Mode comparison table and when to use each</li><li>Sound, passwords, sessions, stop and restart</li><li>Troubleshooting firewall, VC++ and ARM notes</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#what">What is Win-KeX?</a></li><li><a href="#install">Install</a></li><li><a href="#modes">The three modes</a></li><li><a href="#use">Using each mode</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="what"><h2>What is Win-KeX?</h2><p><strong>Win-KeX</strong> is a Kali package (<code>kali-win-kex</code>) that starts a graphical Kali session from WSL 2. It works only with <strong>WSL 2</strong> (convert with <code>wsl --set-version kali-linux 2</code>, see <a href="kali-linux-wsl.html">WSL</a>). Features include shared clipboard, sound, running as root or a normal user, multiple sessions and WSLg compatibility.</p></section>
+<section class="art-sec" id="install"><h2>Install</h2><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y kali-win-kex
+# optional: a bigger tool set to see in the menu
+sudo apt install -y kali-linux-large</code></pre></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="modes"><h2>The three modes</h2><table><thead><tr><th>Mode</th><th>Command</th><th>How it works</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Window</strong> (default)</td><td><code>kex --win -s</code></td><td>TigerVNC window on your Windows desktop</td><td>Simplest; works everywhere</td></tr><tr><td><strong>Enhanced Session Mode</strong></td><td><code>kex --esm --sound</code></td><td>xrdp with the Microsoft RDP client</td><td>Best quality and sound; the <em>only</em> mode on ARM</td></tr><tr><td><strong>Seamless</strong></td><td><code>kex --sl -s</code></td><td>VcXsrv: Kali apps appear next to Windows apps</td><td>Blend Kali windows with Windows apps</td></tr></tbody></table><p>The <code>-s</code> flag adds sound. Seamless shows the Kali panel at the top of the screen and keeps the Windows Start menu at the bottom.</p></section>
+<section class="art-sec" id="use"><h2>Using each mode</h2><h3>Window mode</h3><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>kex --win -s            # start with sound
+kex --stop              # stop the session</code></pre></div><h3>Enhanced Session Mode (ESM)</h3><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>kex --esm --sound       # first run sets up xrdp and a password
+kex --esm --passwd      # change the session password
+kex --esm --start-client   # reconnect to a running session
+# on ARM Windows, if it cannot connect, pass the VM IP:
+kex --esm --ip</code></pre></div><h3>Seamless mode</h3><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>kex --sl -s</code></pre></div><ul><li>Windows may show a firewall prompt: choose <strong>Public networks</strong> for VcXsrv.</li><li>Install the Microsoft Visual C++ redistributable if the X server fails to start.</li></ul><h3>Handy extras</h3><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>kex --help               # all options
+man kex
+# open Kali from Windows Terminal with one command
+wsl -d kali-linux kex --wtstart -s</code></pre></div></section>
+<section class="art-sec" id="trouble"><h2>Troubleshooting</h2><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>Black or grey screen</td><td>Stop with <code>kex --stop</code> and start again; make sure you are on WSL 2 (<code>wsl --list --verbose</code>).</td></tr><tr><td>No sound</td><td>Start with <code>-s</code> (Window/Seamless) or <code>--sound</code> (ESM).</td></tr><tr><td>ESM cannot connect on ARM</td><td>Use <code>kex --esm --ip</code>, restart WSL with <code>wsl --shutdown</code>.</td></tr><tr><td>Seamless mode fails</td><td>Install the VC++ redistributable; allow VcXsrv on Public networks in the firewall.</td></tr><tr><td>Clipboard not shared</td><td>Restart the session; ESM and Window modes support shared clipboard.</td></tr></tbody></table><div class="callout note"><strong>📌 Note</strong><p>If you only need command-line tools, skip Win-KeX and stay in plain WSL: it is lighter.</p></div><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Install Win-KeX and start Window mode.</li><li>Try ESM with sound and compare speed.</li><li>Run <code>kex --stop</code> and create a Windows Terminal profile for it.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the best Win-KeX mode?</summary><p>ESM gives the best experience and is the only mode on ARM. Window mode is the simplest; Seamless blends Kali windows with Windows.</p></details><details class="faq"><summary>Does Win-KeX work on WSL 1?</summary><p>No. It needs WSL 2.</p></details><details class="faq"><summary>How do I stop Win-KeX?</summary><p>Run <code>kex --stop</code>.</p></details><details class="faq"><summary>Win-KeX or WSLg?</summary><p>Both can work together. Win-KeX gives a complete Kali desktop session; WSLg shows individual Linux GUI apps.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-wsl.html"><small>🪟 Beginner</small><b>WSL</b></a><a href="kali-linux-virtual-machines.html"><small>🧊 Beginner</small><b>Virtual Machines</b></a><a href="kali-linux-tools-installation.html"><small>🧩 Intermediate</small><b>Tools Installation</b></a><a href="kali-linux-tools-list.html"><small>🛠️ Beginner</small><b>Tools List</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-wsl.html"><small>← Previous</small><b>WSL</b></a><a class="r" href="install-kali-linux-macos.html"><small>Next →</small><b>Install on macOS</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

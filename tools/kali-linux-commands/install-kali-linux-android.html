@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Kali Linux on Android | HackEr404</title>
+  <meta name="description" content="Hands-on ways to get Kali on an Android phone: NetHunter Rootless, Lite and Full.">
+  <meta name="keywords" content="install kali linux on android, kali nethunter rootless, kali linux termux, kali linux without root, kali linux android no root">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-android.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Install Kali Linux on Android | HackEr404">
+  <meta property="og:description" content="Hands-on ways to get Kali on an Android phone: NetHunter Rootless, Lite and Full.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-android.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Kali Linux on Android | HackEr404">
+  <meta name="twitter:description" content="Hands-on ways to get Kali on an Android phone: NetHunter Rootless, Lite and Full.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Install Kali Linux on Android", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-android.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Install Kali Linux on Android", "description": "Hands-on ways to get Kali on an Android phone: NetHunter Rootless, Lite and Full.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-android.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I install Kali Linux on any Android phone?", "acceptedAnswer": {"@type": "Answer", "text": "NetHunter Rootless works on most phones through Termux. Full NetHunter needs a supported, rootable device."}}, {"@type": "Question", "name": "Do I need root for Kali on Android?", "acceptedAnswer": {"@type": "Answer", "text": "Not for Rootless. Lite and Full need root."}}, {"@type": "Question", "name": "Is Kali on Android safe for my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Rootless is low risk. Unlocking the bootloader and flashing can void warranty and brick the device."}}, {"@type": "Question", "name": "Which is better: NetHunter or Termux Kali?", "acceptedAnswer": {"@type": "Answer", "text": "Termux/Rootless is easier; full NetHunter adds wireless injection, HID attacks and kernel features."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>Install on Android</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a href="kali-linux-arm.html">ARM</a></li><li><a class="on" href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Intermediate</span><span class="step">Lesson 13 of 20 · ARM & Mobile</span>
+  <h1>🤖 Install Kali Linux on Android</h1><p class="lead">You can carry Kali in your pocket in more than one way. This hands-on guide compares NetHunter Rootless (works on almost any Android phone through Termux), NetHunter Lite and full NetHunter (rooted phones and custom kernels), shows the Rootless install commands and explains the risks so you pick the right path.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Three ways to get Kali on Android and which one fits your phone</li><li>Step-by-step NetHunter Rootless install in Termux</li><li>Overview of Lite and Full installs (bootloader, Magisk, flashing)</li><li>Post-install checklist: KeX desktop, SSH, permissions</li><li>Risks, warranty and legal reminders</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#choose">Choose the right path</a></li><li><a href="#before">Before you start</a></li><li><a href="#rootless">NetHunter Rootless via Termux</a></li><li><a href="#full">NetHunter Lite and Full (overview)</a></li><li><a href="#post">After installation</a></li><li><a href="#uses">What can you do with it?</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="choose"><h2>Choose the right path</h2><table><thead><tr><th>Edition</th><th>Root?</th><th>Custom kernel?</th><th>Wi-Fi injection / HID / BT Arsenal?</th><th>Difficulty</th></tr></thead><tbody><tr><td><strong>NetHunter Rootless</strong></td><td>No</td><td>No</td><td>No</td><td>Easy</td></tr><tr><td><strong>NetHunter Lite</strong></td><td>Yes (Magisk)</td><td>No</td><td>No</td><td>Medium</td></tr><tr><td><strong>NetHunter (Full)</strong></td><td>Yes</td><td>Yes (device kernel)</td><td>Yes</td><td>Hard</td></tr></tbody></table><p>If your phone is not rooted or you just want Kali tools like Nmap, start with <strong>Rootless</strong>. If you want wireless attacks and HID tools, you need a supported device and full NetHunter. Deep details: <a href="kali-linux-nethunter.html">NetHunter</a> and the platform overview <a href="kali-linux-mobile.html">Mobile</a>.</p></section>
+<section class="art-sec" id="before"><h2>Before you start</h2><ul><li>Charge to 80%+ and back up the phone.</li><li>Rooting and flashing can <strong>void warranty</strong>, brick the device and trigger banking/security app issues.</li><li>Download only from <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">kali.org/get-kali</a> and verify SHA256 hashes. If it does not match, stop.</li><li>Free space: 8 GB or more for Kali chroot.</li></ul><div class="callout warn"><strong>⚠️ Careful</strong><p>Use Kali only on systems you own or have <strong>written permission</strong> to test. Practice in your own lab (virtual machines, Metasploitable, DVWA, Hack The Box / TryHackMe style labs). Unauthorised access is illegal. This page is for education.</p></div></section>
+<section class="art-sec" id="rootless"><h2>NetHunter Rootless via Termux</h2><p>Rootless runs Kali inside Termux with a chroot-like userland and needs no root. Install <strong>Termux</strong> from F-Droid (not the old Play Store build), then:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-setup-storage          # allow storage access
+pkg update &amp;&amp; pkg install -y wget
+wget -O install-nethunter-termux https://offs.ec/2MceZWr
+chmod +x install-nethunter-termux
+./install-nethunter-termux</code></pre></div><p>Choose the image size when asked (minimal is smaller, full has more tools). After install use:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>nethunter              # start a Kali CLI session
+nethunter kex passwd   # set the KeX (desktop) password
+nethunter kex &amp;          # start the Kali desktop on the phone (VNC)</code></pre></div><div class="callout note"><strong>📌 Note</strong><p>Check the official NetHunter Rootless page for the newest wrapper commands; the project updates them. The official docs also mention installing NetHunter KeX client and Hacker's Keyboard from the NetHunter Store.</p></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="full"><h2>NetHunter Lite and Full (overview)</h2><ol><li>Confirm your exact model is supported (GitLab holds 250+ kernels for 110+ devices).</li><li><strong>Unlock the bootloader</strong> (wipes data on most phones).</li><li>Flash stock AOSP or LineageOS if the guide for your device requires it.</li><li><strong>Root with Magisk</strong> (KernelSU is also supported in recent releases for patched kernels).</li><li>Download the NetHunter zip for your device, verify the hash, and flash through Magisk or recovery as directed.</li><li>Open the NetHunter app and complete the first-run setup.</li></ol><div class="callout warn"><strong>⚠️ Careful</strong><p>Follow your device's exact guide from kali.org. A wrong kernel can brick the phone. Do not mix files from other models.</p></div></section>
+<section class="art-sec" id="post"><h2>After installation</h2><ul><li>Grant all permissions to the NetHunter app (storage, superuser).</li><li>Open <em>Kali Chroot Manager</em> and confirm the chroot is installed.</li><li>Install helper apps (Hacker's Keyboard, NetHunter KeX client, terminal) from the NetHunter Store. The store is marked as not well maintained in the docs; uncheck the <em>privileged extension</em> option in its advanced settings.</li><li>Start <em>Kali Services</em> (SSH) and set custom commands.</li><li>Run <code>apt update &amp;&amp; apt full-upgrade</code> in the chroot.</li></ul></section>
+<section class="art-sec" id="uses"><h2>What can you do with it?</h2><ul><li>Network scanning and recon on your own Wi-Fi: <code>nmap</code>, <code>whatweb</code>.</li><li>Remote access to your VPS or lab from the phone over SSH.</li><li>Practice Linux commands anywhere (<a href="kali-linux-basic-commands.html">Basic Commands</a>).</li><li>With full NetHunter and supported hardware: HID keyboard attacks and wireless tests <em>in your own lab only</em>.</li></ul><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Install Termux from F-Droid and run the Rootless installer.</li><li>Start the CLI with <code>nethunter</code> and run <code>whoami</code> and <code>nmap -V</code>.</li><li>Write down your phone model and check if it is on the supported kernel list.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Can I install Kali Linux on any Android phone?</summary><p>NetHunter Rootless works on most phones through Termux. Full NetHunter needs a supported, rootable device.</p></details><details class="faq"><summary>Do I need root for Kali on Android?</summary><p>Not for Rootless. Lite and Full need root.</p></details><details class="faq"><summary>Is Kali on Android safe for my phone?</summary><p>Rootless is low risk. Unlocking the bootloader and flashing can void warranty and brick the device.</p></details><details class="faq"><summary>Which is better: NetHunter or Termux Kali?</summary><p>Termux/Rootless is easier; full NetHunter adds wireless injection, HID attacks and kernel features.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-nethunter.html"><small>🧰 Advanced</small><b>NetHunter</b></a><a href="kali-linux-mobile.html"><small>📱 Intermediate</small><b>Mobile</b></a><a href="kali-linux-arm.html"><small>🍓 Intermediate</small><b>ARM</b></a><a href="kali-linux-basic-commands.html"><small>⌨️ Beginner</small><b>Basic Commands</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-arm.html"><small>← Previous</small><b>ARM</b></a><a class="r" href="kali-linux-mobile.html"><small>Next →</small><b>Mobile</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux on ARM Devices | HackEr404</title>
+  <meta name="description" content="Raspberry Pi, Pine64 and other ARM boards: flash, boot, tune and troubleshoot.">
+  <meta name="keywords" content="kali linux raspberry pi, kali linux arm, kali linux pi 5, kali arm images, kali linux pine64, kali linux sd card">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-arm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux on ARM Devices | HackEr404">
+  <meta property="og:description" content="Raspberry Pi, Pine64 and other ARM boards: flash, boot, tune and troubleshoot.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-arm.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux on ARM Devices | HackEr404">
+  <meta name="twitter:description" content="Raspberry Pi, Pine64 and other ARM boards: flash, boot, tune and troubleshoot.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../web-dev.css">
+
+  <style>
+    .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.88rem;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+    .socials a:hover{transform:translateY(-2px);border-color:#00d9f5}
+    .ad-slot{min-height:60px;margin:18px 0;padding:12px;border-radius:12px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.12);text-align:center}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Kali Linux Course", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux on ARM Devices", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-arm.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux on ARM Devices", "description": "Raspberry Pi, Pine64 and other ARM boards: flash, boot, tune and troubleshoot.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-arm.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "image": "https://techacks404.github.io/404/images/kalicmd.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Raspberry Pi is best for Kali?", "acceptedAnswer": {"@type": "Answer", "text": "Pi 4 or 5 with 4 GB+ RAM and a good SSD or A1 card. Pi Zero 2 W is for tiny headless builds."}}, {"@type": "Question", "name": "What is the default login on Kali ARM?", "acceptedAnswer": {"@type": "Answer", "text": "kali / kali. Change it immediately."}}, {"@type": "Question", "name": "Does Kali Wi-Fi monitor mode work on Pi 5?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the internal chip with Nexmon. Use a compatible USB adapter."}}, {"@type": "Question", "name": "Why are tools missing on my ARM image?", "acceptedAnswer": {"@type": "Answer", "text": "Some images omit the default metapackage. Install kali-linux-default."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Course</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <div class="wrap crumbs"><a href="../../index.html">Home</a> / <a href="../hacking-tools-index.html">Tools</a> / <a href="kali-linux-tut-home.html">Kali Linux Course</a> / <span>ARM</span></div>
+  <div class="wrap layout">
+  <aside class="side"><h4>Kali Course</h4><p style="font-size:13px;margin-bottom:10px"><a href="kali-linux-tut-home.html">🗺️ Roadmap (Hub)</a></p><h4 style="margin-top:14px">Start Here</h4><ol style="counter-reset:s 0"><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="kali-linux-documentation.html">Documentation</a></li></ol><h4 style="margin-top:14px">Install on Computers</h4><ol style="counter-reset:s 2"><li><a href="install-kali-linux-desktop.html">Install on Desktop</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-usb.html">USB (Live + Persistence)</a></li></ol><h4 style="margin-top:14px">Windows</h4><ol style="counter-reset:s 6"><li><a href="kali-linux-wsl.html">WSL</a></li><li><a href="kali-win-kex.html">Win-KeX</a></li></ol><h4 style="margin-top:14px">Apple</h4><ol style="counter-reset:s 8"><li><a href="install-kali-linux-macos.html">Install on macOS</a></li></ol><h4 style="margin-top:14px">Cloud & Containers</h4><ol style="counter-reset:s 9"><li><a href="kali-linux-containers.html">Containers</a></li><li><a href="kali-linux-cloud.html">Cloud</a></li></ol><h4 style="margin-top:14px">ARM & Mobile</h4><ol style="counter-reset:s 11"><li><a class="on" href="kali-linux-arm.html">ARM</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-mobile.html">Mobile</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li></ol><h4 style="margin-top:14px">Tools & Commands</h4><ol style="counter-reset:s 15"><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Commands</a></li></ol></aside>
+  <main class="article">
+  <div class="art-head"><span class="badge">Intermediate</span><span class="step">Lesson 12 of 20 · ARM & Mobile</span>
+  <h1>🍓 Kali Linux on ARM Devices</h1><p class="lead">Kali runs on small ARM computers such as the Raspberry Pi, Pine64 boards, Chromebooks and many other devices. This guide explains which devices have images, how to flash them, first-boot steps, tool metapackages, Wi-Fi limits and how to build your own image with the ARM build scripts.</p>
+  <div class="outcomes"><h3>What you will learn</h3><ul><li>Supported ARM devices and image formats</li><li>Flashing with Raspberry Pi Imager and dd</li><li>First boot, default login and expanding storage</li><li>Installing tools: kali-linux-default and kali-linux-arm</li><li>Raspberry Pi 5 Wi-Fi note, power, cooling and build scripts</li></ul></div>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#devices">Supported devices</a></li><li><a href="#need">What you need</a></li><li><a href="#flash">Flash the image</a></li><li><a href="#first">First boot</a></li><li><a href="#tools">Install the tools</a></li><li><a href="#wifi">Wi-Fi, power and performance</a></li><li><a href="#build">Build your own ARM image</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></details></div>
+  <div class="ad-slot" id="ad-top-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <section class="art-sec" id="devices"><h2>Supported devices</h2><p>Kali publishes ARM images for roughly 50 devices. The most used:</p><table><thead><tr><th>Device family</th><th>Notes</th></tr></thead><tbody><tr><td>Raspberry Pi 3 / 4 / 400 / 5 / 500</td><td>64-bit images; Pi 2/3/4/400 also have 32-bit images</td></tr><tr><td>Raspberry Pi Zero 2 W</td><td>Pi-Tail style images for small, headless projects</td></tr><tr><td>Pine64 / Pinebook</td><td>Laptops and boards</td></tr><tr><td>Others</td><td>Banana Pi, BeagleBone Black, ODROID, CuBox, USB Armory, selected Chromebooks and more</td></tr></tbody></table><p>Download from the ARM section of <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">kali.org/get-kali</a> and verify the checksum as in <a href="install-kali-linux-desktop.html">Install on Desktop</a>.</p></section>
+<section class="art-sec" id="need"><h2>What you need</h2><ul><li>The board with its official power supply (low voltage causes random crashes).</li><li>microSD card: <strong>16 GB or more, Class 10 / A1</strong>, or a good USB SSD.</li><li>A card reader, monitor + keyboard or an Ethernet cable for SSH.</li><li>A heatsink or fan for Raspberry Pi 4/5 under load.</li></ul></section>
+<section class="art-sec" id="flash"><h2>Flash the image</h2><h3>Option 1: Raspberry Pi Imager</h3><ol><li>Open Raspberry Pi Imager.</li><li><em>Choose OS &gt; Other specific-purpose OS &gt; Kali Linux</em> and select your Pi model.</li><li>Choose your SD card and write.</li></ol><h3>Option 2: command line (Linux/macOS)</h3><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>lsblk                                     # find the card, e.g. /dev/sdX
+xzcat kali-linux-2026.2-raspberry-pi-arm64.img.xz | sudo dd of=/dev/sdX bs=4M status=progress
+sync</code></pre></div><div class="callout warn"><strong>⚠️ Careful</strong><p>Replace the file name with the image you downloaded and double-check <code>/dev/sdX</code>. The wrong device means lost data.</p></div></section>
+<div class="ad-slot" id="ad-mid-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div><section class="art-sec" id="first"><h2>First boot</h2><ul><li>Insert the card, connect HDMI/Ethernet and power.</li><li>Login: <code>kali</code> / <code>kali</code> on ARM images. <strong>Change it now</strong> with <code>passwd</code>.</li><li>The root file system expands on first boot on most images.</li></ul><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>passwd
+sudo apt update &amp;&amp; sudo apt -y full-upgrade
+hostnamectl
+df -h
+# headless access
+ssh kali@&lt;pi-ip&gt;</code></pre></div></section>
+<section class="art-sec" id="tools"><h2>Install the tools</h2><p>Some ARM images are small and do not include the usual default tool set. Add it:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-linux-default     # standard tool set
+sudo apt install -y kali-linux-arm         # ARM-friendly extras
+# CLI only (smallest)
+sudo apt install -y kali-linux-headless</code></pre></div><p>The Pi 5 image includes <code>kali-linux-default</code>. More about metapackages in <a href="kali-linux-tools-installation.html">Tools Installation</a>.</p></section>
+<section class="art-sec" id="wifi"><h2>Wi-Fi, power and performance</h2><ul><li><strong>Raspberry Pi 5:</strong> the internal Wi-Fi has no Nexmon monitor-mode support in Kali. Use a supported USB Wi-Fi adapter for wireless testing.</li><li>Pi 3/4/400 internal Wi-Fi can work with Nexmon in specific images; check the device page.</li><li>Use an SSD instead of SD for speed and reliability.</li><li>Check temperature: <code>vcgencmd measure_temp</code> (Raspberry Pi).</li></ul></section>
+<section class="art-sec" id="build"><h2>Build your own ARM image</h2><p>Kali's ARM build scripts live at <code>gitlab.com/kalilinux/build-scripts/kali-arm</code>. You need a Kali or Debian build host with about <strong>8 GB RAM</strong> (or swap).</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://gitlab.com/kalilinux/build-scripts/kali-arm
+cd kali-arm
+# read the README, run the installer for dependencies, then:
+# sudo ./raspberry-pi.sh   (use the script for your device)</code></pre></div><div class="practice"><h3>🏋️ Practice Tasks</h3><ul><li>Pick one board and note which image matches it.</li><li>Flash it, change the default password, update.</li><li>SSH in from your PC and run <code>nmap -sn</code> on your own lab network.</li></ul></div></section>
+
+  <section class="art-sec" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Which Raspberry Pi is best for Kali?</summary><p>Pi 4 or 5 with 4 GB+ RAM and a good SSD or A1 card. Pi Zero 2 W is for tiny headless builds.</p></details><details class="faq"><summary>What is the default login on Kali ARM?</summary><p>kali / kali. Change it immediately.</p></details><details class="faq"><summary>Does Kali Wi-Fi monitor mode work on Pi 5?</summary><p>Not on the internal chip with Nexmon. Use a compatible USB adapter.</p></details><details class="faq"><summary>Why are tools missing on my ARM image?</summary><p>Some images omit the default metapackage. Install <code>kali-linux-default</code>.</p></details></section>
+  <section class="art-sec" id="related"><h2>Related Kali Linux Guides</h2><div class="related-grid"><a href="kali-linux-mobile.html"><small>📱 Intermediate</small><b>Mobile</b></a><a href="kali-linux-tools-installation.html"><small>🧩 Intermediate</small><b>Tools Installation</b></a><a href="kali-linux-usb.html"><small>🔌 Beginner</small><b>USB (Live + Persistence)</b></a><a href="kali-linux-nethunter.html"><small>🧰 Advanced</small><b>NetHunter</b></a></div></section>
+  <div class="ad-slot" id="ad-bottom-native"><!-- PASTE MANUAL ADSTERRA / ADSENSE CODE HERE --></div>
+  <div class="prevnext"><a href="kali-linux-cloud.html"><small>← Previous</small><b>Cloud</b></a><a class="r" href="install-kali-linux-android.html"><small>Next →</small><b>Install on Android</b></a></div>
+  </main></div>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i> YT</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i> TG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Useful Links</h4><ul><li><a href="../../about.html">About Us</a></li><li><a href="../../privacy-policy.html">Privacy Policy</a></li><li><a href="mailto:helpteamhacker404@gmail.com">Email Us</a></li><li><a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener">Contact (Instagram)</a></li></ul></div>
+      <div><h4>Kali Course</h4><ul><li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li><li><a href="kali-linux-introduction.html">Introduction</a></li><li><a href="install-kali-linux-desktop.html">Install Kali</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../hacking-tools-index.html">Hacking Tools</a></li><li><a href="kali-linux-nethunter.html">NetHunter</a></li><li><a href="kali-linux-wsl.html">Kali on WSL</a></li><li><a href="kali-linux-virtual-machines.html">Kali in a VM</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+</body>
+</html>
