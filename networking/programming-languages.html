@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programming Languages: Types, Levels and Examples | HackEr404</title>
+  <meta name="description" content="Understand what a programming language is, the difference between machine, assembly and high-level languages, compilers vs interpreters, and popular examples.">
+  <meta name="keywords" content="programming languages, types of programming languages, high level language, low level language, compiler, interpreter, python, c, java, basics of computer science">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/networking/programming-languages.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Programming Languages: Types, Levels and Examples | HackEr404">
+  <meta property="og:description" content="Understand what a programming language is, the difference between machine, assembly and high-level languages, compilers vs interpreters, and popular examples.">
+  <meta property="og:url" content="https://techacks404.github.io/404/networking/programming-languages.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/net/programming-languages.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Programming Languages: Types, Levels and Examples | HackEr404">
+  <meta name="twitter:description" content="Understand what a programming language is, the difference between machine, assembly and high-level languages, compilers vs interpreters, and popular examples.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/net/programming-languages.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Programming Languages: Types, Levels and Examples", "description": "Understand what a programming language is, the difference between machine, assembly and high-level languages, compilers vs interpreters, and popular examples.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/networking/programming-languages.html", "image": "https://techacks404.github.io/404/images/net/programming-languages.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Networking", "item": "https://techacks404.github.io/404/networking/networking-basics.html"}, {"@type": "ListItem", "position": 3, "name": "Programming Languages: Types, Levels and Examples", "item": "https://techacks404.github.io/404/networking/programming-languages.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which programming language should a beginner learn first?", "acceptedAnswer": {"@type": "Answer", "text": "Python is a popular first choice because its syntax is short and readable. The best language is the one that matches your goal and has good learning material."}}, {"@type": "Question", "name": "Is HTML a programming language?", "acceptedAnswer": {"@type": "Answer", "text": "HTML is a markup language: it describes the structure of a page rather than giving step-by-step logic. It is usually combined with CSS and JavaScript."}}, {"@type": "Question", "name": "What is the difference between a compiler and an interpreter?", "acceptedAnswer": {"@type": "Answer", "text": "A compiler translates the whole program before it runs, while an interpreter translates and runs it piece by piece. Many modern languages use a mix of both."}}, {"@type": "Question", "name": "Why are there so many programming languages?", "acceptedAnswer": {"@type": "Answer", "text": "Different languages are designed for different jobs and trade-offs, such as speed, safety, simplicity or a particular platform."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../networking/networking-basics.html">Networking</a> &rsaquo; <span>Programming Languages: Types, Levels and Examples</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="networking-basics.html">&#127968; Computer & Networking Home</a></li></ul><h4>Computer Basics</h4><ul><li><a href="fundamental-concepts.html">Fundamental Concepts of Computers</a></li><li><a href="role-of-computer.html">Role of Computers in Today's World</a></li><li><a href="computer-system.html">Computer System</a></li><li><a href="hardware-and-software.html">Hardware and Software</a></li><li><a href="analog-and-digital.html">Analog and Digital Computers</a></li><li><a href="types-of-computer.html">Types of Computers</a></li><li><a href="generations-of-computer.html">Generations of Computers</a></li></ul><h4>Software</h4><ul><li><a href="operating-system.html">Operating System</a></li><li><a href="programming-languages.html" class="on">Programming Languages</a></li><li><a href="software-programming.html">Software Programming</a></li><li><a href="algorithm-flowchart.html">Algorithm and Flowchart</a></li><li><a href="computer-applications.html">Computer Applications</a></li><li><a href="windows-desktop-elements.html">Windows Desktop Elements</a></li><li><a href="computer-multimedia.html">Computer Multimedia</a></li></ul><h4>Data</h4><ul><li><a href="data-processing.html">Data Processing</a></li></ul><h4>Networking</h4><ul><li><a href="internet.html">The Internet</a></li><li><a href="computer-networking.html">Computer Networking</a></li><li><a href="networking-terminology.html">Computer Networking Terminology</a></li><li><a href="extranet.html">Intranet and Extranet</a></li><li><a href="mobile-computer.html">Mobile Computers</a></li><li><a href="electronic-commerce.html">Electronic Commerce</a></li></ul><h4>Security</h4><ul><li><a href="computer-security.html">Computer Security</a></li><li><a href="computer-threats.html">Computer Threats</a></li><li><a href="computer-virus.html">Computer Virus</a></li></ul><h4>Career and History</h4><ul><li><a href="computer-related-jobs.html">Computer Related Jobs</a></li><li><a href="computer-science-development.html">Computer Science: Development</a></li><li><a href="computer-science-innovators.html">Computer Science: Innovators</a></li></ul><h4>Reference</h4><ul><li><a href="computer-science-abbreviations.html">Computer Science: Abbreviations</a></li><li><a href="quick-guide.html">Quick Guide</a></li><li><a href="useful-resources.html">Useful Resources</a></li></ul><h4>Practice</h4><ul><li><a href="online-quiz.html">Online Quiz</a></li><li><a href="online-test.html">Online Test</a></li><li><a href="discussions.html">Discussions</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="programming-languages">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Programming Languages: Types, Levels and Examples</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">A <strong>programming language</strong> is a precise way to write instructions that a computer can carry out. There are hundreds of them, but they follow a small number of ideas. This lesson shows the levels of languages, how code becomes something the CPU can run and which languages are used for what.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Explain what a programming language is and why we need one</li><li>Distinguish machine, assembly and high-level languages</li><li>Describe the roles of compiler, interpreter and assembler</li><li>Match popular languages to their typical uses</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What is a programming language?</a></li><li><a href="#levels">Levels of programming languages</a></li><li><a href="#translators">Compilers, interpreters and assemblers</a></li><li><a href="#paradigms">Programming paradigms</a></li><li><a href="#examples">Popular languages and what they are used for</a></li><li><a href="#hello">The first program: Hello, World</a></li><li><a href="#pick">How to choose your first language</a></li><li><a href="#practice">Summary and practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/net/programming-languages.png" alt="Programming Languages: Types, Levels and Examples" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What is a programming language?</h2>
+<p>A CPU understands only electrical on/off states, written as the binary digits 0 and 1. Writing long programs in raw 0s and 1s would be slow and full of mistakes. Programming languages let people describe a task in a readable form, and special software translates that text into something the machine can execute.</p>
+<p>Every language has <strong>syntax</strong> (the spelling and grammar rules) and <strong>semantics</strong> (what the code means). A missing bracket is a syntax error; a program that runs but gives the wrong answer has a logic error. We build these programs step by step in <a href="software-programming.html">Software Programming</a>.</p>
+</section>
+      <section class="art-sec prose" id="levels">
+<h2>Levels of programming languages</h2>
+<h3>Machine language</h3>
+<p>The only language the CPU runs directly. It is a sequence of binary numbers and differs between CPU families. Nobody writes it by hand today.</p>
+<h3>Assembly language</h3>
+<p>Uses short names (mnemonics) instead of numbers, such as <code>ADD</code> or <code>MOV</code>. An <strong>assembler</strong> turns it into machine code. It is still tied to one CPU type but gives very fine control, so it is used in drivers, firmware and performance-critical parts.</p>
+<h3>High-level languages</h3>
+<p>Close to human language and independent of the particular CPU. One statement may turn into many machine instructions. Examples are Python, Java, C# and JavaScript. C is often called a middle-level language because it is readable yet gives close access to memory.</p><table><thead><tr><th>Level</th><th>Readability</th><th>Speed control</th><th>Portability</th></tr></thead><tbody><tr><td>Machine</td><td>Very hard</td><td>Total</td><td>None (one CPU family)</td></tr><tr><td>Assembly</td><td>Hard</td><td>Very high</td><td>Low</td></tr><tr><td>High-level</td><td>Easy</td><td>Good, handled by the translator</td><td>High</td></tr></tbody></table><p>The same idea - adding two numbers - looks very different at each level:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>High-level (Python):   total = a + b
+Assembly (x86 style):  MOV EAX, a
+                       ADD EAX, b
+                       MOV total, EAX
+Machine:               binary patterns (not shown)</code></pre></div>
+</section>
+      <section class="art-sec prose" id="translators">
+<h2>Compilers, interpreters and assemblers</h2>
+<p>A <strong>translator</strong> converts source code into machine code.</p><table><thead><tr><th>Translator</th><th>How it works</th><th>Result</th><th>Examples</th></tr></thead><tbody><tr><td>Assembler</td><td>Converts assembly to machine code</td><td>Executable file</td><td>NASM, GNU as</td></tr><tr><td>Compiler</td><td>Translates the whole program first, then you run the output</td><td>A separate executable (fast to run)</td><td>C, C++, Rust, Go</td></tr><tr><td>Interpreter</td><td>Reads and runs the code line by line</td><td>No separate file, easier to test</td><td>Python, Ruby, PHP</td></tr><tr><td>Hybrid</td><td>Compiles to an in-between form that a virtual machine runs</td><td>Bytecode</td><td>Java, C#</td></tr></tbody></table><p>Compiled programs usually start faster and run faster, while interpreted programs are quicker to edit and try. Modern languages blend both ideas, so treat this as a guide rather than a strict rule.</p>
+</section>
+      <section class="art-sec prose" id="paradigms">
+<h2>Programming paradigms</h2>
+<p>A <strong>paradigm</strong> is a style of organising code.</p><ul><li><strong>Procedural:</strong> a program is a list of steps grouped into functions (C, Pascal).</li><li><strong>Object-oriented:</strong> data and behaviour are packed into objects (Java, C++, Python).</li><li><strong>Functional:</strong> programs are built from functions that avoid changing shared data (Haskell, parts of JavaScript).</li><li><strong>Scripting:</strong> short programs that automate tasks and glue tools together (Bash, Python).</li></ul><p>Most languages are <em>multi-paradigm</em>, meaning you can mix styles. Whichever you use, the first thing to learn is how to plan the solution; see <a href="algorithm-flowchart.html">Algorithm and Flowchart</a>.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="examples">
+<h2>Popular languages and what they are used for</h2>
+<table><thead><tr><th>Language</th><th>First released (roughly)</th><th>Common uses</th></tr></thead><tbody><tr><td>C</td><td>early 1970s</td><td>Operating systems, embedded devices</td></tr><tr><td>C++</td><td>1980s</td><td>Games, browsers, high-performance software</td></tr><tr><td>Java</td><td>1995</td><td>Enterprise back ends, Android apps</td></tr><tr><td>JavaScript</td><td>1995</td><td>Web pages, servers (Node.js)</td></tr><tr><td>Python</td><td>early 1990s</td><td>Automation, data science, teaching, security scripts</td></tr><tr><td>SQL</td><td>1970s</td><td>Asking questions of databases</td></tr><tr><td>HTML / CSS</td><td>1990s</td><td>Describing structure and style of web pages (markup, not full programming languages)</td></tr><tr><td>Bash</td><td>1989</td><td>Shell scripts on Linux and macOS</td></tr></tbody></table><p>Security learners often start with Python and Bash because they speed up repetitive tasks; the <a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a> lesson shows the idea in a safe way. If you want to know how web code fits together first, read <a href="../bug-bounty/bb-web-basics.html">Web Basics</a>.</p>
+</section>
+      <section class="art-sec prose" id="hello">
+<h2>The first program: Hello, World</h2>
+<p>Programmers traditionally start by printing a greeting. Compare two languages:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>print(&quot;Hello, World!&quot;)</code></pre></div><div class="codebox"><div class="code-head"><span>c</span><button class="copy" type="button">Copy</button></div><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;Hello, World!\n&quot;);
+    return 0;
+}</code></pre></div><p>Python needs one line; C needs a header, a main function and a return value. This shows why Python is popular for beginners while C is chosen when direct control matters.</p>
+</section>
+      <section class="art-sec prose" id="pick">
+<h2>How to choose your first language</h2>
+<ol><li>Decide your goal (websites, automation, apps, games, security tools).</li>
+<li>Pick a language with plenty of beginner material - Python is a common choice.</li>
+<li>Write small programs every day instead of only reading.</li>
+<li>Learn the <em>ideas</em> (variables, decisions, loops, functions); they transfer to every other language.</li>
+<li>Add a second language after you are comfortable with the first.</li></ol><div class="callout tip"><strong>Tip</strong><p>Do not worry about picking the perfect language. After you learn one well, the next takes a fraction of the time.</p></div>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Summary and practice tasks</h2>
+<p>Languages range from machine code up to high-level languages, and translators bridge the gap. Next, put this into practice in <a href="software-programming.html">Software Programming</a>, or go back to <a href="operating-system.html">Operating System</a> to see what runs your code.</p><ul><li>Explain in your own words why a high-level language is more portable than assembly.</li><li>Install Python (or open an online editor) and run a Hello, World program.</li><li>Change the greeting to include your name and run it again.</li><li>List two languages that are compiled and two that are interpreted.</li><li>Find the language behind one app you use daily and note why it might have been chosen.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Which programming language should a beginner learn first?</summary><p>Python is a popular first choice because its syntax is short and readable. The best language is the one that matches your goal and has good learning material.</p></details><details class="faq"><summary>Is HTML a programming language?</summary><p>HTML is a markup language: it describes the structure of a page rather than giving step-by-step logic. It is usually combined with CSS and JavaScript.</p></details><details class="faq"><summary>What is the difference between a compiler and an interpreter?</summary><p>A compiler translates the whole program before it runs, while an interpreter translates and runs it piece by piece. Many modern languages use a mix of both.</p></details><details class="faq"><summary>Why are there so many programming languages?</summary><p>Different languages are designed for different jobs and trade-offs, such as speed, safety, simplicity or a particular platform.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="software-programming.html"><small>Guide</small><b>Software Programming</b></a><a href="algorithm-flowchart.html"><small>Guide</small><b>Algorithm and Flowchart</b></a><a href="operating-system.html"><small>Guide</small><b>Operating System</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a></div></section>
+
+      <div class="prevnext"><a href="operating-system.html"><small>&larr; Previous</small><b>Operating System</b></a><a class="r" href="software-programming.html"><small>Next &rarr;</small><b>Software Programming</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

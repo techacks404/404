@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware and Software: Differences, Types, Examples | HackEr404</title>
+  <meta name="description" content="Learn the difference between computer hardware and software, the types of software (system, application, utility), firmware, and examples with a comparison table.">
+  <meta name="keywords" content="hardware and software, difference between hardware and software, system software, application software, firmware, utility software">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/networking/hardware-and-software.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Hardware and Software: Differences, Types, Examples | HackEr404">
+  <meta property="og:description" content="Learn the difference between computer hardware and software, the types of software (system, application, utility), firmware, and examples with a comparison table.">
+  <meta property="og:url" content="https://techacks404.github.io/404/networking/hardware-and-software.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/net/hardware-and-software.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hardware and Software: Differences, Types, Examples | HackEr404">
+  <meta name="twitter:description" content="Learn the difference between computer hardware and software, the types of software (system, application, utility), firmware, and examples with a comparison table.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/net/hardware-and-software.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Hardware and Software", "description": "Learn the difference between computer hardware and software, the types of software (system, application, utility), firmware, and examples with a comparison table.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/networking/hardware-and-software.html", "image": "https://techacks404.github.io/404/images/net/hardware-and-software.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Networking", "item": "https://techacks404.github.io/404/networking/networking-basics.html"}, {"@type": "ListItem", "position": 3, "name": "Hardware and Software", "item": "https://techacks404.github.io/404/networking/hardware-and-software.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main difference between hardware and software?", "acceptedAnswer": {"@type": "Answer", "text": "Hardware is the physical equipment of a computer, while software is the set of programs and data that instruct the hardware."}}, {"@type": "Question", "name": "Is an operating system hardware or software?", "acceptedAnswer": {"@type": "Answer", "text": "It is system software. It manages the hardware and provides services to application programs."}}, {"@type": "Question", "name": "What is firmware?", "acceptedAnswer": {"@type": "Answer", "text": "Firmware is software stored on a chip in a device, such as the program that starts a motherboard or runs a router."}}, {"@type": "Question", "name": "Can a computer work without software?", "acceptedAnswer": {"@type": "Answer", "text": "Not usefully. Without at least firmware and an operating system the hardware cannot do any meaningful task."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../networking/networking-basics.html">Networking</a> &rsaquo; <span>Hardware and Software</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="networking-basics.html">&#127968; Computer & Networking Home</a></li></ul><h4>Computer Basics</h4><ul><li><a href="fundamental-concepts.html">Fundamental Concepts of Computers</a></li><li><a href="role-of-computer.html">Role of Computers in Today's World</a></li><li><a href="computer-system.html">Computer System</a></li><li><a href="hardware-and-software.html" class="on">Hardware and Software</a></li><li><a href="analog-and-digital.html">Analog and Digital Computers</a></li><li><a href="types-of-computer.html">Types of Computers</a></li><li><a href="generations-of-computer.html">Generations of Computers</a></li></ul><h4>Software</h4><ul><li><a href="operating-system.html">Operating System</a></li><li><a href="programming-languages.html">Programming Languages</a></li><li><a href="software-programming.html">Software Programming</a></li><li><a href="algorithm-flowchart.html">Algorithm and Flowchart</a></li><li><a href="computer-applications.html">Computer Applications</a></li><li><a href="windows-desktop-elements.html">Windows Desktop Elements</a></li><li><a href="computer-multimedia.html">Computer Multimedia</a></li></ul><h4>Data</h4><ul><li><a href="data-processing.html">Data Processing</a></li></ul><h4>Networking</h4><ul><li><a href="internet.html">The Internet</a></li><li><a href="computer-networking.html">Computer Networking</a></li><li><a href="networking-terminology.html">Computer Networking Terminology</a></li><li><a href="extranet.html">Intranet and Extranet</a></li><li><a href="mobile-computer.html">Mobile Computers</a></li><li><a href="electronic-commerce.html">Electronic Commerce</a></li></ul><h4>Security</h4><ul><li><a href="computer-security.html">Computer Security</a></li><li><a href="computer-threats.html">Computer Threats</a></li><li><a href="computer-virus.html">Computer Virus</a></li></ul><h4>Career and History</h4><ul><li><a href="computer-related-jobs.html">Computer Related Jobs</a></li><li><a href="computer-science-development.html">Computer Science: Development</a></li><li><a href="computer-science-innovators.html">Computer Science: Innovators</a></li></ul><h4>Reference</h4><ul><li><a href="computer-science-abbreviations.html">Computer Science: Abbreviations</a></li><li><a href="quick-guide.html">Quick Guide</a></li><li><a href="useful-resources.html">Useful Resources</a></li></ul><h4>Practice</h4><ul><li><a href="online-quiz.html">Online Quiz</a></li><li><a href="online-test.html">Online Test</a></li><li><a href="discussions.html">Discussions</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="hardware-and-software">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">8 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Hardware and Software</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Hardware is what you can touch; software is the set of instructions that makes the hardware useful. Neither works without the other. This lesson explains both, shows how software is classified, and gives a clear comparison.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Explain the difference between hardware and software</li><li>Classify software as system, application or utility</li><li>Understand firmware, drivers and licences</li><li>Compare hardware and software in a table</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#hardware">What is hardware?</a></li><li><a href="#software">What is software?</a></li><li><a href="#types">Types of software</a></li><li><a href="#firmware">Firmware and drivers</a></li><li><a href="#licence">How software is distributed</a></li><li><a href="#compare">Hardware versus software</a></li><li><a href="#interplay">How they work together</a></li><li><a href="#misc">Common misunderstandings</a></li><li><a href="#practice">Summary and practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/net/hardware-and-software.png" alt="Hardware and Software" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="hardware">
+<h2>What is hardware?</h2>
+<p><strong>Hardware</strong> means the physical parts of a computer: the things you can see, hold and, if you are unlucky, drop. Examples are the processor, memory modules, motherboard, disks, screen, keyboard and cables. They were introduced in <a href="computer-system.html">Computer System</a>.</p><table><thead><tr><th>Hardware group</th><th>Examples</th></tr></thead><tbody><tr><td>Processing</td><td>CPU, graphics processor (GPU)</td></tr><tr><td>Memory</td><td>RAM, cache, ROM chips</td></tr><tr><td>Storage</td><td>Hard disk, SSD, memory card, optical disc</td></tr><tr><td>Input</td><td>Keyboard, mouse, scanner, microphone</td></tr><tr><td>Output</td><td>Monitor, printer, speaker</td></tr><tr><td>Networking</td><td>Network card, router, Wi-Fi adapter</td></tr></tbody></table><p>Hardware can be <em>internal</em> (inside the case) or <em>peripheral</em> (connected from outside, such as a printer).</p>
+</section>
+      <section class="art-sec prose" id="software">
+<h2>What is software?</h2>
+<p><strong>Software</strong> is a set of programs and related data that tells the hardware what to do. You cannot touch it; it is stored as bits on a disk or in memory. A program is written by programmers (see <a href="programming-languages.html">Programming Languages</a>), translated into machine instructions, and then run by the processor.</p><p>A useful comparison: a music player (hardware) can play any song, but without a recording (software) it makes no sound. Likewise the best processor does nothing without a program.</p>
+</section>
+      <section class="art-sec prose" id="types">
+<h2>Types of software</h2>
+<h3>System software</h3><p>Manages and controls the computer itself. The <a href="operating-system.html">operating system</a> (Windows, macOS, Linux, Android) is the main example. Others include device drivers, which let the OS talk to a specific piece of hardware, and language translators such as compilers.</p><h3>Application software</h3><p>Helps users perform tasks: web browsers, word processors, spreadsheets, games, media players, accounting packages. Read more in <a href="computer-applications.html">Computer Applications</a>.</p><h3>Utility software</h3><p>Small programs that maintain or protect the system: antivirus, backup tools, disk cleanup, file compression. Security tools are explained in <a href="computer-security.html">Computer Security</a>.</p><table><thead><tr><th>Category</th><th>Purpose</th><th>Examples</th></tr></thead><tbody><tr><td>System software</td><td>Run and manage hardware</td><td>Windows, Linux, device drivers</td></tr><tr><td>Application software</td><td>Do user tasks</td><td>Browser, spreadsheet, game</td></tr><tr><td>Utility software</td><td>Maintain and protect</td><td>Antivirus, backup, compression tool</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="firmware">
+<h2>Firmware and drivers</h2>
+<p><strong>Firmware</strong> sits between hardware and software. It is a small program stored permanently on a chip inside a device, such as the UEFI/BIOS on a motherboard that starts the computer, or the code in a router or a printer. It can usually be updated, and updating firmware is an important security habit.</p><p>A <strong>driver</strong> is software that explains to the operating system how to use a particular device. When you plug in a new printer and the system says "installing driver", it is loading that translation layer.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="licence">
+<h2>How software is distributed</h2>
+<ul><li><strong>Proprietary (commercial)</strong> - you pay for a licence to use it; the source code is normally closed.</li><li><strong>Freeware</strong> - free to use but not necessarily open for modification.</li><li><strong>Shareware / trial</strong> - free to try for a limited period or with limited features.</li><li><strong>Open source</strong> - the source code is available under a licence that allows study, change and sharing, as with the Linux kernel.</li><li><strong>Cloud or SaaS</strong> - software runs on a provider's servers and you use it through a browser.</li></ul><p>Using pirated copies is unlawful and often carries malware. Prefer legal free or open-source options when budget is tight; the <a href="../tools/kali-linux-commands/kali-linux-introduction.html">Kali Linux introduction</a> shows one example of a large open-source distribution.</p>
+</section>
+      <section class="art-sec prose" id="compare">
+<h2>Hardware versus software</h2>
+<table><thead><tr><th>Point</th><th>Hardware</th><th>Software</th></tr></thead><tbody><tr><td>Nature</td><td>Physical, tangible</td><td>Logical, intangible</td></tr><tr><td>Can be touched</td><td>Yes</td><td>No</td></tr><tr><td>Wear and tear</td><td>Yes, parts age and fail</td><td>No physical wear, but bugs and outdated versions occur</td></tr><tr><td>Fixing problems</td><td>Repair or replace parts</td><td>Patch, update or reinstall</td></tr><tr><td>Copying</td><td>Must be manufactured</td><td>Can be copied digitally</td></tr><tr><td>Affected by viruses</td><td>No (though it can be attacked indirectly)</td><td>Yes</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="interplay">
+<h2>How they work together</h2>
+<p>When you open a photo editor, the operating system loads the program from storage into RAM, the CPU executes its instructions, the graphics hardware draws the window and the mouse sends your clicks back. Every layer relies on the one below it:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>User
+  -&gt; Application software (photo editor)
+    -&gt; Operating system (files, memory, drivers)
+      -&gt; Firmware
+        -&gt; Hardware (CPU, RAM, disk, screen)</code></pre></div><p>Problems can be in either layer. If a computer will not turn on at all, suspect hardware or power. If it starts but one program keeps crashing, suspect software.</p>
+</section>
+      <section class="art-sec prose" id="misc">
+<h2>Common misunderstandings</h2>
+<p>Beginners often mix up a few terms. A <strong>program</strong> is a set of instructions; a <strong>process</strong> is a program that is currently running. A file on your disk such as a photo is <em>data</em>, not software, although the program that opens it is software. A web page you view is content, while the browser displaying it is the application.</p><p>Another confusion is between the cloud and local software. When you edit a document in a browser, the program is running on a remote server, but your own device still needs hardware and system software to show it. Finally, remember that keeping software updated matters as much as buying good hardware: many failures and security problems come from old versions that were never patched.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Summary and practice tasks</h2>
+<p>Hardware is the physical machine, software is the instructions it runs, and firmware is software stored in hardware. Software is divided into system, application and utility types. Continue with <a href="analog-and-digital.html">Analog and Digital Computers</a>.</p><ul><li>List five hardware items and five software items you used today.</li><li>Decide whether each is system, application or utility software: Linux, a PDF reader, a disk backup tool, a printer driver.</li><li>Find out which firmware version your router or phone runs.</li><li>Explain in your own words why updating software is also a security matter.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the main difference between hardware and software?</summary><p>Hardware is the physical equipment of a computer, while software is the set of programs and data that instruct the hardware.</p></details><details class="faq"><summary>Is an operating system hardware or software?</summary><p>It is system software. It manages the hardware and provides services to application programs.</p></details><details class="faq"><summary>What is firmware?</summary><p>Firmware is software stored on a chip in a device, such as the program that starts a motherboard or runs a router.</p></details><details class="faq"><summary>Can a computer work without software?</summary><p>Not usefully. Without at least firmware and an operating system the hardware cannot do any meaningful task.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="computer-system.html"><small>Guide</small><b>Computer System</b></a><a href="operating-system.html"><small>Guide</small><b>Operating System</b></a><a href="programming-languages.html"><small>Guide</small><b>Programming Languages</b></a><a href="computer-applications.html"><small>Guide</small><b>Computer Applications</b></a></div></section>
+
+      <div class="prevnext"><a href="computer-system.html"><small>&larr; Previous</small><b>Computer System</b></a><a class="r" href="analog-and-digital.html"><small>Next &rarr;</small><b>Analog and Digital Computers</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
