@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing Bug Bounty Programs: VDP, Platforms, Scope | HackEr404</title>
+  <meta name="description" content="How to choose bug bounty programs: VDP vs paid, HackerOne, Bugcrowd, Intigriti and YesWeHack, how to read scope and policy, and what safe harbor really means.">
+  <meta name="keywords" content="choosing bug bounty programs, vdp vs bug bounty, hackerone, bugcrowd, intigriti, yeswehack, safe harbor, scope policy">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/bug-bounty/bb-choosing-programs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Choosing Bug Bounty Programs: VDP, Platforms, Scope | HackEr404">
+  <meta property="og:description" content="How to choose bug bounty programs: VDP vs paid, HackerOne, Bugcrowd, Intigriti and YesWeHack, how to read scope and policy, and what safe harbor really means.">
+  <meta property="og:url" content="https://techacks404.github.io/404/bug-bounty/bb-choosing-programs.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/bb/bb-choosing-programs.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Choosing Bug Bounty Programs: VDP, Platforms, Scope | HackEr404">
+  <meta name="twitter:description" content="How to choose bug bounty programs: VDP vs paid, HackerOne, Bugcrowd, Intigriti and YesWeHack, how to read scope and policy, and what safe harbor really means.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/bb/bb-choosing-programs.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Choosing Bug Bounty Programs and Targets", "description": "How to choose bug bounty programs: VDP vs paid, HackerOne, Bugcrowd, Intigriti and YesWeHack, how to read scope and policy, and what safe harbor really means.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/bug-bounty/bb-choosing-programs.html", "image": "https://techacks404.github.io/404/images/bb/bb-choosing-programs.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Bug Bounty", "item": "https://techacks404.github.io/404/bug-bounty/bug-bounty-guide.html"}, {"@type": "ListItem", "position": 3, "name": "Choosing Bug Bounty Programs and Targets", "item": "https://techacks404.github.io/404/bug-bounty/bb-choosing-programs.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should beginners choose VDPs or paid programmes?", "acceptedAnswer": {"@type": "Answer", "text": "Either works. VDPs are a safe way to learn the process, and paid programmes give more reward but more competition."}}, {"@type": "Question", "name": "Which platform is best?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single best. Compare programme quality, rules and your region, and check each platform's current terms."}}, {"@type": "Question", "name": "Does safe harbor make everything legal?", "acceptedAnswer": {"@type": "Answer", "text": "No. It covers only what the policy permits, in scope, and it is not a substitute for the law or for legal advice."}}, {"@type": "Question", "name": "What if a programme has no scope list?", "acceptedAnswer": {"@type": "Answer", "text": "Treat it carefully, ask the contact address for clarification before testing and do not assume anything is allowed."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a> &rsaquo; <span>Choosing Bug Bounty Programs and Targets</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="bug-bounty-guide.html">&#127968; Bug Bounty Roadmap</a></li></ul><h4>Phase 1: Foundations</h4><ul><li><a href="bb-networking-linux.html">Networking and Linux for Bug Bounty</a></li><li><a href="bb-web-basics.html">Web Basics: HTML, JavaScript, APIs, DevTools</a></li><li><a href="bb-security-concepts.html">Security Concepts: AuthN, AuthZ, OWASP Top 10</a></li></ul><h4>Phase 2: Labs and Core Bugs</h4><ul><li><a href="bb-safe-labs.html">Safe Practice Labs</a></li><li><a href="bb-proxy-mastery.html">Proxy Mastery: Burp, ZAP, Caido</a></li><li><a href="bb-idor-access-control.html">IDOR and Broken Access Control</a></li><li><a href="bb-xss.html">Cross-Site Scripting (XSS)</a></li><li><a href="bb-ssrf.html">Server-Side Request Forgery (SSRF)</a></li><li><a href="bb-sql-injection.html">SQL Injection for Bug Bounty</a></li><li><a href="bb-auth-bypass.html">Authentication Bypass and Session Flaws</a></li></ul><h4>Phase 3: Recon and Automation</h4><ul><li><a href="bb-recon-attack-surface.html">Reconnaissance and Attack Surface Mapping</a></li><li><a href="bb-automation-scripting.html">Scripting and Automation</a></li></ul><h4>Phase 4: Live Hunting</h4><ul><li><a href="bb-choosing-programs.html" class="on">Choosing Programs and Targets</a></li><li><a href="bb-business-logic.html">Business Logic Flaws and Race Conditions</a></li><li><a href="bb-writing-reports.html">Writing Crisp Bug Reports</a></li><li><a href="bb-legal-scope-ethics.html">Scope, Law and Ethics</a></li></ul><h4>Phase 5: Specialization</h4><ul><li><a href="bb-specialization.html">Specialization Paths</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="bb-choosing-programs">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">8 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Choosing Bug Bounty Programs and Targets</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Your results depend a lot on where you hunt. A good programme has clear scope, fair rules and responsive staff. This page compares programme types and platforms, shows how to read a policy and explains safe harbor, the promise that protects good-faith researchers.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Tell a vulnerability disclosure programme from a paid bounty</li><li>Compare the major platforms</li><li>Read scope, rules and rewards critically</li><li>Understand what safe harbor does and does not cover</li><li>Pick a first programme sensibly</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#types">VDPs, bounties and private programmes</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#scope-read">Reading scope and policy</a></li><li><a href="#safe">Safe harbor</a></li><li><a href="#pick">How to pick a first programme</a></li><li><a href="#expect">Expectations: duplicates, rejections and patience</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/bb/bb-choosing-programs.png" alt="Choosing Bug Bounty Programs and Targets" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="types">
+<h2>VDPs, bounties and private programmes</h2>
+<p>A <strong>vulnerability disclosure programme (VDP)</strong> is a published way to report security problems. It may give thanks or recognition but no money. A <strong>bug bounty programme</strong> pays rewards for valid reports, usually by severity. Some are <strong>public</strong> and open to anyone; others are <strong>private</strong>, invitation-only and often based on your reputation.</p><table><thead><tr><th>Type</th><th>Reward</th><th>Competition</th><th>Good for</th></tr></thead><tbody><tr><td>VDP</td><td>Usually none (sometimes swag or points)</td><td>Varies</td><td>Learning the process, building a report history</td></tr><tr><td>Public bounty</td><td>Money by severity</td><td>High</td><td>Practising on real systems with clear rules</td></tr><tr><td>Private bounty</td><td>Money, often better odds</td><td>Lower, invite only</td><td>Experienced hunters with a track record</td></tr><tr><td>Self-hosted programmes</td><td>Set by the company</td><td>Varies</td><td>Companies with their own policy page</td></tr></tbody></table><p>For beginners, VDPs are a legitimate place to practise report writing, even if money is absent. Treat money as a bonus, not the goal, at first.</p><div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div>
+</section>
+      <section class="art-sec prose" id="platforms">
+<h2>Platforms</h2>
+<p>Platforms host many programmes, handle triage and payments and standardise report forms. Popular ones include HackerOne, Bugcrowd, Intigriti and YesWeHack. They differ in programme mix, regional focus and features, so look at each one's current rules rather than relying on rumours.</p><table><thead><tr><th>Platform</th><th>Notes (check current details)</th></tr></thead><tbody><tr><td>HackerOne</td><td>Large catalogue, reputation and signal systems, many public programmes</td></tr><tr><td>Bugcrowd</td><td>Mix of public and private, severity taxonomy used for rewards</td></tr><tr><td>Intigriti</td><td>European focus with many European companies</td></tr><tr><td>YesWeHack</td><td>European platform, also hosts public sector programmes</td></tr></tbody></table><p>Create accounts with accurate details, read the platform's code of conduct and keep your profile professional. Payment and tax requirements depend on your country; check them rather than assuming.</p>
+</section>
+      <section class="art-sec prose" id="scope-read">
+<h2>Reading scope and policy</h2>
+<p>Read the entire policy before you send a single request. Things to extract:</p><ul><li><strong>In-scope assets</strong> and what counts for each (wildcards, specific apps, mobile apps, APIs).</li><li><strong>Out-of-scope assets and bug types</strong>: commonly excluded items include denial of service, social engineering, physical attacks, automated mass scanning and low-impact issues such as missing headers.</li><li><strong>Testing rules</strong>: rate limits, required accounts, forbidden data access, and whether you may use automated tools.</li><li><strong>Reward table</strong>: severity bands and what is excluded from payment.</li><li><strong>Response times</strong>: how quickly the team usually triages and pays.</li><li><strong>Disclosure terms</strong>: whether you may publish after a fix and under what conditions.</li></ul><p>Copy the key points into your notes with the date; policies change. The recon rules built on this are in <a href="bb-recon-attack-surface.html">Reconnaissance and Attack Surface Mapping</a>.
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="safe">
+<h2>Safe harbor</h2>
+<p><strong>Safe harbor</strong> is a statement in a policy that the company will not take legal action against, or support prosecution of, researchers who follow the rules in good faith. It is valuable but limited:</p><ul><li>It only covers the activity the policy describes and only the assets in scope.</li><li>It usually does not bind third parties, such as hosting providers or other companies whose systems are involved.</li><li>Programmes without a safe-harbor statement give you less reassurance. Treat that as a reason for extra caution.</li><li>Safe harbor is a promise from the company, not a law. This is general information and not legal advice.</li></ul><p>More on this in <a href="bb-legal-scope-ethics.html">Scope, Law and Ethics</a>.
+</section>
+      <section class="art-sec prose" id="pick">
+<h2>How to pick a first programme</h2>
+<ol><li>Choose a programme with a <strong>clear, recent, well-written policy</strong> and an explicit safe-harbor statement.</li><li>Prefer applications you can understand. A product you already use as a customer is easier to learn.</li><li>Check responsiveness: do resolved reports show reasonable timelines?</li><li>Avoid programmes whose scope is vague or whose rules conflict.</li><li>Start with a small scope instead of a giant wildcard, and learn one feature thoroughly.</li><li>Do not chase high payouts. Heavily tested programmes are crowded for beginners.</li></ol><div class="callout note"><strong>Note</strong><p>Practise first in <a href="bb-safe-labs.html">Safe Practice Labs</a>. Hunting on real programmes is easier once you can already recognise common bug classes such as <a href="bb-xss.html">XSS</a> and <a href="bb-idor-access-control.html">IDOR</a>.</p></div>
+</section>
+      <section class="art-sec prose" id="expect">
+<h2>Expectations: duplicates, rejections and patience</h2>
+<p>Many reports are closed as duplicates (someone reported the same issue first), informational (real but low impact), not applicable or out of scope. This is normal. Reputation systems reward accurate, well-explained reports, so quality beats volume. Respond to triage questions politely and quickly. Learn from each outcome: read the reasoning, adjust your approach and keep your notes. A practical habit is a short review after every closed report: what did the triager see that I missed, was the scope reading wrong, and was the impact explained clearly? Also remember that response speed, bounty size and duplicate rates differ widely between programmes, so keep a simple log of your own experience with each one and drop programmes that consistently waste your time or ignore their own policy. Writing technique is covered in <a href="bb-writing-reports.html">Writing Crisp Bug Reports</a>.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Read three public programme policies and compare their out-of-scope lists.</li><li>Find the safe-harbor statement in one policy and summarise it in your own words.</li><li>Make a scoring sheet (clarity, safe harbor, responsiveness, scope size) and rate two programmes.</li><li>List which bug classes you can already test safely in a lab and match them to programme scopes.</li><li>Create a note template that records the policy date and key rules.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Should beginners choose VDPs or paid programmes?</summary><p>Either works. VDPs are a safe way to learn the process, and paid programmes give more reward but more competition.</p></details><details class="faq"><summary>Which platform is best?</summary><p>There is no single best. Compare programme quality, rules and your region, and check each platform's current terms.</p></details><details class="faq"><summary>Does safe harbor make everything legal?</summary><p>No. It covers only what the policy permits, in scope, and it is not a substitute for the law or for legal advice.</p></details><details class="faq"><summary>What if a programme has no scope list?</summary><p>Treat it carefully, ask the contact address for clarification before testing and do not assume anything is allowed.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="bb-legal-scope-ethics.html"><small>Guide</small><b>Scope, Law and Ethics</b></a><a href="bb-recon-attack-surface.html"><small>Guide</small><b>Reconnaissance and Attack Surface Mapping</b></a><a href="bb-writing-reports.html"><small>Guide</small><b>Writing Crisp Bug Reports</b></a><a href="bb-safe-labs.html"><small>Guide</small><b>Safe Practice Labs</b></a></div></section>
+
+      <div class="prevnext"><a href="bb-automation-scripting.html"><small>&larr; Previous</small><b>Scripting and Automation</b></a><a class="r" href="bb-business-logic.html"><small>Next &rarr;</small><b>Business Logic Flaws and Race Conditions</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

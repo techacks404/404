@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Logic Flaws and Race Conditions Explained | HackEr404</title>
+  <meta name="description" content="Understand business logic vulnerabilities and race conditions: how they appear, why scanners miss them, how to reason about state, chain impact and how teams fix them.">
+  <meta name="keywords" content="business logic flaws, race conditions, bug bounty logic bugs, state changes, workflow bypass, chaining vulnerabilities">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/bug-bounty/bb-business-logic.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Business Logic Flaws and Race Conditions Explained | HackEr404">
+  <meta property="og:description" content="Understand business logic vulnerabilities and race conditions: how they appear, why scanners miss them, how to reason about state, chain impact and how teams fix them.">
+  <meta property="og:url" content="https://techacks404.github.io/404/bug-bounty/bb-business-logic.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/bb/bb-business-logic.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Business Logic Flaws and Race Conditions Explained | HackEr404">
+  <meta name="twitter:description" content="Understand business logic vulnerabilities and race conditions: how they appear, why scanners miss them, how to reason about state, chain impact and how teams fix them.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/bb/bb-business-logic.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Business Logic Flaws and Race Conditions: Concepts and Fixes", "description": "Understand business logic vulnerabilities and race conditions: how they appear, why scanners miss them, how to reason about state, chain impact and how teams fix them.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/bug-bounty/bb-business-logic.html", "image": "https://techacks404.github.io/404/images/bb/bb-business-logic.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Bug Bounty", "item": "https://techacks404.github.io/404/bug-bounty/bug-bounty-guide.html"}, {"@type": "ListItem", "position": 3, "name": "Business Logic Flaws and Race Conditions: Concepts and Fixes", "item": "https://techacks404.github.io/404/bug-bounty/bb-business-logic.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do scanners miss business logic flaws?", "acceptedAnswer": {"@type": "Answer", "text": "The flaws depend on the meaning of the application's rules, which tools cannot know. A human has to understand the intended behaviour."}}, {"@type": "Question", "name": "What is a race condition in simple words?", "acceptedAnswer": {"@type": "Answer", "text": "It is a bug where results depend on which of two near-simultaneous requests wins, usually because a check and an update are not done as one step."}}, {"@type": "Question", "name": "How do developers prevent race conditions?", "acceptedAnswer": {"@type": "Answer", "text": "By making the check and the change atomic, using transactions, locks or unique constraints, and by designing operations to be idempotent."}}, {"@type": "Question", "name": "Can I test logic flaws on a live site?", "acceptedAnswer": {"@type": "Answer", "text": "Only within the programme rules, with your own accounts, and avoiding real financial or data impact. Practise first in your own lab."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a> &rsaquo; <span>Business Logic Flaws and Race Conditions: Concepts and Fixes</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="bug-bounty-guide.html">&#127968; Bug Bounty Roadmap</a></li></ul><h4>Phase 1: Foundations</h4><ul><li><a href="bb-networking-linux.html">Networking and Linux for Bug Bounty</a></li><li><a href="bb-web-basics.html">Web Basics: HTML, JavaScript, APIs, DevTools</a></li><li><a href="bb-security-concepts.html">Security Concepts: AuthN, AuthZ, OWASP Top 10</a></li></ul><h4>Phase 2: Labs and Core Bugs</h4><ul><li><a href="bb-safe-labs.html">Safe Practice Labs</a></li><li><a href="bb-proxy-mastery.html">Proxy Mastery: Burp, ZAP, Caido</a></li><li><a href="bb-idor-access-control.html">IDOR and Broken Access Control</a></li><li><a href="bb-xss.html">Cross-Site Scripting (XSS)</a></li><li><a href="bb-ssrf.html">Server-Side Request Forgery (SSRF)</a></li><li><a href="bb-sql-injection.html">SQL Injection for Bug Bounty</a></li><li><a href="bb-auth-bypass.html">Authentication Bypass and Session Flaws</a></li></ul><h4>Phase 3: Recon and Automation</h4><ul><li><a href="bb-recon-attack-surface.html">Reconnaissance and Attack Surface Mapping</a></li><li><a href="bb-automation-scripting.html">Scripting and Automation</a></li></ul><h4>Phase 4: Live Hunting</h4><ul><li><a href="bb-choosing-programs.html">Choosing Programs and Targets</a></li><li><a href="bb-business-logic.html" class="on">Business Logic Flaws and Race Conditions</a></li><li><a href="bb-writing-reports.html">Writing Crisp Bug Reports</a></li><li><a href="bb-legal-scope-ethics.html">Scope, Law and Ethics</a></li></ul><h4>Phase 5: Specialization</h4><ul><li><a href="bb-specialization.html">Specialization Paths</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="bb-business-logic">
+      <header class="art-head">
+        <span class="badge">Advanced</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Business Logic Flaws and Race Conditions: Concepts and Fixes</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Business logic flaws are not about strange characters; they are about an application whose rules can be used in a way its designers never imagined. They are hard for scanners to find, which makes careful thinking valuable. This page explains the ideas, race conditions and how teams fix them.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Define a business logic flaw with examples</li><li>Understand state, sequence and trust assumptions</li><li>Explain race conditions and why they happen</li><li>See how small issues can chain into larger impact</li><li>Describe the usual fixes</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What is a business logic flaw?</a></li><li><a href="#state">Thinking in states and transitions</a></li><li><a href="#race">Race conditions</a></li><li><a href="#chain">Chaining and impact</a></li><li><a href="#fix">How teams fix these problems</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/bb/bb-business-logic.png" alt="Business Logic Flaws and Race Conditions: Concepts and Fixes" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What is a business logic flaw?</h2>
+<p>Every application encodes rules: a coupon can be used once, you cannot withdraw more than your balance, an order must be paid before it ships. A <strong>business logic flaw</strong> is a gap between the rule the business intended and the rule the code actually enforces. Input may be perfectly well formed. The problem is that the <em>combination</em> of actions is allowed when it should not be.</p><table><thead><tr><th>Intended rule</th><th>Possible gap</th></tr></thead><tbody><tr><td>A discount code is single use</td><td>The check and the 'mark as used' step are separate</td></tr><tr><td>Steps must run in order</td><td>Later step can be requested directly</td></tr><tr><td>Price comes from the catalogue</td><td>Server trusts a price sent by the client</td></tr><tr><td>Only the owner can cancel</td><td>Rule is checked in the interface but not on the server</td></tr><tr><td>Trial limited to one per person</td><td>Identity check uses a field that is easy to vary</td></tr></tbody></table><p>Because the issues depend on the product, there are no signature patterns for scanners. Understanding the feature is the skill.</p><div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div>
+</section>
+      <section class="art-sec prose" id="state">
+<h2>Thinking in states and transitions</h2>
+<p>Draw the feature as a small state machine: states (cart, paid, shipped, refunded) and the actions that move between them. Then ask structured questions:</p><ul><li>Which transitions should be impossible? Does the server actually forbid them, or only the user interface?</li><li>What happens if an action is repeated, skipped or done in a different order?</li><li>Which values does the server accept from the client that it should calculate itself (prices, roles, quantities, status)?</li><li>What happens at limits: zero, very large, negative, empty or repeated values?</li><li>What assumptions does a later step make about an earlier step having happened?</li></ul><p>These questions are the logic-testing version of access-control thinking in <a href="bb-idor-access-control.html">IDOR and Broken Access Control</a>. Test only with your own accounts and test data, and avoid actions that cause real financial effects.
+</section>
+      <section class="art-sec prose" id="race">
+<h2>Race conditions</h2>
+<p>A <strong>race condition</strong> exists when the outcome depends on the timing of two or more operations that run at nearly the same moment. A classic web version is a <em>check-then-act</em> gap:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>1. Request A reads the balance: 100
+2. Request B reads the balance: 100        (before A has written anything)
+3. A checks 100 &gt;= 80, then subtracts 80
+4. B checks 100 &gt;= 80, then subtracts 80
+   -&gt; the same funds were allowed to be used twice</code></pre></div><p>The rule 'cannot spend more than you have' held for each request on its own but failed when they overlapped. It affects anything with a limited resource: single-use codes, stock counts, rate limits, invitation slots and one-time tokens.</p><div class="callout warn"><strong>Careful</strong><p>Do not test timing issues against live systems that handle money, stock or real users unless the policy explicitly permits it. Reproduce the concept in your own lab app. Keep any live proof to the smallest possible, harmless case and describe the rest.</p></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="chain">
+<h2>Chaining and impact</h2>
+<p>Individual small problems can combine. A low-severity information leak plus a weak recovery flow may become account takeover; a missing check on one API route plus an easily guessed identifier may expose other people's records. When you notice a chain, describe each link separately, show that every link is real in your own test data and explain the combined result. Do not stretch: claim only what you demonstrated. Link the story to business harm, such as revenue loss, privacy exposure or trust, as taught in <a href="bb-writing-reports.html">Writing Crisp Bug Reports</a>. Weaknesses in login and recovery steps are explored in <a href="bb-auth-bypass.html">Authentication Bypass and Session Flaws</a>.</p>
+</section>
+      <section class="art-sec prose" id="fix">
+<h2>How teams fix these problems</h2>
+<table><thead><tr><th>Problem</th><th>Typical fix</th></tr></thead><tbody><tr><td>Rule only enforced in the UI</td><td>Enforce every rule on the server for every route and API</td></tr><tr><td>Client supplies price, role or status</td><td>Calculate or look these up server-side; ignore client values</td></tr><tr><td>Check-then-act race</td><td>Atomic operations, database transactions with proper locking, unique constraints, idempotency keys</td></tr><tr><td>Steps skippable</td><td>Track workflow state on the server and verify the previous step each time</td></tr><tr><td>Single-use codes reusable</td><td>Mark as used in the same atomic operation that grants the benefit</td></tr><tr><td>Abuse at scale</td><td>Rate limits, monitoring, anomaly alerts and clear business rules for edge cases</td></tr></tbody></table><p>A good report suggests such a fix and notes that the logic should be tested again with concurrent and out-of-order requests after patching.
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Pick a shopping or booking app you use and draw its state diagram, marking transitions that should be impossible.</li><li>In a lab app you build, write a coupon feature, make it vulnerable to the check-then-act gap, and then fix it with a database constraint.</li><li>List five values a client sends that a server should never trust.</li><li>Read about idempotency keys in a payment API's documentation and explain their purpose.</li><li>Write a short fictional report about a workflow step that can be skipped, including the fix.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why do scanners miss business logic flaws?</summary><p>The flaws depend on the meaning of the application's rules, which tools cannot know. A human has to understand the intended behaviour.</p></details><details class="faq"><summary>What is a race condition in simple words?</summary><p>It is a bug where results depend on which of two near-simultaneous requests wins, usually because a check and an update are not done as one step.</p></details><details class="faq"><summary>How do developers prevent race conditions?</summary><p>By making the check and the change atomic, using transactions, locks or unique constraints, and by designing operations to be idempotent.</p></details><details class="faq"><summary>Can I test logic flaws on a live site?</summary><p>Only within the programme rules, with your own accounts, and avoiding real financial or data impact. Practise first in your own lab.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="bb-idor-access-control.html"><small>Guide</small><b>IDOR and Broken Access Control</b></a><a href="bb-auth-bypass.html"><small>Guide</small><b>Authentication Bypass and Session Flaws</b></a><a href="bb-writing-reports.html"><small>Guide</small><b>Writing Crisp Bug Reports</b></a><a href="bb-safe-labs.html"><small>Guide</small><b>Safe Practice Labs</b></a></div></section>
+
+      <div class="prevnext"><a href="bb-choosing-programs.html"><small>&larr; Previous</small><b>Choosing Programs and Targets</b></a><a class="r" href="bb-writing-reports.html"><small>Next &rarr;</small><b>Writing Crisp Bug Reports</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
