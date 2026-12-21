@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tmux in Termux: Multitasking and Sessions Guide | HackEr404</title>
+  <meta name="description" content="Learn tmux in Termux: create sessions, split panes, detach and reattach, copy text and configure tmux.conf to run several tasks on one Android screen.">
+  <meta name="keywords" content="termux tmux, tmux android, termux multitasking, tmux sessions, tmux panes, termux split screen, tmux.conf">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-tmux-multitasking.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="tmux in Termux: Multitasking and Sessions Guide | HackEr404">
+  <meta property="og:description" content="Learn tmux in Termux: create sessions, split panes, detach and reattach, copy text and configure tmux.conf to run several tasks on one Android screen.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-tmux-multitasking.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-tmux-multitasking.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="tmux in Termux: Multitasking and Sessions Guide | HackEr404">
+  <meta name="twitter:description" content="Learn tmux in Termux: create sessions, split panes, detach and reattach, copy text and configure tmux.conf to run several tasks on one Android screen.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-tmux-multitasking.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "tmux and Multitasking in Termux", "description": "Learn tmux in Termux: create sessions, split panes, detach and reattach, copy text and configure tmux.conf to run several tasks on one Android screen.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-tmux-multitasking.html", "image": "https://techacks404.github.io/404/images/tx/termux-tmux-multitasking.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "tmux and Multitasking in Termux", "item": "https://techacks404.github.io/404/termux/termux-tmux-multitasking.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is tmux the same as Termux sessions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Termux sessions are managed by the Android app, while tmux is a program running inside a session that creates its own windows and panes and can be detached."}}, {"@type": "Question", "name": "Why does Ctrl+b do nothing on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "The phone keyboard has no Ctrl key. Enable the extra keys row, tap CTRL, then tap b, and release before pressing the next key."}}, {"@type": "Question", "name": "Will tmux keep my job running if Android closes Termux?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the whole Termux process is killed. tmux helps when you simply switch apps; use a wake lock and battery settings, or run the job on a server."}}, {"@type": "Question", "name": "Can I use tmux over SSH?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is one of the best uses. Start tmux on the remote machine so your work survives a dropped connection."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>tmux and Multitasking in Termux</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html" class="on">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-tmux-multitasking">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>tmux and Multitasking in Termux</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">A phone screen is small and Android may pause apps in the background, yet you often want an editor, a server and a shell open together. <strong>tmux</strong> is a terminal multiplexer that gives you several windows and panes inside one Termux session, and lets a job keep running after you detach from it.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install tmux and start, detach and reattach named sessions</li><li>Split the screen into panes and move between windows</li><li>Copy text and scroll back using copy mode</li><li>Write a small ~/.tmux.conf with mouse support</li><li>Combine tmux with SSH and wake locks for long jobs</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#why">Why use tmux on a phone</a></li><li><a href="#install">Install and first session</a></li><li><a href="#keys">Essential key bindings</a></li><li><a href="#layout">A sample mobile workflow</a></li><li><a href="#copy">Scrolling and copying text</a></li><li><a href="#conf">A small tmux.conf</a></li><li><a href="#long">Long jobs, SSH and limits</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-tmux-multitasking.png" alt="tmux and Multitasking in Termux" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="why">
+<h2>Why use tmux on a phone</h2>
+<p>Termux already supports multiple sessions: swipe in from the left edge of the screen and you get a drawer where you can start new shells. That is fine for two or three tasks, but each session is a separate Android-level object. If you close the app or Android reclaims memory, those sessions can be lost. tmux adds a second layer: a background server process that owns your windows. You attach to it when you want to look, and detach when you do not.</p><p>There are three practical benefits. First, <strong>organisation</strong>: one window for editing code, one for a running script, one for logs. Second, <strong>persistence while Termux stays alive</strong>: you can leave a long download or build running, switch to another app, and come back to the same screen. Third, <strong>the same workflow on every machine</strong>: tmux behaves identically on a laptop, a cloud server and your phone, so the skills transfer directly to the SSH lessons (see <a href='termux-ssh-setup.html'>SSH in Termux</a>).</p><p>tmux is not magic. If Android kills the whole Termux process, the tmux server dies with it, and the jobs stop. Later sections explain how a wake lock and battery settings reduce that risk.</p>
+</section>
+      <section class="art-sec prose" id="install">
+<h2>Install and first session</h2>
+<p>Make sure your package lists are fresh (see <a href='termux-first-setup.html'>Termux First Setup</a>), then install tmux with the normal package manager described in <a href='termux-pkg-package-manager.html'>pkg and apt</a>.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg update
+pkg install tmux
+tmux -V</code></pre></div><p>Start a named session. Names make it easy to find your work later.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>tmux new -s work</code></pre></div><p>You now see a green status bar at the bottom. Everything you type happens inside tmux. To leave without stopping anything, press the prefix key <code>Ctrl+b</code>, release it, then press <code>d</code>. You are back at the normal prompt, and the session continues in the background.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>tmux ls              # list sessions
+tmux attach -t work  # reattach by name
+tmux kill-session -t work  # stop it for good</code></pre></div><div class="callout tip"><strong>Tip</strong><p>On the phone keyboard there is no physical Ctrl key. Turn on the Termux extra keys row (see <a href='termux-customization.html'>Customize Termux</a>) and tap <strong>CTRL</strong>, then <strong>b</strong>. Alternatively hold the volume-down key as Ctrl, as explained in <a href='hidden-termux-tricks.html'>Hidden Termux Tricks</a>.</p></div>
+</section>
+      <section class="art-sec prose" id="keys">
+<h2>Essential key bindings</h2>
+<p>Every tmux command starts with the prefix, <code>Ctrl+b</code> by default. Press the prefix, release it, then press the second key. The table lists the bindings you will use daily.</p><table><thead><tr><th>Keys after prefix</th><th>Action</th></tr></thead><tbody><tr><td><code>c</code></td><td>Create a new window</td></tr><tr><td><code>n</code> / <code>p</code></td><td>Next / previous window</td></tr><tr><td><code>0</code> to <code>9</code></td><td>Jump to window by number</td></tr><tr><td><code>,</code></td><td>Rename the current window</td></tr><tr><td><code>%</code></td><td>Split the pane left and right</td></tr><tr><td><code>"</code></td><td>Split the pane top and bottom</td></tr><tr><td>Arrow keys</td><td>Move to the pane in that direction</td></tr><tr><td><code>z</code></td><td>Zoom the current pane to full screen and back</td></tr><tr><td><code>x</code></td><td>Close the current pane (asks to confirm)</td></tr><tr><td><code>d</code></td><td>Detach from the session</td></tr><tr><td><code>[</code></td><td>Enter copy mode (scrolling)</td></tr></tbody></table><p>Windows are like browser tabs; panes are splits inside one window. On a phone, a vertical split (<code>"</code>) usually reads better than a side-by-side one because the screen is narrow. The zoom key <code>z</code> is especially handy: split to see two things, then zoom whichever one needs attention.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="layout">
+<h2>A sample mobile workflow</h2>
+<p>Here is a typical coding setup for a small web project. It uses an editor from <a href='termux-editors.html'>Nano, Vim and Micro</a>, a local server from <a href='termux-web-server.html'>Host a Local Web Server</a>, and a shell for Git.</p><ol><li>Start a session: <code>tmux new -s site</code>.</li><li>In window 0 open your editor: <code>nano index.html</code>.</li><li>Press the prefix and <code>c</code> to create window 1, then run <code>python -m http.server 8080 --bind 127.0.0.1</code>.</li><li>Press the prefix and <code>c</code> again for window 2 and use it for <code>git status</code> and commits (see <a href='termux-git-github.html'>Git and GitHub from Termux</a>).</li><li>Switch with <code>n</code> and <code>p</code>. Rename windows with <code>,</code> so the status bar shows <em>edit</em>, <em>serve</em> and <em>git</em>.</li><li>Detach with <code>d</code> when you leave. Reattach later with <code>tmux attach -t site</code>.</li></ol><p>You can also script this layout so it builds itself every time. The following commands create the session in the background and add two windows.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>tmux new-session -d -s site -n edit
+tmux new-window -t site -n serve
+tmux send-keys -t site:serve &#x27;python -m http.server 8080 --bind 127.0.0.1&#x27; Enter
+tmux new-window -t site -n git
+tmux attach -t site</code></pre></div>
+</section>
+      <section class="art-sec prose" id="copy">
+<h2>Scrolling and copying text</h2>
+<p>Scrolling inside tmux does not work like the normal terminal. Enter copy mode with the prefix and <code>[</code>, then use the arrow keys or Page Up and Page Down to move through the output. Press <code>q</code> to leave. By default tmux uses emacs-style keys in copy mode; if you prefer vi-style movement, add <code>setw -g mode-keys vi</code> to your configuration file.</p><p>To copy with the touchscreen, the easiest method is to turn on mouse mode (next section). With the mouse option enabled you can long-press and drag to select, and scroll by swiping. If you want to move the text to another Android app, remember that tmux has its own paste buffer; the Termux long-press menu has the Android clipboard. When something does not paste where you expect, check which of the two you used.</p><div class="callout note"><strong>Note</strong><p>Behaviour of touch gestures can differ between Termux versions and keyboards. If a gesture does not work, use the keyboard commands above, which always work.</p></div>
+</section>
+      <section class="art-sec prose" id="conf">
+<h2>A small tmux.conf</h2>
+<p>tmux reads <code>~/.tmux.conf</code> when the server starts. Create the file with any editor. The settings below are safe, common and easy to understand.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># ~/.tmux.conf
+set -g mouse on
+set -g history-limit 20000
+set -g base-index 1
+set -g renumber-windows on
+set -g status-position top
+set -g escape-time 10
+setw -g mode-keys vi</code></pre></div><p>Reload it inside a running session with the command prompt: press the prefix and <code>:</code>, then type <code>source-file ~/.tmux.conf</code>. Settings like <code>base-index 1</code> number windows from 1, which is closer to the keyboard layout. Moving the status bar to the top keeps it away from the on-screen keyboard. Do not copy huge configuration files from the internet until you understand each line; start small and add options as you need them.</p>
+</section>
+      <section class="art-sec prose" id="long">
+<h2>Long jobs, SSH and limits</h2>
+<p>tmux is also the standard way to keep a remote shell alive. When you connect to a server using <a href='termux-ssh-setup.html'>SSH</a>, start tmux on the server, run your task and detach. If the mobile network drops, the task keeps running on the server, and you reattach after reconnecting.</p><p>For jobs that run on the phone itself, you need to stop Android from putting Termux to sleep. Run <code>termux-wake-lock</code> (or use the notification action) and, if your device allows it, exclude Termux from battery optimisation. Behaviour differs between manufacturers and Android versions, so check the current Termux wiki and your phone settings. Never rely on a phone for something critical that cannot be restarted.</p><div class="callout warn"><strong>Careful</strong><p>Do not leave sessions with saved passwords or open root-like shells unattended on a shared device. Detached tmux sessions stay available to anyone who can open your Termux app. See <a href='termux-security-privacy.html'>Termux Safety</a>.</p></div><h3>Practice tasks</h3><ul><li>Create a session named <code>lab</code>, split it into two panes, and run <code>top</code> in one and <code>ls</code> in the other.</li><li>Detach, close Termux from the recent apps list, reopen it and run <code>tmux ls</code>. Note what happened.</li><li>Write a <code>~/.tmux.conf</code> with mouse mode on and reload it.</li><li>Script a three-window layout like the one above and save it as a shell script (see <a href='termux-shell-scripting.html'>Shell Scripts and Aliases</a>).</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is tmux the same as Termux sessions?</summary><p>No. Termux sessions are managed by the Android app, while tmux is a program running inside a session that creates its own windows and panes and can be detached.</p></details><details class="faq"><summary>Why does Ctrl+b do nothing on my phone?</summary><p>The phone keyboard has no Ctrl key. Enable the extra keys row, tap CTRL, then tap b, and release before pressing the next key.</p></details><details class="faq"><summary>Will tmux keep my job running if Android closes Termux?</summary><p>Not if the whole Termux process is killed. tmux helps when you simply switch apps; use a wake lock and battery settings, or run the job on a server.</p></details><details class="faq"><summary>Can I use tmux over SSH?</summary><p>Yes, and it is one of the best uses. Start tmux on the remote machine so your work survives a dropped connection.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-ssh-setup.html"><small>Guide</small><b>SSH in Termux: Connect and Use Keys</b></a><a href="termux-customization.html"><small>Guide</small><b>Customize Termux: Prompt, Colors, Fonts, Extra Keys</b></a><a href="hidden-termux-tricks.html"><small>Guide</small><b>Hidden Termux Tricks and Shortcuts</b></a><a href="termux-shell-scripting.html"><small>Guide</small><b>Shell Scripts and Aliases in Termux</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-ssh-setup.html"><small>&larr; Previous</small><b>SSH in Termux: Connect and Use Keys</b></a><a class="r" href="termux-proot-distro.html"><small>Next &rarr;</small><b>Run Debian or Ubuntu in Termux with proot-distro</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

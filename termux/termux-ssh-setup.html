@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH in Termux: Connect to Servers and Use Keys Safely | HackEr404</title>
+  <meta name="description" content="Use SSH in Termux as a client to reach your own servers and as a server on port 8022. Create keys, copy them, harden settings and follow safe practices.">
+  <meta name="keywords" content="ssh termux, termux sshd, termux ssh port 8022, ssh keys android, ssh-keygen, connect phone via ssh">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-ssh-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="SSH in Termux: Connect to Servers and Use Keys Safely | HackEr404">
+  <meta property="og:description" content="Use SSH in Termux as a client to reach your own servers and as a server on port 8022. Create keys, copy them, harden settings and follow safe practices.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-ssh-setup.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-ssh-setup.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SSH in Termux: Connect to Servers and Use Keys Safely | HackEr404">
+  <meta name="twitter:description" content="Use SSH in Termux as a client to reach your own servers and as a server on port 8022. Create keys, copy them, harden settings and follow safe practices.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-ssh-setup.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SSH in Termux: Connect and Use Keys", "description": "Use SSH in Termux as a client to reach your own servers and as a server on port 8022. Create keys, copy them, harden settings and follow safe practices.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-ssh-setup.html", "image": "https://techacks404.github.io/404/images/tx/termux-ssh-setup.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "SSH in Termux: Connect and Use Keys", "item": "https://techacks404.github.io/404/termux/termux-ssh-setup.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is Termux SSH on port 8022?", "acceptedAnswer": {"@type": "Answer", "text": "Android does not allow normal apps to listen on ports below 1024, so Termux's sshd uses 8022."}}, {"@type": "Question", "name": "What user name do I use to connect to my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Run whoami in Termux. It prints something like u0_a123, and that is the user name for SSH."}}, {"@type": "Question", "name": "Is it safe to leave sshd running?", "acceptedAnswer": {"@type": "Answer", "text": "It is safer to stop it when you are not using it, and to use key login on a private network only."}}, {"@type": "Question", "name": "What is the difference between the public and private key?", "acceptedAnswer": {"@type": "Answer", "text": "The public key can be shared and placed on servers. The private key stays secret on your device."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>SSH in Termux: Connect and Use Keys</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html" class="on">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-ssh-setup">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">10 min read &middot; Updated 20 Dec 2026</span>
+        <h1>SSH in Termux: Connect and Use Keys</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">SSH (Secure Shell) lets you run commands on another computer over an encrypted connection. In Termux you can do two things: connect out to a server you manage, and let your computer connect in to your phone. This lesson covers both, with key-based login and safe defaults.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install OpenSSH and connect to a server</li><li>Create and use an SSH key pair</li><li>Run sshd on the phone (port 8022)</li><li>Log in from a PC with a key</li><li>Apply safe habits for remote access</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What SSH is</a></li><li><a href="#client">Connect to a server</a></li><li><a href="#keys">Create and use keys</a></li><li><a href="#server">Run sshd on your phone</a></li><li><a href="#key-in">Key login to your phone</a></li><li><a href="#safe">Safe practice</a></li><li><a href="#use">Useful extras</a></li><li><a href="#trouble">Troubleshooting SSH</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-ssh-setup.png" alt="SSH in Termux: Connect and Use Keys" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What SSH is</h2>
+<p>SSH is a protocol that encrypts the connection between a client and a server. It replaced older tools like telnet, which sent everything, including passwords, in clear text. The <a href="../networking/computer-networking.html">computer networking</a> lesson explains clients, servers and ports; the <a href="../bug-bounty/bb-networking-linux.html">networking and Linux</a> lesson shows more on how SSH is used in practice.</p><p>Use SSH only with machines you own or are explicitly allowed to administer, such as your own VPS, home server or Raspberry Pi.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg install -y openssh
+ssh -V</code></pre></div>
+</section>
+      <section class="art-sec prose" id="client">
+<h2>Connect to a server</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ssh user@server.example.com
+ssh -p 2222 user@192.168.1.20      # custom port
+ssh user@host &#x27;uptime&#x27;              # run one command and return</code></pre></div><p>On the first connection you are shown the server's host key fingerprint and asked to trust it. Compare it to the fingerprint your provider or administrator gives you. Termux then stores it in <code>~/.ssh/known_hosts</code> so that a later change, which could mean a man-in-the-middle attempt, triggers a warning. Never ignore such a warning without finding out why.</p><p>Type <code>exit</code> or press Ctrl+D to close the session.</p>
+</section>
+      <section class="art-sec prose" id="keys">
+<h2>Create and use keys</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ssh-keygen -t ed25519 -C &quot;phone&quot;
+ls ~/.ssh
+ssh-copy-id user@server.example.com</code></pre></div><p><code>ssh-keygen</code> makes two files: <code>id_ed25519</code> (private, never share) and <code>id_ed25519.pub</code> (public, safe to share). <code>ssh-copy-id</code> appends the public key to the server's <code>authorized_keys</code> file, after which you log in without typing the account password. Protect the private key with a passphrase. If <code>ssh-copy-id</code> is not available, append the public key to <code>~/.ssh/authorized_keys</code> on the server yourself.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># optional: ~/.ssh/config
+Host myserver
+    HostName server.example.com
+    User user
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+
+# then simply
+ssh myserver</code></pre></div>
+</section>
+      <section class="art-sec prose" id="server">
+<h2>Run sshd on your phone</h2>
+<p>Termux can also run an SSH server, so you can type on your PC keyboard and control Termux. Two details differ from Linux: Termux does not have a root account, and the server listens on <strong>port 8022</strong>, not 22, because Android does not let apps use low ports.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg install -y openssh
+passwd          # set a password for Termux
+sshd            # start the server
+whoami          # your user name, like u0_a123
+ip addr show    # find your Wi-Fi address (or use Android Wi-Fi settings)</code></pre></div><p>From your computer on the same Wi-Fi network:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ssh -p 8022 u0_a123@192.168.1.50</code></pre></div><p>Replace the user name and address with your own values. Stop the server with <code>pkill sshd</code>. The server only runs while Termux is alive, so Android battery optimisation can end it; see <a href="termux-troubleshooting.html">troubleshooting</a>. A wake lock from the Termux notification helps keep it running.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="key-in">
+<h2>Key login to your phone</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># on the PC
+ssh-keygen -t ed25519
+ssh-copy-id -p 8022 u0_a123@192.168.1.50
+
+# then on the phone, in Termux
+grep -n PasswordAuthentication $PREFIX/etc/ssh/sshd_config</code></pre></div><p>Once key login works, you can edit <code>$PREFIX/etc/ssh/sshd_config</code> to set <code>PasswordAuthentication no</code> and then restart sshd with <code>pkill sshd; sshd</code>. Test key login in a second window before you close the first one so that you do not lock yourself out. The exact configuration file and defaults can change between Termux versions, so check the wiki.</p>
+</section>
+      <section class="art-sec prose" id="safe">
+<h2>Safe practice</h2>
+<table><thead><tr><th>Habit</th><th>Why</th></tr></thead><tbody><tr><td>Use keys, not passwords</td><td>Keys cannot be guessed like short passwords</td></tr><tr><td>Keep the phone's sshd off when idle</td><td>Fewer open services, less exposure</td></tr><tr><td>Use only trusted Wi-Fi</td><td>Public networks are risky; do not expose port 8022 to the internet</td></tr><tr><td>Protect the private key with a passphrase</td><td>A stolen file is useless without it</td></tr><tr><td>Verify host fingerprints</td><td>Detects impersonation</td></tr><tr><td>Keep software updated</td><td>Fixes security bugs; run pkg upgrade regularly</td></tr></tbody></table><div class="callout warn"><strong>Careful</strong><p>Do not forward your phone's SSH port through a router to the public internet. Strangers constantly scan for open SSH ports and try passwords. Use SSH only on your private network unless you know how to secure it.</p></div>
+</section>
+      <section class="art-sec prose" id="use">
+<h2>Useful extras</h2>
+<p><code>scp</code> and <code>rsync</code> copy files over SSH. For example, <code>scp file.txt user@server:~/</code> sends a file, and <code>scp user@server:~/log.txt .</code> brings one back. You can also use the same key for Git over SSH, as described in <a href="termux-git-github.html">Git and GitHub from Termux</a>. For multitasking on a remote shell, tmux keeps sessions alive; see <a href="termux-tmux-multitasking.html">tmux in Termux</a>.</p>
+</section>
+      <section class="art-sec prose" id="trouble">
+<h2>Troubleshooting SSH</h2>
+<p>When a connection fails, the error message tells you which layer to look at. Add <code>-v</code> to the ssh command for more detail while debugging.</p><table><thead><tr><th>Message</th><th>Likely cause</th><th>Check</th></tr></thead><tbody><tr><td>Connection refused</td><td>Nothing listening on that port</td><td>Is sshd running? Is the port 8022 for Termux?</td></tr><tr><td>Connection timed out</td><td>Wrong address or blocked network</td><td>Both devices on the same Wi-Fi? Correct IP?</td></tr><tr><td>Permission denied (publickey)</td><td>Key not accepted</td><td>Is the public key in authorized_keys? Right user name?</td></tr><tr><td>Permission denied (password)</td><td>Wrong password or wrong user</td><td>Run passwd and whoami on the phone</td></tr><tr><td>Host key verification failed</td><td>Server identity changed</td><td>Find out why before removing the old entry</td></tr><tr><td>Unprotected private key file</td><td>Key file permissions too open</td><td>chmod 600 ~/.ssh/id_ed25519</td></tr></tbody></table><p>Permissions matter to SSH: the <code>~/.ssh</code> folder should be private (<code>chmod 700 ~/.ssh</code>) and <code>authorized_keys</code> should not be writable by others (<code>chmod 600</code>). Home networks may also use client isolation on guest Wi-Fi, which prevents devices from reaching each other.</p><p>If your phone's IP address changes, reserve an address for it in your router's settings or look it up again each time. Remember that the details of Android networking and Termux defaults can differ between versions, so check the Termux wiki entry on remote access for the current recommended steps.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Install OpenSSH and print the version with <code>ssh -V</code>.</li><li>Create an ed25519 key and view only the public file.</li><li>Start sshd, find your user name and connect from a PC on the same network, then stop sshd.</li><li>Write a Host entry in <code>~/.ssh/config</code> for a server you own.</li><li>List three risks of leaving sshd running and how to reduce each.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why is Termux SSH on port 8022?</summary><p>Android does not allow normal apps to listen on ports below 1024, so Termux's sshd uses 8022.</p></details><details class="faq"><summary>What user name do I use to connect to my phone?</summary><p>Run whoami in Termux. It prints something like u0_a123, and that is the user name for SSH.</p></details><details class="faq"><summary>Is it safe to leave sshd running?</summary><p>It is safer to stop it when you are not using it, and to use key login on a private network only.</p></details><details class="faq"><summary>What is the difference between the public and private key?</summary><p>The public key can be shared and placed on servers. The private key stays secret on your device.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-git-github.html"><small>Guide</small><b>Git and GitHub from Termux</b></a><a href="termux-tmux-multitasking.html"><small>Guide</small><b>tmux and Multitasking in Termux</b></a><a href="termux-security-privacy.html"><small>Guide</small><b>Termux Safety: Permissions, Privacy and Legal Use</b></a><a href="../networking/computer-networking.html"><small>Guide</small><b>Computer Networking</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-editors.html"><small>&larr; Previous</small><b>Nano, Vim and Micro: Editing Files in Termux</b></a><a class="r" href="termux-tmux-multitasking.html"><small>Next &rarr;</small><b>tmux and Multitasking in Termux</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

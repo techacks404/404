@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termux Troubleshooting: Common Errors Fixed | HackEr404</title>
+  <meta name="description" content="Fix common Termux errors: unable to locate package, repository and mirror failures, pip build errors, permission denied, killed processes and broken installs.">
+  <meta name="keywords" content="termux troubleshooting, termux unable to locate package, termux errors, termux permission denied, termux pip error, termux process killed, termux-change-repo">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-troubleshooting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Termux Troubleshooting: Common Errors Fixed | HackEr404">
+  <meta property="og:description" content="Fix common Termux errors: unable to locate package, repository and mirror failures, pip build errors, permission denied, killed processes and broken installs.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-troubleshooting.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-troubleshooting.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Termux Troubleshooting: Common Errors Fixed | HackEr404">
+  <meta name="twitter:description" content="Fix common Termux errors: unable to locate package, repository and mirror failures, pip build errors, permission denied, killed processes and broken installs.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-troubleshooting.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Termux Troubleshooting: Common Errors Fixed", "description": "Fix common Termux errors: unable to locate package, repository and mirror failures, pip build errors, permission denied, killed processes and broken installs.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-troubleshooting.html", "image": "https://techacks404.github.io/404/images/tx/termux-troubleshooting.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "Termux Troubleshooting: Common Errors Fixed", "item": "https://techacks404.github.io/404/termux/termux-troubleshooting.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Termux say unable to locate package?", "acceptedAnswer": {"@type": "Answer", "text": "Your package lists are probably old or the mirror is down. Run pkg update, switch mirrors with termux-change-repo, and check the package name with pkg search."}}, {"@type": "Question", "name": "Why does my job stop in the background?", "acceptedAnswer": {"@type": "Answer", "text": "Android may stop apps to save battery. Use a wake lock, adjust battery optimisation and check the Termux wiki for your Android version."}}, {"@type": "Question", "name": "Should I use the Play Store version?", "acceptedAnswer": {"@type": "Answer", "text": "No. Install from F-Droid or the official GitHub releases; the Play Store build is outdated and unmaintained."}}, {"@type": "Question", "name": "Is termux-reset safe?", "acceptedAnswer": {"@type": "Answer", "text": "It deletes the Termux files, so use it only after backing up what you need. It is a last resort."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>Termux Troubleshooting: Common Errors Fixed</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html" class="on">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-troubleshooting">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Termux Troubleshooting: Common Errors Fixed</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Most Termux problems come from a short list of causes: old package lists, a bad mirror, the wrong app source, missing storage permission or Android stopping background processes. This page gives a method for diagnosing problems and fixes for the errors people meet most often.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Follow a simple diagnosis routine</li><li>Fix unable to locate package and mirror errors</li><li>Handle pip build and externally managed environment messages</li><li>Solve permission and storage errors</li><li>Reduce killed-process problems and know when to reset</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#method">A diagnosis routine</a></li><li><a href="#pkg">Package and repository errors</a></li><li><a href="#python">Python, pip and build errors</a></li><li><a href="#perm">Permission and storage problems</a></li><li><a href="#net">Network, SSH and server errors</a></li><li><a href="#killed">Processes that get killed or freeze</a></li><li><a href="#reset">When to reset or reinstall</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-troubleshooting.png" alt="Termux Troubleshooting: Common Errors Fixed" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="method">
+<h2>A diagnosis routine</h2>
+<p>Before you try random fixes, collect facts. Read the whole error message, not only the last line; the useful clue is often earlier. Then run these checks in order.</p><ol><li>Run <code>termux-info</code> to see the Termux version, architecture, Android version and the repository in use.</li><li>Confirm you installed from F-Droid or GitHub releases, not the old Play Store build (see <a href='termux-install-fdroid.html'>Install Termux the Right Way</a>).</li><li>Run <code>pkg update</code> and read the output for network or mirror errors.</li><li>Search the exact error text in the Termux wiki and issue tracker, because other users have usually seen it.</li><li>Change one thing at a time and keep notes so you can undo it.</li></ol><p>When you ask for help, paste the command, the full error and the <code>termux-info</code> output, after removing anything private. Terminal screenshots without text are harder to read than copied text.</p>
+</section>
+      <section class="art-sec prose" id="pkg">
+<h2>Package and repository errors</h2>
+<p>The error <em>Unable to locate package</em> usually means the package lists are out of date or the mirror is unreachable, not that the package does not exist. Try the standard cure first.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg update
+pkg upgrade
+termux-change-repo</code></pre></div><p><code>termux-change-repo</code> opens a small menu where you choose a mirror group. Pick a mirror that is reliable in your region and run <code>pkg update</code> again; details are in <a href='termux-first-setup.html'>Termux First Setup</a>. If you see hash mismatch, 403 or timeout errors, the mirror may be syncing or blocked on your network; try another mirror or a different connection.</p><p>Another cause is a name mistake. Search first with <code>pkg search keyword</code>. Some programs have a different package name than the command, for example Python packages and development headers. If an installation stops half-way, run <code>pkg install -f</code> or <code>apt --fix-broken install</code> and then repeat the upgrade. A key rule is to use <code>pkg</code> for installs and upgrades (see <a href='termux-pkg-package-manager.html'>pkg and apt</a>), and avoid mixing packages from other Linux distributions into Termux.</p><div class="callout warn"><strong>Careful</strong><p>Messages such as <em>CANNOT LINK EXECUTABLE</em> or errors about a missing library right after an upgrade often mean an interrupted or partial upgrade. Run <code>pkg update &amp;&amp; pkg upgrade</code> again on a stable connection. If core commands no longer run, check the wiki on repairing a broken installation before resorting to a reset.</p></div>
+</section>
+      <section class="art-sec prose" id="python">
+<h2>Python, pip and build errors</h2>
+<p>When <code>pip install</code> fails while compiling a package, the cause is usually a missing compiler or library. Install the basics with <code>pkg install python clang make</code> and the header packages the library needs. For heavy scientific libraries, check whether Termux provides a ready-made package, because building them on a phone is slow and often fails. The setup lesson <a href='termux-python-setup.html'>Python in Termux</a> shows how to use virtual environments.</p><p>The message <em>externally-managed-environment</em> means that Python wants you to keep system packages separate from your own. Create a virtual environment and install into it instead of forcing the system install.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python -m venv ~/venvs/app
+source ~/venvs/app/bin/activate
+pip install requests</code></pre></div><p>A similar approach applies to Node: use the packages and versions described in <a href='termux-nodejs-setup.html'>Node.js in Termux</a> and avoid global installs unless needed.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="perm">
+<h2>Permission and storage problems</h2>
+<p><em>Permission denied</em> has several meanings. If it appears when you run a script, the file is probably not executable: use <code>chmod +x file</code>, and keep scripts in the Termux home folder, because shared storage cannot hold executable files. If you cannot see your Downloads or Pictures, you have not granted storage access: run <code>termux-setup-storage</code> and accept the Android prompt, as described in <a href='termux-storage-access.html'>Termux Storage Access</a>.</p><p>If the permission prompt never appears, open Android settings, find the Termux app and set the storage or files permission manually. On recent Android versions the shared-storage rules have changed several times, so the wiki is the best source for the current behaviour. For commands that need Android features such as the battery or notifications, remember that the separate add-on app and its permissions are required (see <a href='termux-api.html'>Termux:API</a>).</p>
+</section>
+      <section class="art-sec prose" id="net">
+<h2>Network, SSH and server errors</h2>
+<p>If <code>pkg</code> or <code>git</code> cannot connect, test basic connectivity with a browser, then with <code>ping -c 3 example.com</code>. DNS failures often follow a switch between Wi-Fi and mobile data; reconnect and try again. For SSH problems read the error carefully: <em>Permission denied (publickey)</em> points to keys, while <em>Connection refused</em> means nothing is listening on that address and port (see <a href='termux-ssh-setup.html'>SSH in Termux</a>).</p><p>When a local server says <em>Address already in use</em>, a previous instance is still running or the port is taken: stop the old one or change the port as shown in <a href='termux-web-server.html'>Host a Local Web Server</a>.</p>
+</section>
+      <section class="art-sec prose" id="killed">
+<h2>Processes that get killed or freeze</h2>
+<p>If a long task stops when you switch apps, or the terminal prints <em>Killed</em>, Android probably ended Termux or one of its processes to save memory or battery. This is more common on phones from manufacturers with aggressive power management, and recent Android versions apply limits to background child processes. Practical steps: acquire a wake lock (<code>termux-wake-lock</code>), allow Termux to run without battery optimisation in Android settings, keep the Termux notification enabled and use <a href='termux-tmux-multitasking.html'>tmux</a> so your layout is easy to rebuild. The exact setting names and any developer options differ by brand and Android version, so follow the current Termux wiki rather than an old video.</p><p>If the screen freezes, long-press the terminal and choose reset, or close and reopen the session. If a program uses all of the memory, use <code>top</code> to find it and stop it with <code>Ctrl+c</code> or <code>kill</code>.</p>
+</section>
+      <section class="art-sec prose" id="reset">
+<h2>When to reset or reinstall</h2>
+<p>Try to avoid a reset, but sometimes the quickest route is a fresh start. Make a backup first, as shown in <a href='termux-backup-restore.html'>Back Up and Restore Termux</a>. Options from gentle to drastic: remove and reinstall a single package, delete a bad configuration file in <code>~/.termux</code> (see <a href='termux-customization.html'>Customize Termux</a>), run <code>termux-reset</code> to wipe the Termux files, or uninstall the app and install it again from a trusted source. Remember that uninstalling deletes all data in the app's private storage, and that you must reinstall add-ons from the same source as the main app.</p><h3>Practice tasks</h3><ul><li>Run <code>termux-info</code> and write down your Termux version and architecture.</li><li>Run <code>termux-change-repo</code> and switch to another mirror, then update.</li><li>Create a Python virtual environment and install one package into it.</li><li>Make a script non-executable on purpose, read the error, then fix it.</li><li>List the three Android settings that you would check when a task keeps being killed.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why does Termux say unable to locate package?</summary><p>Your package lists are probably old or the mirror is down. Run pkg update, switch mirrors with termux-change-repo, and check the package name with pkg search.</p></details><details class="faq"><summary>Why does my job stop in the background?</summary><p>Android may stop apps to save battery. Use a wake lock, adjust battery optimisation and check the Termux wiki for your Android version.</p></details><details class="faq"><summary>Should I use the Play Store version?</summary><p>No. Install from F-Droid or the official GitHub releases; the Play Store build is outdated and unmaintained.</p></details><details class="faq"><summary>Is termux-reset safe?</summary><p>It deletes the Termux files, so use it only after backing up what you need. It is a last resort.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-first-setup.html"><small>Guide</small><b>Termux First Setup: Update and Mirrors</b></a><a href="termux-pkg-package-manager.html"><small>Guide</small><b>pkg and apt: Install and Manage Packages</b></a><a href="termux-backup-restore.html"><small>Guide</small><b>Back Up and Restore Termux</b></a><a href="hidden-termux-tricks.html"><small>Guide</small><b>Hidden Termux Tricks and Shortcuts</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-backup-restore.html"><small>&larr; Previous</small><b>Back Up and Restore Termux</b></a><a class="r" href="termux-security-privacy.html"><small>Next &rarr;</small><b>Termux Safety: Permissions, Privacy and Legal Use</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

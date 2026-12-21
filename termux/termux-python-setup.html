@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python in Termux: Setup, pip and Virtualenv | HackEr404</title>
+  <meta name="description" content="Install Python in Termux, run scripts, use pip and virtual environments, and learn how to handle packages that need compiling such as numpy on Android.">
+  <meta name="keywords" content="python termux, install python termux, pip termux, termux virtualenv, run python script android, termux numpy">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-python-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python in Termux: Setup, pip and Virtualenv | HackEr404">
+  <meta property="og:description" content="Install Python in Termux, run scripts, use pip and virtual environments, and learn how to handle packages that need compiling such as numpy on Android.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-python-setup.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-python-setup.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python in Termux: Setup, pip and Virtualenv | HackEr404">
+  <meta name="twitter:description" content="Install Python in Termux, run scripts, use pip and virtual environments, and learn how to handle packages that need compiling such as numpy on Android.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-python-setup.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python in Termux: Setup, pip and Virtualenv", "description": "Install Python in Termux, run scripts, use pip and virtual environments, and learn how to handle packages that need compiling such as numpy on Android.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-python-setup.html", "image": "https://techacks404.github.io/404/images/tx/termux-python-setup.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "Python in Termux: Setup, pip and Virtualenv", "item": "https://techacks404.github.io/404/termux/termux-python-setup.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Termux support pip?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. pip is available after you install the python package."}}, {"@type": "Question", "name": "Why does pip install take so long for some packages?", "acceptedAnswer": {"@type": "Answer", "text": "The package may have no prebuilt file for Android, so pip compiles it from source. Check for a Termux package first."}}, {"@type": "Question", "name": "Should I use a virtual environment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for your own projects. It keeps each project's libraries separate and avoids breaking the system packages."}}, {"@type": "Question", "name": "Can I run Python scripts from my Downloads folder?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but copy them into your home folder first for best results. See the storage lesson."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>Python in Termux: Setup, pip and Virtualenv</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html" class="on">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-python-setup">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Python in Termux: Setup, pip and Virtualenv</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Python is one of the best first languages and Termux makes it available on your phone. This lesson installs Python, runs a first script, creates a virtual environment, and explains the quirks of pip on Android.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install and check Python</li><li>Run scripts and the interactive shell</li><li>Use pip and virtual environments</li><li>Understand why some packages need compilers</li><li>Organise a small project</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#install">Install Python</a></li><li><a href="#first">Run your first script</a></li><li><a href="#pip">Using pip</a></li><li><a href="#venv">Virtual environments</a></li><li><a href="#compile">Packages that need compiling</a></li><li><a href="#project">A tiny project layout</a></li><li><a href="#errors">Reading Python errors and common fixes</a></li><li><a href="#ideas">Small project ideas</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-python-setup.png" alt="Python in Termux: Setup, pip and Virtualenv" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="install">
+<h2>Install Python</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg update &amp;&amp; pkg upgrade -y
+pkg install -y python
+python --version
+pip --version</code></pre></div><p>The <code>python</code> package includes pip in current Termux builds. If <code>pip</code> is missing, search with <code>pkg search pip</code> and install the package that is offered. Use <code>python</code> (not <code>python3</code>) here, although <code>python3</code> usually works too.</p>
+</section>
+      <section class="art-sec prose" id="first">
+<h2>Run your first script</h2>
+<p>Create a file with nano (see <a href="termux-editors.html">editors</a>) or with a here-document.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p ~/py &amp;&amp; cd ~/py
+cat &gt; hello.py &lt;&lt; &#x27;EOF&#x27;
+name = input(&quot;Your name: &quot;)
+print(f&quot;Hello, {name}! 2 + 3 =&quot;, 2 + 3)
+EOF
+python hello.py</code></pre></div><p>Type <code>python</code> alone to open the interactive shell. Leave it with <code>exit()</code> or Ctrl+D. A small program, such as this one that counts words, shows how quickly useful tools appear.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import sys
+
+text = open(sys.argv[1]).read()
+words = text.split()
+print(len(words), &quot;words&quot;)
+
+# run:  python count.py notes.txt</code></pre></div>
+</section>
+      <section class="art-sec prose" id="pip">
+<h2>Using pip</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pip install requests
+pip list
+pip show requests
+pip uninstall requests</code></pre></div><p>Pip downloads packages from the Python Package Index. Pure-Python packages such as <code>requests</code> install quickly. Note that the Termux project advises against upgrading pip with pip itself, because that can conflict with the pip installed by the package manager; update it with <code>pkg upgrade</code> instead. Termux may also print a message about externally managed environments on some versions, which is a hint to use a virtual environment for your own libraries (next section).</p>
+</section>
+      <section class="art-sec prose" id="venv">
+<h2>Virtual environments</h2>
+<p>A <strong>virtual environment</strong> is an isolated folder with its own Python packages, so one project's libraries cannot break another's.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/py
+python -m venv env
+source env/bin/activate
+pip install requests
+python -c &quot;import requests; print(requests.__version__)&quot;
+deactivate</code></pre></div><p>The prompt usually shows <code>(env)</code> while the environment is active. Create one per project and keep a list of what you installed with <code>pip freeze &gt; requirements.txt</code>. Later you can recreate it with <code>pip install -r requirements.txt</code>.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="compile">
+<h2>Packages that need compiling</h2>
+<p>Some libraries contain C or Rust code. On a normal PC they arrive as ready-made binaries (wheels), but for Android's Termux environment a matching wheel often does not exist, so pip tries to build from source. That needs compilers and headers and can be slow.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg install -y clang make pkg-config libffi openssl</code></pre></div><p>Before compiling, check whether Termux already ships the library as a package, for example <code>python-numpy</code>, which you can find with <code>pkg search numpy</code>. Installing the prebuilt package is faster and more reliable than a long build. If a build fails, read the last error lines; they normally name a missing header or library that you can install with <code>pkg</code>.</p><div class="callout note"><strong>Note</strong><p>What builds and what does not changes with Python and Termux versions. Check the Termux wiki and the package's own documentation for current advice.</p></div>
+</section>
+      <section class="art-sec prose" id="project">
+<h2>A tiny project layout</h2>
+<table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody><tr><td>~/py/project/</td><td>Folder for one project</td></tr><tr><td>main.py</td><td>Entry point you run</td></tr><tr><td>env/</td><td>Virtual environment (do not commit to Git)</td></tr><tr><td>requirements.txt</td><td>List of dependencies</td></tr><tr><td>.gitignore</td><td>Lists env/ and cache files</td></tr></tbody></table><p>When the project is ready, track it with Git and publish it, as explained in <a href="termux-git-github.html">Git and GitHub from Termux</a>. If you want to explore programming concepts first, the <a href="../networking/programming-languages.html">programming languages</a> lesson is a good companion. Python is also used for automation, for instance in <a href="../bug-bounty/bb-automation-scripting.html">scripting and automation</a> for authorised testing.</p>
+</section>
+      <section class="art-sec prose" id="errors">
+<h2>Reading Python errors and common fixes</h2>
+<p>Python prints a <strong>traceback</strong> when a program fails. Read it from the bottom: the last line names the error type and message, and the lines above show which file and line number caused it.</p><table><thead><tr><th>Error</th><th>Meaning</th><th>Fix</th></tr></thead><tbody><tr><td>ModuleNotFoundError</td><td>The library is not installed in this environment</td><td>Activate the right venv, then pip install it</td></tr><tr><td>SyntaxError</td><td>Invalid Python code</td><td>Check brackets, quotes and colons near the line shown</td></tr><tr><td>IndentationError</td><td>Wrong spacing</td><td>Use four spaces consistently</td></tr><tr><td>FileNotFoundError</td><td>Path is wrong</td><td>Check pwd and the file name</td></tr><tr><td>PermissionError</td><td>Not allowed to write there</td><td>Work in your home folder</td></tr></tbody></table><p>When pip fails with a long build log, do not panic. Scroll to the end and look for words like <em>fatal error</em> or <em>not found</em>. A missing <code>.h</code> header file means you need the matching <code>-dev</code> style library; in Termux those headers usually come inside the main package, so install it with <code>pkg</code>.</p><p>Use the built-in <code>print()</code> function and the <code>python -m pdb script.py</code> debugger for investigation. For quick experiments, the interactive shell is faster than writing files.</p><p>Remember too that Python versions change. A tutorial written for an older version might use syntax that is now removed. When in doubt, consult the official Python documentation for the version you see in <code>python --version</code>.</p>
+</section>
+      <section class="art-sec prose" id="ideas">
+<h2>Small project ideas</h2>
+<p>The best way to learn is to build something small and useful. Try a unit converter that reads a number and prints it in kilometres and miles. Build a to-do list that stores tasks in a text or JSON file. Write a script that renames all files in a folder using a pattern. Or fetch a public web page with <code>requests</code> and print its title.</p><p>Each of these uses input, loops, functions and files, which are the core ideas of the language. Keep every project in its own folder with its own virtual environment, commit it with Git as you go, and read the official Python tutorial for explanations of anything unfamiliar.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Install Python and print both version numbers.</li><li>Write a script that asks for a number and prints its square.</li><li>Create a virtual environment, install <code>requests</code>, and fetch a web page title.</li><li>Save your dependencies with <code>pip freeze</code>.</li><li>Search for a numeric library with <code>pkg search</code> before trying to pip-compile it.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Does Termux support pip?</summary><p>Yes. pip is available after you install the python package.</p></details><details class="faq"><summary>Why does pip install take so long for some packages?</summary><p>The package may have no prebuilt file for Android, so pip compiles it from source. Check for a Termux package first.</p></details><details class="faq"><summary>Should I use a virtual environment?</summary><p>Yes, for your own projects. It keeps each project's libraries separate and avoids breaking the system packages.</p></details><details class="faq"><summary>Can I run Python scripts from my Downloads folder?</summary><p>Yes, but copy them into your home folder first for best results. See the storage lesson.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-pkg-package-manager.html"><small>Guide</small><b>pkg and apt: Install and Manage Packages</b></a><a href="termux-editors.html"><small>Guide</small><b>Nano, Vim and Micro: Editing Files in Termux</b></a><a href="termux-git-github.html"><small>Guide</small><b>Git and GitHub from Termux</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-pkg-package-manager.html"><small>&larr; Previous</small><b>pkg and apt: Install and Manage Packages</b></a><a class="r" href="termux-nodejs-setup.html"><small>Next &rarr;</small><b>Node.js in Termux</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

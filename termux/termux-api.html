@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termux:API Guide: Battery, Notifications, Clipboard | HackEr404</title>
+  <meta name="description" content="Use Termux:API to read battery status, show notifications and toasts, use the clipboard, vibrate, speak text and share files from shell scripts on Android.">
+  <meta name="keywords" content="termux api, termux-battery-status, termux-notification, termux-clipboard-get, termux toast, termux api android, termux:api setup">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Termux:API Guide: Battery, Notifications, Clipboard | HackEr404">
+  <meta property="og:description" content="Use Termux:API to read battery status, show notifications and toasts, use the clipboard, vibrate, speak text and share files from shell scripts on Android.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-api.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-api.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Termux:API Guide: Battery, Notifications, Clipboard | HackEr404">
+  <meta name="twitter:description" content="Use Termux:API to read battery status, show notifications and toasts, use the clipboard, vibrate, speak text and share files from shell scripts on Android.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-api.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Termux:API: Battery, Notifications, Clipboard and More", "description": "Use Termux:API to read battery status, show notifications and toasts, use the clipboard, vibrate, speak text and share files from shell scripts on Android.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-api.html", "image": "https://techacks404.github.io/404/images/tx/termux-api.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "Termux:API: Battery, Notifications, Clipboard and More", "item": "https://techacks404.github.io/404/termux/termux-api.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a termux-api command hang?", "acceptedAnswer": {"@type": "Answer", "text": "The Android Termux:API app is usually missing, blocked, or installed from a different source than Termux. Install the matching add-on and the termux-api package."}}, {"@type": "Question", "name": "Do I need extra permissions?", "acceptedAnswer": {"@type": "Answer", "text": "Only for features that touch private data, such as location, camera or contacts. Android asks when the command first needs them."}}, {"@type": "Question", "name": "Can I use it with scripts at boot or on a schedule?", "acceptedAnswer": {"@type": "Answer", "text": "Possibly, using add-ons or schedulers, but Android may limit background work. Test it and check the current wiki for supported methods."}}, {"@type": "Question", "name": "Is the API available on Play Store builds?", "acceptedAnswer": {"@type": "Answer", "text": "Use the F-Droid or GitHub builds. The old Play Store build is not maintained and mixing sources causes errors."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>Termux:API: Battery, Notifications, Clipboard and More</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html" class="on">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-api">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Termux:API: Battery, Notifications, Clipboard and More</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Termux:API lets your shell scripts talk to the phone: show a notification, read the battery level, copy text to the clipboard or speak a message. It needs two parts that must be installed together, and it asks for Android permissions only when a feature needs them.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install both the Termux:API app and the termux-api package</li><li>Read battery and network information</li><li>Show notifications, toasts and dialogs</li><li>Use the clipboard and share files</li><li>Understand which commands need permissions</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#setup">Installing both parts</a></li><li><a href="#read">Reading device information</a></li><li><a href="#notify">Notifications, toasts and dialogs</a></li><li><a href="#clip">Clipboard, sharing and speech</a></li><li><a href="#auto">Practical automations</a></li><li><a href="#trouble">Problems and good habits</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-api.png" alt="Termux:API: Battery, Notifications, Clipboard and More" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="setup">
+<h2>Installing both parts</h2>
+<p>Termux:API has two halves. The first is the <strong>Termux:API Android app</strong>, which has the permission to reach phone features. The second is the <strong>termux-api command-line package</strong> inside Termux that provides the <code>termux-*</code> commands. If either is missing, commands hang or print an error.</p><ol><li>Install the Termux:API app from the <strong>same source</strong> as Termux (F-Droid or the official GitHub releases). Apps signed by different sources cannot work together. See <a href='termux-install-fdroid.html'>Install Termux the Right Way</a>.</li><li>Open Termux and run <code>pkg install termux-api</code>.</li><li>Test with <code>termux-toast "It works"</code>. A small pop-up should appear.</li><li>If a command asks for a permission, Android shows a dialog; grant only what you need.</li></ol><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg update
+pkg install termux-api
+termux-battery-status</code></pre></div><p>If a command seems stuck, press <code>Ctrl+c</code>, make sure the add-on app is installed, and open its entry in Android settings to check the permissions. Versions and Android policies change, so verify details in the Termux wiki and with <code>termux-info</code>.</p>
+</section>
+      <section class="art-sec prose" id="read">
+<h2>Reading device information</h2>
+<p>The simplest commands print information as JSON text. The battery command is a good first example.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-battery-status</code></pre></div><p>The output has fields like <code>percentage</code>, <code>status</code> and <code>plugged</code>. To pull out one field in a script you can use <code>jq</code> (<code>pkg install jq</code>). See <a href='termux-shell-scripting.html'>Shell Scripts and Aliases</a> for how to build such scripts.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>level=$(termux-battery-status | jq -r &#x27;.percentage&#x27;)
+echo &quot;Battery: $level%&quot;</code></pre></div><table><thead><tr><th>Command</th><th>What it does</th><th>Permission note</th></tr></thead><tbody><tr><td><code>termux-battery-status</code></td><td>Battery level and charging state</td><td>None normally</td></tr><tr><td><code>termux-wifi-connectioninfo</code></td><td>Current Wi-Fi connection details</td><td>May need location access</td></tr><tr><td><code>termux-volume</code></td><td>Show audio volume levels</td><td>None normally</td></tr><tr><td><code>termux-location</code></td><td>Device location</td><td>Location permission</td></tr><tr><td><code>termux-camera-photo</code></td><td>Take a photo to a file</td><td>Camera permission</td></tr></tbody></table><div class="callout warn"><strong>Careful</strong><p>Location, camera, microphone and SMS commands touch private data. Grant those permissions only if you really need them and revoke them afterward in Android settings. More on this in <a href='termux-security-privacy.html'>Termux Safety</a>.</p></div>
+</section>
+      <section class="art-sec prose" id="notify">
+<h2>Notifications, toasts and dialogs</h2>
+<p>A <strong>toast</strong> is a short pop-up message; a <strong>notification</strong> appears in the status bar and stays until dismissed. Both are perfect for telling you when a long command is done.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-toast &quot;Backup finished&quot;
+termux-notification --title &quot;Build&quot; --content &quot;All tests passed&quot;</code></pre></div><p>Notifications can have an id so a later call replaces the earlier one, and extra options that differ between versions; run <code>termux-notification --help</code> to see the options your installation supports. For small interactive prompts there is <code>termux-dialog</code>, which shows an Android input box or a choice list and returns the answer as JSON. A common pattern is to finish a script with a notification so that you can switch to another app while it runs:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env bash
+sleep 30   # pretend this is a long task
+termux-notification --title &quot;Done&quot; --content &quot;Task finished at $(date +%H:%M)&quot;</code></pre></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="clip">
+<h2>Clipboard, sharing and speech</h2>
+<p>Two commands connect the clipboard to the shell: <code>termux-clipboard-get</code> prints the clipboard content and <code>termux-clipboard-set</code> writes to it. Used with pipes they save a lot of manual copying.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-clipboard-set &quot;text to copy&quot;
+termux-clipboard-get | wc -w   # count words on the clipboard
+cat notes.txt | termux-clipboard-set</code></pre></div><p>To hand a file to another Android app, use <code>termux-share</code>; it opens the system share sheet, so you can send a file or text to a chat or a mail app yourself. To open a web page or file in the default app use <code>termux-open-url</code> or <code>termux-open</code>. Finally, <code>termux-tts-speak</code> reads text aloud using the phone's speech engine and <code>termux-vibrate</code> gives a short vibration for a silent alert.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-share -a send report.txt
+termux-open-url https://developer.mozilla.org
+termux-tts-speak &quot;Download complete&quot;
+termux-vibrate -d 200</code></pre></div><p>Remember that clipboard contents can include passwords, so avoid scripts that log clipboard text to files.</p>
+</section>
+      <section class="art-sec prose" id="auto">
+<h2>Practical automations</h2>
+<p>Combine the pieces into helpful tools. A low-battery check, for instance, can run when you start a long job and warn you before it begins.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+level=$(termux-battery-status | jq -r &#x27;.percentage&#x27;)
+if [ &quot;$level&quot; -lt 20 ]; then
+  termux-notification --title &quot;Low battery&quot; --content &quot;Only $level% left, plug in first&quot;
+  exit 1
+fi
+echo &quot;Battery ok: $level%&quot;</code></pre></div><p>Other ideas: show a notification when a download in <code>tmux</code> ends (see <a href='termux-tmux-multitasking.html'>tmux and Multitasking</a>), speak the time at the start of a session, or turn an idea in your clipboard into a note file. If you want to launch scripts from the home screen, look at the Termux:Widget add-on and read <a href='hidden-termux-tricks.html'>Hidden Termux Tricks</a>.</p><div class="callout note"><strong>Note</strong><p>API behaviour depends on the Android version, the phone vendor and the add-on version. When a command fails, check <code>--help</code> for it, and the Termux wiki for the current list.</p></div>
+</section>
+      <section class="art-sec prose" id="trouble">
+<h2>Problems and good habits</h2>
+<p>Typical problems: the command hangs (the Termux:API app is missing or from a different source), you get empty output (the permission was denied), or the notification does not show (notifications for the add-on are blocked in Android settings). Check these three things first, then see <a href='termux-troubleshooting.html'>Termux Troubleshooting</a>.</p><p>As good habits: ask for the smallest permission set, keep scripts that use the camera or location clearly named, and never put commands that read or send messages into automation that you do not fully control.</p><h3>Practice tasks</h3><ul><li>Install both parts of Termux:API and show a toast.</li><li>Print your battery percentage with <code>jq</code>.</li><li>Write a script that sleeps for 20 seconds and then sends a notification.</li><li>Copy a file's contents to the clipboard with a pipe.</li><li>Make the low-battery check an alias in your <code>.bashrc</code>.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why does a termux-api command hang?</summary><p>The Android Termux:API app is usually missing, blocked, or installed from a different source than Termux. Install the matching add-on and the termux-api package.</p></details><details class="faq"><summary>Do I need extra permissions?</summary><p>Only for features that touch private data, such as location, camera or contacts. Android asks when the command first needs them.</p></details><details class="faq"><summary>Can I use it with scripts at boot or on a schedule?</summary><p>Possibly, using add-ons or schedulers, but Android may limit background work. Test it and check the current wiki for supported methods.</p></details><details class="faq"><summary>Is the API available on Play Store builds?</summary><p>Use the F-Droid or GitHub builds. The old Play Store build is not maintained and mixing sources causes errors.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-shell-scripting.html"><small>Guide</small><b>Shell Scripts and Aliases in Termux</b></a><a href="termux-security-privacy.html"><small>Guide</small><b>Termux Safety: Permissions, Privacy and Legal Use</b></a><a href="hidden-termux-tricks.html"><small>Guide</small><b>Hidden Termux Tricks and Shortcuts</b></a><a href="termux-troubleshooting.html"><small>Guide</small><b>Termux Troubleshooting: Common Errors Fixed</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-shell-scripting.html"><small>&larr; Previous</small><b>Shell Scripts and Aliases in Termux</b></a><a class="r" href="termux-web-server.html"><small>Next &rarr;</small><b>Host a Local Web Server from Termux</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
