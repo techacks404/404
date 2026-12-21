@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Flexbox Tutorial: Layout Made Simple | HackEr404</title>
+  <meta name="description" content="A beginner-friendly CSS Flexbox tutorial: flex containers and items, direction, justify-content, align-items, wrap, gap, flex-grow and shrink, with real layout examples.">
+  <meta name="keywords" content="css flexbox, flexbox tutorial, justify-content, align-items, flex-direction, flex-wrap, flex-grow, center a div, navbar with flexbox">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/css-flexbox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="CSS Flexbox Tutorial: Layout Made Simple | HackEr404">
+  <meta property="og:description" content="A beginner-friendly CSS Flexbox tutorial: flex containers and items, direction, justify-content, align-items, wrap, gap, flex-grow and shrink, with real layout examples.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/css-flexbox.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/css-flexbox.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Flexbox Tutorial: Layout Made Simple | HackEr404">
+  <meta name="twitter:description" content="A beginner-friendly CSS Flexbox tutorial: flex containers and items, direction, justify-content, align-items, wrap, gap, flex-grow and shrink, with real layout examples.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/css-flexbox.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CSS Flexbox Tutorial", "description": "A beginner-friendly CSS Flexbox tutorial: flex containers and items, direction, justify-content, align-items, wrap, gap, flex-grow and shrink, with real layout examples.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/css-flexbox.html", "image": "https://techacks404.github.io/404/images/web/css-flexbox.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "CSS Flexbox Tutorial", "item": "https://techacks404.github.io/404/web-development/css-flexbox.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between justify-content and align-items?", "acceptedAnswer": {"@type": "Answer", "text": "justify-content distributes items along the main axis, while align-items aligns them along the cross axis. In a row that means horizontal and vertical respectively, and a column swaps them."}}, {"@type": "Question", "name": "What does flex: 1 mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is shorthand for flex-grow 1, flex-shrink 1 and flex-basis 0, so the item shares leftover space equally with other items that also have flex: 1."}}, {"@type": "Question", "name": "Should I use Flexbox or Grid?", "acceptedAnswer": {"@type": "Answer", "text": "Use Flexbox when arranging items along one direction, such as menus and card rows. Use Grid for layouts that need rows and columns at the same time. They work well together."}}, {"@type": "Question", "name": "Is Flexbox supported in all browsers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Flexbox is supported in all current major browsers, including the gap property for flex containers. You can confirm details for older browsers on MDN or caniuse.com."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>CSS Flexbox Tutorial</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html" class="on">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="css-flexbox">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">11 min read &middot; Updated 20 Dec 2026</span>
+        <h1>CSS Flexbox Tutorial</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Flexbox is a CSS layout system for arranging items in a row or a column, spacing them out and aligning them, even when their sizes are unknown. It solves everyday jobs such as navigation bars, card rows and perfectly centred content with just a few lines.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Create a flex container and understand main and cross axes</li><li>Use justify-content, align-items, gap and wrap</li><li>Control item sizes with flex-grow, flex-shrink and flex-basis</li><li>Build a nav bar, a card row and a centred layout</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#start">Your first flex container</a></li><li><a href="#axes">Main axis and cross axis</a></li><li><a href="#align">Alignment: justify-content and align-items</a></li><li><a href="#wrap-gap">Wrapping and gaps</a></li><li><a href="#sizing">Item sizing: flex-grow, flex-shrink, flex-basis</a></li><li><a href="#examples">Real layout examples</a></li><li><a href="#mistakes">Troubleshooting and next steps</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/css-flexbox.png" alt="CSS Flexbox Tutorial" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="start">
+<h2>Your first flex container</h2>
+<p>Flexbox starts with a parent (the <strong>flex container</strong>) and its direct children (the <strong>flex items</strong>). Setting <code>display: flex</code> on the parent is all it takes to begin.</p><div class="codebox"><div class="code-head"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;row&quot;&gt;
+  &lt;div class=&quot;box&quot;&gt;One&lt;/div&gt;
+  &lt;div class=&quot;box&quot;&gt;Two&lt;/div&gt;
+  &lt;div class=&quot;box&quot;&gt;Three&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.row {
+  display: flex;
+  gap: 1rem;
+}
+.box {
+  padding: 1rem;
+  background: #e8f0fe;
+  border: 1px solid #1a73e8;
+}</code></pre></div><p>The three block-level boxes, which would normally stack vertically, now sit side by side. You should know the box model first; if not, read <a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a>. Flexbox only affects children one level down, not grandchildren.</p>
+</section>
+      <section class="art-sec prose" id="axes">
+<h2>Main axis and cross axis</h2>
+<p>Everything in flexbox is described in terms of two axes. The <strong>main axis</strong> is the direction items are laid out, and the <strong>cross axis</strong> runs perpendicular to it. With the default <code>flex-direction: row</code> the main axis is horizontal. With <code>column</code> it becomes vertical, and the two axes swap.</p><table><thead><tr><th>flex-direction</th><th>Main axis</th><th>Result</th></tr></thead><tbody><tr><td>row (default)</td><td>Left to right</td><td>Items in a row</td></tr><tr><td>row-reverse</td><td>Right to left</td><td>Reversed row</td></tr><tr><td>column</td><td>Top to bottom</td><td>Items stacked</td></tr><tr><td>column-reverse</td><td>Bottom to top</td><td>Reversed stack</td></tr></tbody></table><p>This is the single most important idea. <code>justify-content</code> always works on the main axis, and <code>align-items</code> works on the cross axis. If alignment seems to act the wrong way, check the direction.</p>
+</section>
+      <section class="art-sec prose" id="align">
+<h2>Alignment: justify-content and align-items</h2>
+<table><thead><tr><th>Property</th><th>Axis</th><th>Common values</th></tr></thead><tbody><tr><td>justify-content</td><td>Main</td><td>flex-start, center, flex-end, space-between, space-around, space-evenly</td></tr><tr><td>align-items</td><td>Cross</td><td>stretch (default), flex-start, center, flex-end, baseline</td></tr><tr><td>align-self</td><td>Cross (one item)</td><td>Same values, placed on an item to override its container</td></tr><tr><td>align-content</td><td>Cross (several lines)</td><td>Distributes wrapped lines; needs wrap</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>/* Perfectly centred content */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Logo left, links right */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}</code></pre></div><p>Centring something both horizontally and vertically used to be a notorious CSS problem. With flexbox it is the three lines above. The container needs some height (here <code>min-height</code>) for vertical centring to have visible effect.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="wrap-gap">
+<h2>Wrapping and gaps</h2>
+<p>By default, flex items stay on one line and shrink if necessary. Add <code>flex-wrap: wrap</code> to let them flow onto new lines when there is no room. The <code>gap</code> property (also <code>row-gap</code> and <code>column-gap</code>) adds space between items without margins on the outside edges. It is supported in all current major browsers for flexbox.</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+.cards &gt; .card {
+  flex: 1 1 250px;     /* grow, shrink, start at 250px */
+  max-width: 400px;
+}</code></pre></div><p>This card row automatically goes from three per line to two to one as the screen narrows, with no media queries. That makes flexbox a natural friend of <a href="responsive-design.html">Responsive Web Design</a>.</p>
+</section>
+      <section class="art-sec prose" id="sizing">
+<h2>Item sizing: flex-grow, flex-shrink, flex-basis</h2>
+<p>Three properties decide how items share space on the main axis, usually combined as the <code>flex</code> shorthand.</p><table><thead><tr><th>Property</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td>flex-basis</td><td>The starting size before free space is shared</td><td>auto</td></tr><tr><td>flex-grow</td><td>How much of the leftover space this item takes, as a ratio</td><td>0 (do not grow)</td></tr><tr><td>flex-shrink</td><td>How readily it shrinks when space is short</td><td>1 (can shrink)</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.sidebar { flex: 0 0 240px; }   /* fixed 240px, no grow, no shrink */
+.content { flex: 1; }            /* takes all remaining space */
+.a { flex: 2; }                  /* twice as much as .b */
+.b { flex: 1; }</code></pre></div><p><code>flex: 1</code> is a very common value and means <code>1 1 0</code> (grow, shrink and a zero basis). The <code>order</code> property can change the visual order of items, but screen readers and keyboard users still follow the HTML order, so do not use it to rearrange meaning; that is an accessibility concern covered in <a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a>.</p>
+</section>
+      <section class="art-sec prose" id="examples">
+<h2>Real layout examples</h2>
+<h3>Responsive navigation bar</h3><div class="codebox"><div class="code-head"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;MySite&lt;/a&gt;
+  &lt;nav&gt;
+    &lt;ul class=&quot;links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre></div><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>* { box-sizing: border-box; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem; }
+.links  { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }</code></pre></div><h3>Sticky footer layout</h3><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }   /* main grows and pushes the footer down */</code></pre></div><p>Flexbox excels at one-dimensional layouts, where you care about a row or a column at a time. For two-dimensional layouts with rows and columns together, such as a full page template or a photo gallery, the next lesson, <a href="css-grid.html">CSS Grid</a>, is better. In practice you will combine both: Grid for the page frame, Flexbox for the components inside.</p>
+</section>
+      <section class="art-sec prose" id="mistakes">
+<h2>Troubleshooting and next steps</h2>
+<ul><li><strong>Nothing happens:</strong> <code>display: flex</code> was put on the child, not on the parent.</li><li><strong>Items squash:</strong> set <code>flex-shrink: 0</code> or a <code>min-width</code>; images may also need <code>max-width: 100%</code>.</li><li><strong>Vertical centring fails:</strong> the container has no height.</li><li><strong>Text overflows:</strong> in a flex item, add <code>min-width: 0</code> so long content is allowed to shrink.</li><li><strong>Alignment is the wrong way around:</strong> check <code>flex-direction</code>, as the axes swap in a column.</li></ul><p>A well-known practice game is Flexbox Froggy, and MDN has a complete guide to flexbox with every property; see <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a>. Open DevTools and look for the small "flex" badge in the Elements panel, which can overlay the flex lines for debugging. Your <a href="css-basics.html">CSS Basics</a> notes will help with colour and type while you experiment.</p><h3>Practice tasks</h3><ul><li>Centre a card in the middle of the screen both ways using flexbox.</li><li>Build a navigation bar with the logo on the left and links on the right.</li><li>Create a row of six cards that wraps onto several lines and shrinks to one column on a phone width.</li><li>Make a two-column layout with a 240px fixed sidebar and a flexible content area.</li><li>Build a page with a footer that always sits at the bottom, even with little content.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the difference between justify-content and align-items?</summary><p>justify-content distributes items along the main axis, while align-items aligns them along the cross axis. In a row that means horizontal and vertical respectively, and a column swaps them.</p></details><details class="faq"><summary>What does flex: 1 mean?</summary><p>It is shorthand for flex-grow 1, flex-shrink 1 and flex-basis 0, so the item shares leftover space equally with other items that also have flex: 1.</p></details><details class="faq"><summary>Should I use Flexbox or Grid?</summary><p>Use Flexbox when arranging items along one direction, such as menus and card rows. Use Grid for layouts that need rows and columns at the same time. They work well together.</p></details><details class="faq"><summary>Is Flexbox supported in all browsers?</summary><p>Yes. Flexbox is supported in all current major browsers, including the gap property for flex containers. You can confirm details for older browsers on MDN or caniuse.com.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="css-box-model-layout.html"><small>Guide</small><b>CSS Box Model, Display and Positioning</b></a><a href="css-grid.html"><small>Guide</small><b>CSS Grid Tutorial</b></a><a href="responsive-design.html"><small>Guide</small><b>Responsive Web Design and Media Queries</b></a><a href="web-projects.html"><small>Guide</small><b>Beginner Web Projects to Build</b></a></div></section>
+
+      <div class="prevnext"><a href="css-box-model-layout.html"><small>&larr; Previous</small><b>CSS Box Model, Display and Positioning</b></a><a class="r" href="css-grid.html"><small>Next &rarr;</small><b>CSS Grid Tutorial</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

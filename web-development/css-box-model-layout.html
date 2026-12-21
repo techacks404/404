@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Box Model, Display and Positioning Explained | HackEr404</title>
+  <meta name="description" content="Understand the CSS box model, margin, padding and border, box-sizing, display values, margin collapse, overflow and position relative, absolute, fixed and sticky.">
+  <meta name="keywords" content="css box model, margin vs padding, box-sizing border-box, css display, css position absolute relative, sticky, overflow, margin collapse">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/css-box-model-layout.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="CSS Box Model, Display and Positioning Explained | HackEr404">
+  <meta property="og:description" content="Understand the CSS box model, margin, padding and border, box-sizing, display values, margin collapse, overflow and position relative, absolute, fixed and sticky.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/css-box-model-layout.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/css-box-model-layout.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Box Model, Display and Positioning Explained | HackEr404">
+  <meta name="twitter:description" content="Understand the CSS box model, margin, padding and border, box-sizing, display values, margin collapse, overflow and position relative, absolute, fixed and sticky.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/css-box-model-layout.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CSS Box Model, Display and Positioning", "description": "Understand the CSS box model, margin, padding and border, box-sizing, display values, margin collapse, overflow and position relative, absolute, fixed and sticky.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/css-box-model-layout.html", "image": "https://techacks404.github.io/404/images/web/css-box-model-layout.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "CSS Box Model, Display and Positioning", "item": "https://techacks404.github.io/404/web-development/css-box-model-layout.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between margin and padding?", "acceptedAnswer": {"@type": "Answer", "text": "Padding is space inside an element, between its content and border, and shows the background. Margin is space outside the border that separates the element from its neighbours."}}, {"@type": "Question", "name": "Why use box-sizing: border-box?", "acceptedAnswer": {"@type": "Answer", "text": "It makes the width and height include padding and border, so the size you write is the size you get. That makes layouts far easier to calculate."}}, {"@type": "Question", "name": "When does absolute positioning make sense?", "acceptedAnswer": {"@type": "Answer", "text": "For small overlays tied to a parent, such as badges, tooltips and dropdowns. Do not use it to lay out whole pages."}}, {"@type": "Question", "name": "Why is my element not centring with margin auto?", "acceptedAnswer": {"@type": "Answer", "text": "Horizontal auto margins centre block elements that have a width or max-width smaller than the container. Inline elements and full-width blocks will not move."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>CSS Box Model, Display and Positioning</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html" class="on">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="css-box-model-layout">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">11 min read &middot; Updated 20 Dec 2026</span>
+        <h1>CSS Box Model, Display and Positioning</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Every element on a web page is a rectangular box. Once you understand how those boxes get their size, how they sit next to each other and how they can be moved out of the normal flow, most layout puzzles stop being mysterious.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Describe content, padding, border and margin</li><li>Use box-sizing: border-box to make sizing predictable</li><li>Choose between block, inline, inline-block and none</li><li>Use relative, absolute, fixed and sticky positioning correctly</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#box">The four layers of the box</a></li><li><a href="#box-sizing">box-sizing: why border-box helps</a></li><li><a href="#spacing">Margin behaviour and centring</a></li><li><a href="#display">The display property</a></li><li><a href="#overflow">Size limits and overflow</a></li><li><a href="#position">Positioning</a></li><li><a href="#float">Floats and what replaced them</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/css-box-model-layout.png" alt="CSS Box Model, Display and Positioning" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="box">
+<h2>The four layers of the box</h2>
+<p>From the inside out, each element's box has four layers:</p><ol><li><strong>Content</strong>: the text or image itself, sized by <code>width</code> and <code>height</code>.</li><li><strong>Padding</strong>: space inside the border, around the content. It shows the element's background.</li><li><strong>Border</strong>: a line around the padding.</li><li><strong>Margin</strong>: transparent space outside the border that pushes other elements away.</li></ol><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.card {
+  width: 300px;
+  padding: 20px;                 /* all four sides */
+  border: 2px solid #444;
+  margin: 16px auto;             /* 16px top/bottom, centred horizontally */
+  background: #f1f3f4;
+}
+/* Shorthands: top right bottom left (clockwise) */
+.a { padding: 10px 20px 30px 40px; }
+.b { padding: 10px 20px; }       /* vertical | horizontal */</code></pre></div><p>The DevTools Elements panel draws this model as coloured layers for any selected element, which is the fastest way to see where unwanted space comes from. Styling basics come from <a href="css-basics.html">CSS Basics</a>.</p>
+</section>
+      <section class="art-sec prose" id="box-sizing">
+<h2>box-sizing: why border-box helps</h2>
+<p>By default (<code>content-box</code>), <code>width</code> applies to the content only. The above card would then occupy 300 + 20 + 20 + 2 + 2 = 344px, which surprises beginners. With <code>border-box</code>, the width includes padding and border, so the card really is 300px wide.</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre></div><p>Most modern projects start with this reset. After it, a column with <code>width: 50%</code> and padding still fits two to a row. A related tip: use <code>max-width</code> instead of <code>width</code> for containers, so they can shrink on small screens, as covered in <a href="responsive-design.html">Responsive Web Design</a>.</p>
+</section>
+      <section class="art-sec prose" id="spacing">
+<h2>Margin behaviour and centring</h2>
+<ul><li><strong>Margin collapsing:</strong> the vertical margins of adjacent block elements merge into the larger one rather than adding. A 20px bottom margin above a 30px top margin gives 30px of space, not 50px. Horizontal margins do not collapse.</li><li><strong>Auto centring:</strong> a block element with a set width and <code>margin-inline: auto</code> (or <code>margin: 0 auto</code>) is centred horizontally.</li><li><strong>Negative margins</strong> are allowed but should be rare.</li><li><strong>Padding cannot be negative</strong>, and percentage padding is based on the parent's width.</li></ul><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>main {
+  max-width: 60rem;
+  margin-inline: auto;   /* centred container */
+  padding: 1rem;
+}</code></pre></div><div class="callout tip"><strong>Tip</strong><p>Pick one direction for spacing, for example only <code>margin-bottom</code> on text blocks, so collapsing never confuses you. In modern layouts, the <code>gap</code> property (see <a href="css-flexbox.html">Flexbox</a>) replaces many margins.</p></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="display">
+<h2>The display property</h2>
+<table><thead><tr><th>Value</th><th>Behaviour</th></tr></thead><tbody><tr><td>block</td><td>Starts on a new line, fills the available width, accepts width, height, margins</td></tr><tr><td>inline</td><td>Flows within text; width and height are ignored; vertical margins do not push lines</td></tr><tr><td>inline-block</td><td>Flows like inline but accepts width, height and vertical margins</td></tr><tr><td>none</td><td>Removes the element from layout and from the accessibility tree</td></tr><tr><td>flex</td><td>Makes a flex container, see <a href="css-flexbox.html">CSS Flexbox</a></td></tr><tr><td>grid</td><td>Makes a grid container, see <a href="css-grid.html">CSS Grid</a></td></tr></tbody></table><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>a.btn {
+  display: inline-block;   /* so padding and width work */
+  padding: 0.6rem 1.2rem;
+}
+.hidden { display: none; }</code></pre></div><p><code>display: none</code> hides an element completely, whereas <code>visibility: hidden</code> hides it but keeps its space. Default values come from the browser: <code>div</code> and <code>p</code> are block, <code>span</code> and <code>a</code> are inline.
+</section>
+      <section class="art-sec prose" id="overflow">
+<h2>Size limits and overflow</h2>
+<p>When content is larger than its box, it overflows. <code>overflow</code> controls what happens.</p><table><thead><tr><th>Value</th><th>Result</th></tr></thead><tbody><tr><td>visible (default)</td><td>Content spills outside the box</td></tr><tr><td>hidden</td><td>Overflowing content is clipped</td></tr><tr><td>scroll</td><td>Always shows scrollbars</td></tr><tr><td>auto</td><td>Scrollbars only when needed</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>img { max-width: 100%; height: auto; }     /* never wider than its parent */
+.log { max-height: 300px; overflow: auto; }
+.btn { min-height: 44px; }</code></pre></div><p><code>min-width</code>, <code>max-width</code>, <code>min-height</code> and <code>max-height</code> limit how far an element can grow or shrink. A fixed <code>height</code> on text containers is usually a bug waiting to happen, because users may enlarge their text.
+</section>
+      <section class="art-sec prose" id="position">
+<h2>Positioning</h2>
+<p>Normally elements follow the <strong>normal flow</strong>, one after another. The <code>position</code> property can change that.</p><table><thead><tr><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td>static</td><td>Default. Ignores top, right, bottom, left</td></tr><tr><td>relative</td><td>Stays in the flow but can be shifted with top/left; becomes a reference point for absolute children</td></tr><tr><td>absolute</td><td>Removed from the flow and placed relative to the nearest positioned ancestor (or the page if none)</td></tr><tr><td>fixed</td><td>Placed relative to the viewport and stays during scrolling, e.g. a top bar</td></tr><tr><td>sticky</td><td>Behaves as relative until a scroll threshold, then sticks, e.g. a table header</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;card&quot;&gt;
+  &lt;span class=&quot;badge&quot;&gt;New&lt;/span&gt;
+  Product name
+&lt;/div&gt;</code></pre></div><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.card  { position: relative; padding: 1rem; border: 1px solid #ccc; }
+.badge { position: absolute; top: 8px; right: 8px; background: crimson; color: #fff; padding: 2px 8px; }
+
+.topbar { position: sticky; top: 0; background: #fff; z-index: 10; }</code></pre></div><p><code>z-index</code> sets the stacking order and works on positioned elements (and on flex or grid items). Bigger numbers sit on top within the same stacking context. A common beginner mistake is to use absolute positioning for the whole page layout; it breaks on different screen sizes. Use Flexbox or Grid for layout and keep positioning for small overlays such as badges, tooltips and sticky bars.
+</section>
+      <section class="art-sec prose" id="float">
+<h2>Floats and what replaced them</h2>
+<p><code>float: left</code> was designed to wrap text around images, and for years was misused for whole page layouts. You will still see it in older code. For text wrap it still works:</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>img.avatar { float: left; margin: 0 1rem 0.5rem 0; width: 120px; }</code></pre></div><p>For layouts, use Flexbox (one dimension) or Grid (two dimensions). Move on to <a href="css-flexbox.html">CSS Flexbox</a> next. Property details and examples are on <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a>.</p><h3>Practice tasks</h3><ul><li>Add the border-box reset and compare a 300px card with and without it, using DevTools to read its total width.</li><li>Make a centred container with a maximum width of 60rem.</li><li>Demonstrate margin collapsing with two paragraphs and measure the gap in DevTools.</li><li>Build a card with a badge in the top-right corner using relative and absolute positioning.</li><li>Create a sticky header that remains visible while you scroll a long page.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the difference between margin and padding?</summary><p>Padding is space inside an element, between its content and border, and shows the background. Margin is space outside the border that separates the element from its neighbours.</p></details><details class="faq"><summary>Why use box-sizing: border-box?</summary><p>It makes the width and height include padding and border, so the size you write is the size you get. That makes layouts far easier to calculate.</p></details><details class="faq"><summary>When does absolute positioning make sense?</summary><p>For small overlays tied to a parent, such as badges, tooltips and dropdowns. Do not use it to lay out whole pages.</p></details><details class="faq"><summary>Why is my element not centring with margin auto?</summary><p>Horizontal auto margins centre block elements that have a width or max-width smaller than the container. Inline elements and full-width blocks will not move.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="css-basics.html"><small>Guide</small><b>CSS Basics: Selectors, Colors and Text</b></a><a href="css-flexbox.html"><small>Guide</small><b>CSS Flexbox Tutorial</b></a><a href="css-grid.html"><small>Guide</small><b>CSS Grid Tutorial</b></a><a href="responsive-design.html"><small>Guide</small><b>Responsive Web Design and Media Queries</b></a></div></section>
+
+      <div class="prevnext"><a href="css-basics.html"><small>&larr; Previous</small><b>CSS Basics: Selectors, Colors and Text</b></a><a class="r" href="css-flexbox.html"><small>Next &rarr;</small><b>CSS Flexbox Tutorial</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

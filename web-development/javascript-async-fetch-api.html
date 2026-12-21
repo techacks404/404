@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Async, Promises and the Fetch API | HackEr404</title>
+  <meta name="description" content="Understand asynchronous JavaScript: callbacks, Promises, async/await, error handling and the Fetch API for GET and POST requests, with clear beginner examples.">
+  <meta name="keywords" content="javascript async await, promises, fetch api, javascript fetch json, setTimeout, callbacks, try catch async">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/javascript-async-fetch-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="JavaScript Async, Promises and the Fetch API | HackEr404">
+  <meta property="og:description" content="Understand asynchronous JavaScript: callbacks, Promises, async/await, error handling and the Fetch API for GET and POST requests, with clear beginner examples.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/javascript-async-fetch-api.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/javascript-async-fetch-api.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript Async, Promises and the Fetch API | HackEr404">
+  <meta name="twitter:description" content="Understand asynchronous JavaScript: callbacks, Promises, async/await, error handling and the Fetch API for GET and POST requests, with clear beginner examples.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/javascript-async-fetch-api.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "JavaScript Async, Promises and the Fetch API", "description": "Understand asynchronous JavaScript: callbacks, Promises, async/await, error handling and the Fetch API for GET and POST requests, with clear beginner examples.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/javascript-async-fetch-api.html", "image": "https://techacks404.github.io/404/images/web/javascript-async-fetch-api.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Async, Promises and the Fetch API", "item": "https://techacks404.github.io/404/web-development/javascript-async-fetch-api.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Promise in JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "A Promise represents the eventual result of an asynchronous operation. It is pending at first, then either fulfilled with a value or rejected with an error."}}, {"@type": "Question", "name": "Does fetch reject on a 404 error?", "acceptedAnswer": {"@type": "Answer", "text": "No. fetch only rejects on network-level failures. For a 404 or 500 response you must check response.ok or response.status yourself."}}, {"@type": "Question", "name": "Is async/await better than then()?", "acceptedAnswer": {"@type": "Answer", "text": "Both use Promises under the hood. async/await usually reads more clearly and works with try/catch, but then() chains are fine for short operations."}}, {"@type": "Question", "name": "What is CORS and why do I see CORS errors?", "acceptedAnswer": {"@type": "Answer", "text": "CORS is a browser rule that blocks a page from reading responses from another origin unless that server sends permission headers. The fix must be made on the server or by using an API that supports your origin."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>JavaScript Async, Promises and the Fetch API</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html" class="on">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="javascript-async-fetch-api">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">11 min read &middot; Updated 20 Dec 2026</span>
+        <h1>JavaScript Async, Promises and the Fetch API</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Loading data from a server takes time, and JavaScript must not freeze the page while it waits. This lesson explains asynchronous code, Promises and async/await, then uses the Fetch API to request JSON and send data.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Explain why JavaScript uses asynchronous code</li><li>Read and write Promises with then and catch</li><li>Use async/await with try/catch</li><li>Fetch JSON with GET and send data with POST</li><li>Handle HTTP errors, loading states and parallel requests</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#why">Why asynchronous code?</a></li><li><a href="#promises">Promises</a></li><li><a href="#await">async and await</a></li><li><a href="#fetch">The Fetch API: GET requests</a></li><li><a href="#post">Sending data with POST</a></li><li><a href="#patterns">Useful patterns: loading, parallel and timeout</a></li><li><a href="#practice">Common mistakes and practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/javascript-async-fetch-api.png" alt="JavaScript Async, Promises and the Fetch API" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="why">
+<h2>Why asynchronous code?</h2>
+<p>JavaScript in the browser runs on a single main thread. If a function waited three seconds for a server, buttons would stop responding and the page would appear frozen. Instead, slow work such as network requests and timers is handed to the browser. Your code continues, and a function runs later when the result is ready. This is the <strong>event loop</strong> model.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>console.log(&quot;1 start&quot;);
+setTimeout(() =&gt; console.log(&quot;2 inside timer&quot;), 1000);
+console.log(&quot;3 end&quot;);
+// Output order: 1 start, 3 end, 2 inside timer</code></pre></div><p>The timer callback runs after the rest of the code, even if the delay were 0. Before Promises, async code meant nesting callbacks inside callbacks, a messy shape known as "callback hell". Promises and async/await were created to make it readable. If functions that receive functions feel new, review <a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a> first. To understand the request itself, see <a href="how-the-web-works.html">How the Web Works</a>.</p>
+</section>
+      <section class="art-sec prose" id="promises">
+<h2>Promises</h2>
+<p>A Promise is an object that stands for a value you will get later. It is in one of three states: <strong>pending</strong>, <strong>fulfilled</strong> (success with a value) or <strong>rejected</strong> (failure with an error). You react with <code>.then()</code> for success and <code>.catch()</code> for failure; <code>.finally()</code> runs either way.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>function wait(ms) {
+  return new Promise((resolve) =&gt; setTimeout(resolve, ms));
+}
+
+function riskyTask(ok) {
+  return new Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; ok ? resolve(&quot;done&quot;) : reject(new Error(&quot;failed&quot;)), 500);
+  });
+}
+
+riskyTask(true)
+  .then((value) =&gt; { console.log(value); return wait(300); })
+  .then(() =&gt; console.log(&quot;after 300ms more&quot;))
+  .catch((err) =&gt; console.error(&quot;Problem:&quot;, err.message))
+  .finally(() =&gt; console.log(&quot;cleanup&quot;));</code></pre></div><p>Each <code>.then()</code> returns a new Promise, so calls chain flat instead of nesting. One <code>.catch()</code> at the end handles an error from any step above it.</p>
+</section>
+      <section class="art-sec prose" id="await">
+<h2>async and await</h2>
+<p>The <code>async</code>/<code>await</code> syntax (standardised in ES2017) lets you write Promise code that reads top to bottom. An <code>async</code> function always returns a Promise, and <code>await</code> pauses <em>that function</em> (not the whole page) until the Promise settles.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>async function run() {
+  try {
+    console.log(&quot;start&quot;);
+    const value = await riskyTask(true);   // waits here
+    console.log(value);
+    await riskyTask(false);                // rejects -&gt; jumps to catch
+    console.log(&quot;never reached&quot;);
+  } catch (err) {
+    console.error(&quot;Caught:&quot;, err.message);
+  } finally {
+    console.log(&quot;finished&quot;);
+  }
+}
+run();</code></pre></div><table><thead><tr><th>Style</th><th>Best for</th><th>Error handling</th></tr></thead><tbody><tr><td>Callbacks</td><td>Simple events, old APIs</td><td>Manual, easy to forget</td></tr><tr><td><code>.then/.catch</code></td><td>Short chains</td><td><code>.catch()</code></td></tr><tr><td><code>async/await</code></td><td>Most new code</td><td><code>try/catch</code></td></tr></tbody></table><div class="callout tip"><strong>Tip</strong><p><code>await</code> only works inside an <code>async</code> function, or at the top level of an ES module (see <a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a>).</p></div>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="fetch">
+<h2>The Fetch API: GET requests</h2>
+<p><code>fetch(url)</code> sends an HTTP request and returns a Promise for a <code>Response</code>. Reading the body is a second asynchronous step, for example <code>response.json()</code>. The example below uses JSONPlaceholder, a free practice API that returns fake data for learning.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>async function loadPosts() {
+  const response = await fetch(&quot;https://jsonplaceholder.typicode.com/posts?_limit=3&quot;);
+
+  if (!response.ok) {                         // status not in 200-299
+    throw new Error(`HTTP error ${response.status}`);
+  }
+
+  const posts = await response.json();        // parse the JSON body
+  const list = document.querySelector(&quot;#posts&quot;);
+  for (const post of posts) {
+    const li = document.createElement(&quot;li&quot;);
+    li.textContent = post.title;              // textContent keeps it safe
+    list.append(li);
+  }
+}
+loadPosts().catch((err) =&gt; console.error(err));</code></pre></div><p>An important detail: <code>fetch</code> only rejects its Promise on network failure (no connection, blocked request). A 404 or 500 reply still counts as a successful fetch, which is why you must check <code>response.ok</code> yourself. Rendering results into the page uses the techniques of <a href="javascript-dom.html">JavaScript DOM</a>.</p>
+</section>
+      <section class="art-sec prose" id="post">
+<h2>Sending data with POST</h2>
+<p>To send data, pass an options object with the method, headers and a body. JSON is the usual format.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>async function createPost(title, body) {
+  const response = await fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify({ title, body, userId: 1 })
+  });
+  if (!response.ok) throw new Error(&quot;Request failed: &quot; + response.status);
+  return response.json();
+}
+
+createPost(&quot;Hello&quot;, &quot;My first post&quot;).then(console.log);</code></pre></div><table><thead><tr><th>Method</th><th>Typical purpose</th></tr></thead><tbody><tr><td>GET</td><td>Read data, no body</td></tr><tr><td>POST</td><td>Create something new</td></tr><tr><td>PUT / PATCH</td><td>Replace / partly update</td></tr><tr><td>DELETE</td><td>Remove</td></tr></tbody></table><p>Combine this with a form from <a href="javascript-events-forms.html">JavaScript Events and Form Handling</a>: call <code>preventDefault()</code>, collect values with <code>FormData</code>, and send them with <code>fetch</code>. Never put secret API keys in front-end code; anyone can read it in DevTools.</p>
+</section>
+      <section class="art-sec prose" id="patterns">
+<h2>Useful patterns: loading, parallel and timeout</h2>
+<p>Users need feedback while data loads, and independent requests should not wait for each other.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>async function showUsers() {
+  const status = document.querySelector(&quot;#status&quot;);
+  status.textContent = &quot;Loading...&quot;;
+  try {
+    const [users, todos] = await Promise.all([          // run both at the same time
+      fetch(&quot;https://jsonplaceholder.typicode.com/users?_limit=2&quot;).then(r =&gt; r.json()),
+      fetch(&quot;https://jsonplaceholder.typicode.com/todos?_limit=2&quot;).then(r =&gt; r.json())
+    ]);
+    status.textContent = `Got ${users.length} users and ${todos.length} todos`;
+  } catch (err) {
+    status.textContent = &quot;Could not load data. Please try again.&quot;;
+  }
+}
+
+// cancel a slow request after 5 seconds
+const controller = new AbortController();
+setTimeout(() =&gt; controller.abort(), 5000);
+fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;, { signal: controller.signal });</code></pre></div><p><code>Promise.all</code> fails as soon as any input fails; use <code>Promise.allSettled</code> when you want every result, successful or not. The browser can block requests to another origin unless that server allows it through CORS headers; the error appears in the DevTools console, and the fix belongs on the server, not in your fetch code. The Network tab in <a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a> shows each request and response.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Common mistakes and practice tasks</h2>
+<ul><li>Forgetting <code>await</code>, which leaves you holding a Promise instead of the value.</li><li>Skipping the <code>response.ok</code> check and trying to parse an error page as JSON.</li><li>Using <code>await</code> inside a <code>forEach</code> callback; use a <code>for...of</code> loop instead.</li><li>Placing untrusted API text into <code>innerHTML</code> rather than <code>textContent</code>.</li></ul><p><strong>Practice tasks</strong></p><ul><li>Write <code>wait(ms)</code> and use <code>async/await</code> to print three messages one second apart.</li><li>Fetch 5 posts from JSONPlaceholder and render the titles in a list with a loading message and an error message.</li><li>Add a search box that filters the loaded posts as the user types.</li><li>Use <code>Promise.all</code> to load users and posts together and display a count of each.</li><li>Read the MDN pages 'Using the Fetch API' and 'Promise', then build a small weather or quote widget with a free public API that needs no key.</li><li>Plan a larger project from <a href="web-projects.html">Beginner Web Projects to Build</a> that uses fetch.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is a Promise in JavaScript?</summary><p>A Promise represents the eventual result of an asynchronous operation. It is pending at first, then either fulfilled with a value or rejected with an error.</p></details><details class="faq"><summary>Does fetch reject on a 404 error?</summary><p>No. fetch only rejects on network-level failures. For a 404 or 500 response you must check response.ok or response.status yourself.</p></details><details class="faq"><summary>Is async/await better than then()?</summary><p>Both use Promises under the hood. async/await usually reads more clearly and works with try/catch, but then() chains are fine for short operations.</p></details><details class="faq"><summary>What is CORS and why do I see CORS errors?</summary><p>CORS is a browser rule that blocks a page from reading responses from another origin unless that server sends permission headers. The fix must be made on the server or by using an API that supports your origin.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="javascript-events-forms.html"><small>Guide</small><b>JavaScript Events and Form Handling</b></a><a href="javascript-es6-modules.html"><small>Guide</small><b>Modern JavaScript: ES6+ and Modules</b></a><a href="browser-devtools-debugging.html"><small>Guide</small><b>Browser DevTools and Debugging</b></a><a href="web-security.html"><small>Guide</small><b>Web Security Basics for Developers</b></a></div></section>
+
+      <div class="prevnext"><a href="javascript-events-forms.html"><small>&larr; Previous</small><b>JavaScript Events and Form Handling</b></a><a class="r" href="javascript-es6-modules.html"><small>Next &rarr;</small><b>Modern JavaScript: ES6+ and Modules</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

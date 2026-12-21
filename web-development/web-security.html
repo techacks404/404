@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Security Basics for Developers | HackEr404</title>
+  <meta name="description" content="Web security for developers: prevent XSS with output encoding, stop CSRF, use HTTPS, set CSP, validate input, update dependencies and protect secrets.">
+  <meta name="keywords" content="web security basics, prevent xss, output encoding, csrf protection, content security policy, https hsts, input validation, secure cookies, dependency security">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/web-security.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Web Security Basics for Developers | HackEr404">
+  <meta property="og:description" content="Web security for developers: prevent XSS with output encoding, stop CSRF, use HTTPS, set CSP, validate input, update dependencies and protect secrets.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/web-security.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/web-security.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Security Basics for Developers | HackEr404">
+  <meta name="twitter:description" content="Web security for developers: prevent XSS with output encoding, stop CSRF, use HTTPS, set CSP, validate input, update dependencies and protect secrets.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/web-security.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Web Security Basics for Developers", "description": "Web security for developers: prevent XSS with output encoding, stop CSRF, use HTTPS, set CSP, validate input, update dependencies and protect secrets.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/web-security.html", "image": "https://techacks404.github.io/404/images/web/web-security.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "Web Security Basics for Developers", "item": "https://techacks404.github.io/404/web-development/web-security.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is client-side validation enough?", "acceptedAnswer": {"@type": "Answer", "text": "No. It improves the experience, but anyone can bypass the browser. The server must validate every request again."}}, {"@type": "Question", "name": "What is the single most important XSS defence?", "acceptedAnswer": {"@type": "Answer", "text": "Encode output for the context where it is inserted, and use safe APIs such as textContent instead of innerHTML. CSP is a useful extra layer, not a replacement."}}, {"@type": "Question", "name": "Does HTTPS make my site secure?", "acceptedAnswer": {"@type": "Answer", "text": "It protects data in transit and confirms the domain, but it does not fix bugs such as XSS or broken access control. You still need the other defences."}}, {"@type": "Question", "name": "Can I keep an API key in my JavaScript if the repo is private?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anything sent to the browser can be read by users. Keep secret keys on a server and let the front end call your server."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>Web Security Basics for Developers</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html" class="on">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="web-security">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">10 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Web Security Basics for Developers</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Security is part of writing a website, not an extra added at the end. This lesson looks at security from the <strong>builder's side</strong>: the handful of habits that prevent the most common web vulnerabilities. It explains concepts and fixes only; practise attacking only in your own lab.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Prevent XSS by encoding output and avoiding dangerous APIs</li><li>Explain CSRF and use SameSite cookies and tokens</li><li>Use HTTPS, HSTS and secure cookie flags</li><li>Write a basic Content Security Policy</li><li>Validate input, manage dependencies and keep secrets safe</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#mindset">The developer mindset</a></li><li><a href="#xss">XSS and output encoding</a></li><li><a href="#csrf">CSRF and cookies</a></li><li><a href="#https">HTTPS and security headers</a></li><li><a href="#csp">Content Security Policy</a></li><li><a href="#input">Input validation and databases</a></li><li><a href="#supply">Dependencies and secrets</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/web-security.png" alt="Web Security Basics for Developers" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="mindset">
+<h2>The developer mindset</h2>
+
+<p>Browsers send you data and you must treat all of it as untrusted: form fields, URL parameters, headers, cookies, uploaded files and even data from your own API. Attackers do not need to break the browser; they only need one place where your code mixes untrusted data with trusted code. Three rules cover a large part of defence:</p>
+<ul><li><strong>Never trust input.</strong> Validate it on the server, even if the browser already checked it.</li><li><strong>Encode output</strong> for the place where it is used (HTML, attribute, URL, SQL).</li><li><strong>Give the least privilege</strong>: each user, key and service gets only the access it needs.</li></ul>
+<p>The broader vocabulary is in <a href="../bug-bounty/bb-security-concepts.html">Security Concepts: AuthN, AuthZ, OWASP Top 10</a>. The OWASP project publishes free cheat sheets that are an excellent reference as you grow.</p>
+</section>
+      <section class="art-sec prose" id="xss">
+<h2>XSS and output encoding</h2>
+
+<p><strong>Cross-site scripting (XSS)</strong> happens when a page puts untrusted text into the HTML as if it were code, so the browser runs script chosen by someone else. The attacker could then act as the victim inside your site. It is explained from the tester's side in <a href="../bug-bounty/bb-xss.html">Cross-Site Scripting (XSS)</a>; here is how to prevent it.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const comment = getCommentFromUser();   // untrusted
+
+// Risky: the string is parsed as HTML
+// box.innerHTML = comment;
+
+// Safe: the string is treated as plain text
+box.textContent = comment;
+
+// If you must build elements, create them with the DOM API
+const li = document.createElement(&quot;li&quot;);
+li.textContent = comment;
+list.append(li);</code></pre></div><ul><li>Prefer <code>textContent</code> to <code>innerHTML</code>. Frameworks such as React escape values by default; be careful with any "dangerously set HTML" style escape hatch.</li><li>If you really must allow HTML (for example rich comments), sanitise it with a well-maintained library such as DOMPurify rather than writing your own filter.</li><li>On the server, use a template engine that auto-escapes, and encode for the right context: HTML body, attribute, JavaScript or URL are different.</li><li>Do not try to block "bad words" with blacklists. Encoding the output is reliable; filtering input alone is not.</li></ul>
+<p>Related DOM basics are in <a href="javascript-dom.html">JavaScript DOM</a>.</p>
+</section>
+      <section class="art-sec prose" id="csrf">
+<h2>CSRF and cookies</h2>
+
+<p><strong>Cross-site request forgery</strong> tricks a logged-in user's browser into sending a request, such as changing an email address, because browsers attach cookies automatically. Defences work together:</p>
+<ul><li>Set session cookies with <code>SameSite=Lax</code> (or <code>Strict</code>), so they are not sent on most cross-site requests.</li><li>Add an anti-CSRF token to every state-changing form and check it on the server. Most frameworks include this.</li><li>Use POST (or PUT/DELETE), never GET, for actions that change data.</li><li>Check the <code>Origin</code> header for sensitive requests.</li></ul><div class="codebox"><div class="code-head"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code>Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax; Path=/</code></pre></div><table><thead><tr><th>Flag</th><th>What it does</th></tr></thead><tbody><tr><td>Secure</td><td>Cookie travels only over HTTPS</td></tr><tr><td>HttpOnly</td><td>JavaScript cannot read it, limiting damage from XSS</td></tr><tr><td>SameSite</td><td>Controls sending on cross-site requests</td></tr></tbody></table>
+<p>Login and session mistakes are covered in <a href="../bug-bounty/bb-auth-bypass.html">Authentication Bypass and Session Flaws</a>, and access-control mistakes in <a href="../bug-bounty/bb-idor-access-control.html">IDOR and Broken Access Control</a>. Always check on the server that the logged-in user is allowed to touch the specific record they request.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+      <section class="art-sec prose" id="https">
+<h2>HTTPS and security headers</h2>
+
+<p>HTTPS encrypts traffic between the browser and server with TLS, so others on the same network cannot read or alter it, and it proves you are talking to the real domain. Use it for the whole site, not just the login page. Certificates are free from authorities such as Let's Encrypt, and platforms like GitHub Pages issue them automatically (<a href="github-pages-hosting.html">see hosting lesson</a>). For background on how traffic travels, read <a href="../networking/internet.html">The Internet</a> and <a href="../networking/computer-security.html">Computer Security</a>.</p>
+<div class="codebox"><div class="code-head"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin</code></pre></div>
+<p><strong>HSTS</strong> tells browsers to use HTTPS only for your domain. Avoid mixed content: never load scripts or images over <code>http://</code> from an HTTPS page, because browsers block or warn about them. On static hosts where you cannot set headers, some of these are unavailable, so choose a host that lets you configure them for serious applications.</p>
+</section>
+      <section class="art-sec prose" id="csp">
+<h2>Content Security Policy</h2>
+
+<p>A <strong>Content Security Policy (CSP)</strong> is a response header that tells the browser which sources of scripts, styles, images and frames are allowed. It is a second layer: if an XSS bug slips through, the browser may still refuse to run the injected script.</p>
+<div class="codebox"><div class="code-head"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code>Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;</code></pre></div><ul><li><code>default-src 'self'</code>: by default only load resources from your own origin.</li><li><code>script-src 'self'</code>: only scripts from your own files, so inline scripts are blocked.</li><li><code>object-src 'none'</code> and <code>base-uri 'self'</code>: close common loopholes.</li><li><code>frame-ancestors 'none'</code>: stops other sites from embedding yours in a frame (clickjacking).</li></ul><div class="callout tip"><strong>Tip</strong><p>Start with the header <code>Content-Security-Policy-Report-Only</code> and watch the Console (see <a href="browser-devtools-debugging.html">DevTools lesson</a>) for what would be blocked, then tighten gradually. Avoid <code>'unsafe-inline'</code> in <code>script-src</code> because it removes most of the benefit.</p></div>
+</section>
+      <section class="art-sec prose" id="input">
+<h2>Input validation and databases</h2>
+
+<p>Validate on the server for type, length, format and allowed values; use an allow-list ("this must be one of these") rather than a block-list. Client-side checks from <a href="javascript-events-forms.html">Events and Form Handling</a> and HTML attributes in <a href="html-forms-tables.html">HTML Forms</a> improve usability only; an attacker can skip your page entirely.</p>
+<p>When talking to a database, never join user text into a query string. Use <strong>parameterised queries</strong>, where the data is sent separately from the command.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>// Unsafe idea: query = &quot;SELECT * FROM users WHERE email = &#x27;&quot; + email + &quot;&#x27;&quot;
+// Safe: the driver sends the value separately from the SQL text
+const rows = await db.query(&quot;SELECT id, name FROM users WHERE email = ?&quot;, [email]);</code></pre></div>
+<p>The concept and lab practice are in <a href="../bug-bounty/bb-sql-injection.html">SQL Injection for Bug Bounty</a> and the older <a href="../tools/sql-injection.html">SQL injection overview</a>. File uploads need extra care: check type and size, rename files, and store them outside the web root.</p>
+</section>
+      <section class="art-sec prose" id="supply">
+<h2>Dependencies and secrets</h2>
+
+<ul>
+<li><strong>Dependencies:</strong> every npm package you install is code you run. Install only what you need, prefer well-maintained packages, commit the lock file, and run <code>npm audit</code> regularly. Update promptly when security fixes are released.</li>
+<li><strong>Third-party scripts:</strong> when loading a script from a CDN, use Subresource Integrity (<code>integrity="sha384-..."</code> with <code>crossorigin="anonymous"</code>) so a changed file is rejected.</li>
+<li><strong>Secrets:</strong> API keys, database passwords and tokens belong in environment variables or a secrets manager, never in front-end code (everything shipped to the browser is public) and never in Git (see <a href="git-github-basics.html">Git basics</a>). If one leaks, revoke and rotate it.</li>
+<li><strong>Passwords:</strong> never store them in plain text. Use a slow, salted password hashing algorithm such as bcrypt, scrypt or Argon2 from a trusted library, and consider an established login provider.</li>
+<li><strong>Error messages:</strong> show users a friendly message and keep technical details in server logs.</li>
+</ul>
+<div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div>
+<p>Want to go further? Set up a vulnerable training app from <a href="../bug-bounty/bb-safe-labs.html">Safe Practice Labs</a>, and read <a href="../bug-bounty/bb-legal-scope-ethics.html">Scope, Law and Ethics</a> before testing anything that is not yours.</p>
+<h3>Practice tasks</h3><ul><li>Build a comment box that shows what users type. Display it with <code>textContent</code>, then explain why <code>innerHTML</code> would be unsafe.</li><li>Add a draft CSP to a local project in Report-Only mode and read the console reports.</li><li>Run <code>npm audit</code> on one of your projects and note what it reports.</li><li>Search your repositories for any file that contains a key or password, and move it into an ignored <code>.env</code> file.</li><li>List five pieces of data your site receives from users and write the validation rule for each.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is client-side validation enough?</summary><p>No. It improves the experience, but anyone can bypass the browser. The server must validate every request again.</p></details><details class="faq"><summary>What is the single most important XSS defence?</summary><p>Encode output for the context where it is inserted, and use safe APIs such as textContent instead of innerHTML. CSP is a useful extra layer, not a replacement.</p></details><details class="faq"><summary>Does HTTPS make my site secure?</summary><p>It protects data in transit and confirms the domain, but it does not fix bugs such as XSS or broken access control. You still need the other defences.</p></details><details class="faq"><summary>Can I keep an API key in my JavaScript if the repo is private?</summary><p>No. Anything sent to the browser can be read by users. Keep secret keys on a server and let the front end call your server.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="../bug-bounty/bb-xss.html"><small>Guide</small><b>Cross-Site Scripting (XSS)</b></a><a href="../bug-bounty/bb-security-concepts.html"><small>Guide</small><b>Security Concepts: AuthN, AuthZ, OWASP Top 10</b></a><a href="../networking/computer-security.html"><small>Guide</small><b>Computer Security</b></a><a href="browser-devtools-debugging.html"><small>Guide</small><b>Browser DevTools and Debugging</b></a></div></section>
+
+      <div class="prevnext"><a href="browser-devtools-debugging.html"><small>&larr; Previous</small><b>Browser DevTools and Debugging</b></a><a class="r" href="web-performance-seo.html"><small>Next &rarr;</small><b>Web Performance and Basic SEO</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
