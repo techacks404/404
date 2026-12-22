@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Wi-Fi Adapter Not Detected: Fix Guide | HackEr404</title>
+  <meta name="description" content="Kali Linux does not detect your Wi-Fi adapter? Diagnose with lsusb, ip link and rfkill, install firmware and DKMS drivers, fix VM USB passthrough and test monitor mode.">
+  <meta name="keywords" content="kali linux wifi adapter not detected, kali linux no wifi, kali wlan0 not showing, kali usb wifi adapter driver, monitor mode kali, rfkill kali, realtek dkms kali">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-wifi-adapter-not-detected.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Wi-Fi Adapter Not Detected: Fix Guide | HackEr404">
+  <meta property="og:description" content="Kali Linux does not detect your Wi-Fi adapter? Diagnose with lsusb, ip link and rfkill, install firmware and DKMS drivers, fix VM USB passthrough and test monitor mode.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-wifi-adapter-not-detected.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kali/kali-wifi-adapter-not-detected.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Wi-Fi Adapter Not Detected: Fix Guide | HackEr404">
+  <meta name="twitter:description" content="Kali Linux does not detect your Wi-Fi adapter? Diagnose with lsusb, ip link and rfkill, install firmware and DKMS drivers, fix VM USB passthrough and test monitor mode.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kali/kali-wifi-adapter-not-detected.png">
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kali Linux Wi-Fi Adapter Not Detected: Complete Fix Guide", "description": "Kali Linux does not detect your Wi-Fi adapter? Diagnose with lsusb, ip link and rfkill, install firmware and DKMS drivers, fix VM USB passthrough and test monitor mode.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-wifi-adapter-not-detected.html", "image": "https://techacks404.github.io/404/images/kali/kali-wifi-adapter-not-detected.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Kali Linux Wi-Fi Adapter Not Detected: Complete Fix Guide", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-wifi-adapter-not-detected.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is wlan0 missing in Kali Linux?", "acceptedAnswer": {"@type": "Answer", "text": "The adapter is not connected to the system (VM passthrough), the driver or firmware is missing, or the radio is blocked. Check lsusb, ip link and rfkill list."}}, {"@type": "Question", "name": "Can Kali use my laptop Wi-Fi inside VirtualBox?", "acceptedAnswer": {"@type": "Answer", "text": "No. The VM sees the host network as wired Ethernet. For Wi-Fi tools attach a USB Wi-Fi adapter to the VM."}}, {"@type": "Question", "name": "How do I enable monitor mode in Kali?", "acceptedAnswer": {"@type": "Answer", "text": "Use airmon-ng start wlan0 or set the type with iw, but only if the adapter and driver support monitor mode."}}, {"@type": "Question", "name": "Which command shows my Wi-Fi chipset?", "acceptedAnswer": {"@type": "Answer", "text": "lsusb for USB adapters and lspci -nnk for internal PCIe cards."}}]}</script>
+</head>
+<body data-root="../../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../../tools/hacking-tools-index.html">Tools</a>
+      <a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../../te/index.html">తెలుగు</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../../tools/hacking-tools-index.html">Tools</a> &rsaquo; <a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Kali Linux Wi-Fi Adapter Not Detected: Complete Fix Guide</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index"><ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul><h4>Start here</h4><ul><li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li><li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li></ul><h4>Install Kali</h4><ul><li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li><li><a href="install-kali-linux-macos.html">Install on macOS</a></li><li><a href="install-kali-linux-android.html">Install on Android</a></li><li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li><li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li><li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li><li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li><li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li><li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li><li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li><li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li><li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li><li><a href="kali-nethunter.html">Kali NetHunter</a></li></ul><h4>Commands and tools</h4><ul><li><a href="kali-linux-tools-list.html">Kali Tools List</a></li><li><a href="kali-linux-basic-commands.html">Basic Commands</a></li><li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li><li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li><li><a href="kali-linux-tools-installation.html">Tools Installation</a></li></ul><h4>Fixes and cheat sheet</h4><ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html" class="on">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul><h4>Tool tutorials</h4><ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul></aside>
+    <article class="article" data-lesson="kali-wifi-adapter-not-detected">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">7 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Kali Linux Wi-Fi Adapter Not Detected: Complete Fix Guide</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">If <code>wlan0</code> is missing in Kali, the cause is one of four things: the adapter is not passed into your VM, a firmware file is missing, a driver is not installed, or the radio is blocked. Work through the checks in order; most problems are solved by step 3.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Diagnose Wi-Fi problems with lsusb, lspci, ip link and rfkill</li><li>Fix USB passthrough in VirtualBox and VMware</li><li>Install firmware and DKMS drivers correctly</li><li>Check whether an adapter supports monitor mode</li><li>Choose a good adapter for a learning lab</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#check">Step 1: Is the adapter seen at all?</a></li><li><a href="#vm">Step 2: Using Kali in a virtual machine?</a></li><li><a href="#driver">Step 3: Install firmware and drivers</a></li><li><a href="#block">Step 4: Soft or hard blocked</a></li><li><a href="#monitor">Step 5: Does it support monitor mode?</a></li><li><a href="#buy">Choosing an adapter</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-wifi-adapter-not-detected.png" alt="Kali Linux Wi-Fi Adapter Not Detected: Complete Fix Guide" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="check">
+<h2>Step 1: Is the adapter seen at all?</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ip link                        # look for wlan0 / wlx... interfaces
+iw dev                         # wireless interfaces known to the kernel
+lsusb                          # USB adapters (note the ID, e.g. 0bda:8812)
+lspci -nnk | grep -iA3 network # internal Wi-Fi cards and the driver in use
+rfkill list                    # is it soft/hard blocked?
+sudo dmesg | grep -iE &quot;wlan|firmware|rtl|ath|iwlwifi|brcm&quot; | tail -20</code></pre></div><table><thead><tr><th>What you see</th><th>Meaning</th></tr></thead><tbody><tr><td>Adapter missing from <code>lsusb</code></td><td>Not connected to the OS/VM: check cable, port, VM passthrough (Step 2)</td></tr><tr><td>Present in <code>lsusb</code>, no <code>wlan</code> in <code>ip link</code></td><td>Driver or firmware missing (Step 3)</td></tr><tr><td><code>rfkill</code> shows <em>blocked</em></td><td>Radio disabled (Step 4)</td></tr><tr><td><code>firmware: failed to load</code> in dmesg</td><td>Install the firmware package</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="vm">
+<h2>Step 2: Using Kali in a virtual machine?</h2>
+<p>A VM uses the host's Wi-Fi as a normal <em>wired</em> network, so the internal laptop Wi-Fi never appears inside Kali. To use Wi-Fi tools you need a <strong>USB adapter passed through</strong> to the VM:</p><ol><li>Install the VirtualBox Extension Pack (matching version) or use VMware, then plug the adapter in.</li><li>VirtualBox: <em>Settings &gt; USB &gt; enable USB 2.0/3.0 controller &gt; add the adapter filter</em>.</li><li>VMware: <em>VM &gt; Removable Devices &gt; your adapter &gt; Connect</em>.</li><li>Start Kali and re-run <code>lsusb</code> and <code>ip link</code>.</li></ol><div class="callout note"><strong>Note</strong><p>Internet access in the VM does not need the USB adapter. Use NAT or bridged networking for that and keep the USB adapter only for wireless testing in your own lab. See <a href="kali-linux-virtual-machines.html">network modes</a>.</p></div>
+</section>
+      <section class="art-sec prose" id="driver">
+<h2>Step 3: Install firmware and drivers</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+# common firmware packages
+sudo apt install -y firmware-linux firmware-realtek firmware-iwlwifi firmware-atheros firmware-misc-nonfree
+# headers are needed for DKMS drivers
+sudo apt install -y dkms linux-headers-$(uname -r) || sudo apt install -y dkms linux-headers-amd64
+# search Kali for a packaged driver for your chipset
+apt search realtek | grep -i dkms
+# example: a common 802.11ac Realtek chipset driver packaged by Kali
+sudo apt install -y realtek-rtl88xxau-dkms
+sudo reboot</code></pre></div><p>Find your chipset from the USB ID (<code>lsusb</code>) with a quick web search such as <em>"0bda:8812 linux driver"</em>. Prefer drivers packaged in Kali; avoid random GitHub drivers unless you read the instructions and understand them.</p><div class="callout warn"><strong>Careful</strong><p>After a kernel upgrade a DKMS driver may stop working until it is rebuilt: <code>sudo dkms status</code> and reboot, or reinstall the headers.</p></div>
+</section>
+      <section class="art-sec prose" id="block">
+<h2>Step 4: Soft or hard blocked</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>rfkill list
+sudo rfkill unblock wifi
+sudo rfkill unblock all
+sudo ip link set wlan0 up
+nmcli radio wifi on
+nmcli device wifi list</code></pre></div><p>A <em>hard block</em> is a physical switch or function-key (<kbd>Fn</kbd> + Wi-Fi key) on the laptop. Software cannot clear it.</p>
+</section>
+      <section class="art-sec prose" id="monitor">
+<h2>Step 5: Does it support monitor mode?</h2>
+<div class="callout warn"><strong>Legal notice</strong><p>Use these techniques only on systems you own or have <strong>written permission</strong> to test. Practise in your own lab (virtual machines, Metasploitable, DVWA). Unauthorised access is illegal.</p></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>iw list | grep -A10 &quot;Supported interface modes&quot;     # look for: monitor
+sudo airmon-ng                                     # lists interfaces and chipsets
+sudo airmon-ng check kill                          # stop services that interfere (lab only)
+sudo airmon-ng start wlan0                         # creates wlan0mon (or sets mode)
+iw dev                                             # confirm type monitor
+sudo airmon-ng stop wlan0mon
+sudo systemctl restart NetworkManager</code></pre></div><p>Many internal laptop chips (and the Raspberry Pi 5 internal Wi-Fi) do not support monitor mode with Kali. An external adapter with a well-supported chipset is the normal solution. See the wireless group in the <a href="kali-linux-tools-list.html">tools list</a>.</p>
+</section>
+      <section class="art-sec prose" id="buy">
+<h2>Choosing an adapter</h2>
+<ul><li>Pick the <strong>chipset</strong>, not the brand: look for chipsets with in-kernel or Kali-packaged drivers (many Atheros and some Realtek and MediaTek models).</li><li>Check that it supports <strong>monitor mode and packet injection</strong> in current Kali before you buy.</li><li>Dual-band (2.4 + 5 GHz) is useful for labs; USB 3 ports give better speed.</li><li>Keep the model number and chipset in your notes.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why is wlan0 missing in Kali Linux?</summary><p>The adapter is not connected to the system (VM passthrough), the driver or firmware is missing, or the radio is blocked. Check <code>lsusb</code>, <code>ip link</code> and <code>rfkill list</code>.</p></details><details class="faq"><summary>Can Kali use my laptop Wi-Fi inside VirtualBox?</summary><p>No. The VM sees the host network as wired Ethernet. For Wi-Fi tools attach a USB Wi-Fi adapter to the VM.</p></details><details class="faq"><summary>How do I enable monitor mode in Kali?</summary><p>Use <code>airmon-ng start wlan0</code> or set the type with <code>iw</code>, but only if the adapter and driver support monitor mode.</p></details><details class="faq"><summary>Which command shows my Wi-Fi chipset?</summary><p><code>lsusb</code> for USB adapters and <code>lspci -nnk</code> for internal PCIe cards.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="kali-linux-virtual-machines.html"><small>Guide</small><b>Virtual Machines</b></a><a href="kali-linux-bare-metal.html"><small>Guide</small><b>Bare Metal (Advanced)</b></a><a href="kali-linux-tools-installation.html"><small>Guide</small><b>Tools Installation</b></a></div></section>
+
+      <div class="prevnext"><a href="kali-linux-not-booting-fix.html"><small>&larr; Previous</small><b>Kali Not Booting: Fixes</b></a><a class="r" href="apt-update-errors-kali.html"><small>Next &rarr;</small><b>apt update Errors: Fixes</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+</body>
+</html>

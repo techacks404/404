@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Basic Commands for Beginners | HackEr404</title>
+  <meta name="description" content="Learn Kali Linux basic commands: navigation, files, search, permissions, processes, apt and networking, with examples, a cheat sheet and practice tasks.">
+  <meta name="keywords" content="kali linux basic commands, kali linux commands for beginners, linux commands cheat sheet, kali terminal commands, ls cd mkdir chmod, apt update kali, kali linux command list">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html">
+  <link rel="alternate" hreflang="te" href="https://techacks404.github.io/404/te/kali-linux-basic-commands-telugu.html">
+  <link rel="alternate" hreflang="en" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Basic Commands for Beginners | HackEr404">
+  <meta property="og:description" content="Learn Kali Linux basic commands: navigation, files, search, permissions, processes, apt and networking, with examples, a cheat sheet and practice tasks.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Basic Commands for Beginners | HackEr404">
+  <meta name="twitter:description" content="Learn Kali Linux basic commands: navigation, files, search, permissions, processes, apt and networking, with examples, a cheat sheet and practice tasks.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kali Linux Basic Commands for Beginners", "description": "Learn Kali Linux basic commands: navigation, files, search, permissions, processes, apt and networking, with examples, a cheat sheet and practice tasks.", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "image": "https://techacks404.github.io/404/images/kalicmd.jpg", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tutorial", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Basic Commands", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most important Kali Linux commands?", "acceptedAnswer": {"@type": "Answer", "text": "ls, cd, pwd, cp, mv, rm, cat, grep, find, chmod, sudo, apt, ip, ping, ps and nmap."}}, {"@type": "Question", "name": "What is the difference between apt upgrade and full-upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "full-upgrade can add or remove packages to resolve dependencies. It is the recommended update command on a rolling release like Kali."}}, {"@type": "Question", "name": "How do I run a command as administrator in Kali?", "acceptedAnswer": {"@type": "Answer", "text": "Put sudo before the command, for example sudo apt update."}}, {"@type": "Question", "name": "How can I learn Linux commands fast?", "acceptedAnswer": {"@type": "Answer", "text": "Type every command in a VM, read the man page, and do small practice tasks daily."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Linux</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-linux-basic-commands.png" alt="Kali Basic Commands - commands and steps in Kali Linux" width="1200" height="630" decoding="async"></figure>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../hacking-tools-index.html">Tools</a> &rsaquo; <a href="kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Basic Commands</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index">
+<ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul>
+<h4>Start here</h4>
+<ul>
+<li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li>
+<li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li>
+</ul>
+<h4>Install Kali</h4>
+<ul>
+<li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li>
+<li><a href="install-kali-linux-macos.html">Install on macOS</a></li>
+<li><a href="install-kali-linux-android.html">Install on Android</a></li>
+<li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+<li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li>
+<li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li>
+<li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li>
+<li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li>
+<li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li>
+<li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li>
+<li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li>
+<li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li>
+<li><a href="kali-nethunter.html">Kali NetHunter</a></li>
+</ul>
+<h4>Commands and tools</h4>
+<ul>
+<li><a href="kali-linux-tools-list.html">Kali Tools List</a></li>
+<li><a href="kali-linux-basic-commands.html" class="on">Basic Commands</a></li>
+<li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li>
+<li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li>
+<li><a href="kali-linux-tools-installation.html">Tools Installation</a></li>
+</ul>
+<h4>Fixes and cheat sheet</h4>
+<ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul>
+<h4>Tool tutorials</h4>
+<ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul>
+<h4>తెలుగు</h4>
+<ul><li><a href="../../te/index.html">తెలుగు ట్యుటోరియల్స్</a></li></ul>
+</aside>
+    <article class="article" data-lesson="kali-linux-basic-commands">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">Guide 17 of 20 &middot; 6 min read &middot; Updated Dec 2026</span>
+        <h1>Kali Linux Basic Commands for Beginners</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">The terminal is where Kali becomes powerful. These are the commands you will use every single day. Learn them by typing them, not by reading. Every section ends with something you can try right now.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Move around the file system and manage files</li><li>View, search and compare file content</li><li>Understand permissions, users and sudo</li><li>Manage processes and install software with apt</li><li>Check networking and system info quickly</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#terminal">The terminal and the prompt</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#files">Create, copy, move, delete</a></li><li><a href="#view">Viewing files</a></li><li><a href="#search">Searching</a></li><li><a href="#perms">Permissions, users and sudo</a></li><li><a href="#process">Processes</a></li><li><a href="#apt">Installing and updating software (apt)</a></li><li><a href="#net">Basic networking</a></li><li><a href="#system">System information</a></li><li><a href="#help">Getting help and shortcuts</a></li><li><a href="#fs">Important folders in Linux</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="terminal">
+<h2>The terminal and the prompt</h2>
+<p>Open the terminal from the menu or with <code>Ctrl+Alt+T</code>. Kali's default shell is <strong>zsh</strong>. The prompt looks like this:</p>
+<div class="codebox"><div class="code-head"><span>prompt</span><button class="copy" type="button">Copy</button></div><pre><code>┌──(kali㉿kali)-[~]
+└─$ </code></pre></div>
+<ul>
+<li><code>kali</code> before <code>@</code> is your user, after is the hostname.</li>
+<li><code>~</code> means your home folder.</li>
+<li><code>$</code> means a normal user, <code>#</code> means root.</li>
+<li>Press <code>Tab</code> to autocomplete and <code>Up</code> to repeat old commands.</li>
+</ul>
+<div class="callout note"><strong>Do not work as root</strong><p>Modern Kali uses a normal user. Put <code>sudo</code> before a command only when you need admin rights.</p></div>
+</section>
+      <section class="art-sec prose" id="navigation">
+<h2>Navigation</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pwd                 # print working directory (where am I?)
+ls                  # list files
+ls -l               # long format with permissions and size
+ls -la              # include hidden files (names starting with .)
+ls -lh              # human readable sizes
+cd /etc             # go to an absolute path
+cd Documents        # go to a folder relative to here
+cd ..               # one level up
+cd ~                # home folder   (also just: cd)
+cd -                # previous folder
+tree -L 2           # folder tree, 2 levels (sudo apt install tree)</code></pre></div>
+<p><strong>Absolute</strong> paths start with <code>/</code>. <strong>Relative</strong> paths start from where you are. <code>.</code> means the current folder and <code>..</code> the parent.</p>
+</section>
+      <section class="art-sec prose" id="files">
+<h2>Create, copy, move, delete</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir lab                    # new folder
+mkdir -p lab/notes/day1      # create nested folders at once
+touch lab/notes/a.txt        # create an empty file
+cp a.txt b.txt               # copy a file
+cp -r lab lab-backup         # copy a folder (recursive)
+mv b.txt notes/              # move a file
+mv old.txt new.txt           # rename
+rm a.txt                     # delete a file
+rm -r lab-backup             # delete a folder and contents
+rmdir emptyfolder            # delete an empty folder
+ln -s /var/log logs          # symbolic link (shortcut)</code></pre></div>
+<div class="callout warn"><strong>rm has no recycle bin</strong><p>Deleted files are gone. Never run <code>rm -rf /</code> or <code>rm -rf *</code> in the wrong place. Run <code>pwd</code> and <code>ls</code> before deleting.</p></div>
+</section>
+      <section class="art-sec prose" id="view">
+<h2>Viewing files</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cat file.txt          # print the whole file
+less file.txt         # scroll a big file (q quits, /word searches)
+head -n 5 file.txt    # first 5 lines
+tail -n 5 file.txt    # last 5 lines
+tail -f /var/log/syslog   # follow a file as it grows (Ctrl+C stops)
+wc -l file.txt        # count lines (-w words, -c bytes)
+file photo.jpg        # detect the real file type
+stat file.txt         # size, times, permissions
+nano file.txt         # simple terminal editor (Ctrl+O save, Ctrl+X exit)</code></pre></div>
+<p>Write text into a file with <code>echo "hello" &gt; hello.txt</code> (overwrite) or <code>&gt;&gt;</code> (append).</p>
+</section>
+      <section class="art-sec prose" id="search">
+<h2>Searching</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>find / -name "passwd" 2&gt;/dev/null     # find by name (hide permission errors)
+find ~ -type f -name "*.txt"          # only files ending in .txt
+find . -mtime -1                      # modified in the last day
+locate nmap                           # fast database search (sudo updatedb first)
+which nmap                            # where is this command?
+grep "error" file.log                 # lines containing 'error'
+grep -i "error" file.log              # ignore case
+grep -rn "password" ~/notes           # search folders recursively with line numbers
+history | grep ssh                    # search your command history</code></pre></div>
+</section>
+      <section class="art-sec prose" id="perms">
+<h2>Permissions, users and sudo</h2>
+<p>Run <code>ls -l</code> and read the first column, for example <code>-rwxr-xr--</code>. The first character is the type, then three groups of <strong>r</strong>ead, <strong>w</strong>rite, e<strong>x</strong>ecute for the owner, the group and everyone else.</p>
+<table>
+<thead><tr><th>Number</th><th>Meaning</th><th>Symbol</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>read</td><td>r</td></tr>
+<tr><td>2</td><td>write</td><td>w</td></tr>
+<tr><td>1</td><td>execute</td><td>x</td></tr>
+<tr><td>7 = 4+2+1</td><td>read, write, execute</td><td>rwx</td></tr>
+<tr><td>5 = 4+1</td><td>read, execute</td><td>r-x</td></tr>
+<tr><td>6 = 4+2</td><td>read, write</td><td>rw-</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>chmod 755 script.sh        # rwxr-xr-x: owner all, others read and execute
+chmod +x script.sh         # make a script executable
+chmod u+w,go-w file.txt    # symbolic: add write for user, remove for group/others
+chown kali:kali file.txt   # change owner and group (needs sudo for other users)
+whoami                     # my username
+id                         # my user id and groups
+sudo command               # run as administrator
+sudo -i                    # root shell (use rarely, exit to leave)
+passwd                     # change my password
+sudo adduser alice         # create a user</code></pre></div>
+</section>
+      <section class="art-sec prose" id="process">
+<h2>Processes</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ps aux                  # all running processes
+ps aux | grep firefox   # find one
+top                     # live view (q to quit); try: sudo apt install htop
+kill 1234               # ask process 1234 to stop
+kill -9 1234            # force stop
+pkill firefox           # stop by name
+sleep 300 &amp;             # run in background
+jobs                    # list background jobs
+fg %1                   # bring job 1 to foreground
+Ctrl+Z                  # pause the foreground job
+Ctrl+C                  # stop the foreground job</code></pre></div>
+</section>
+      <section class="art-sec prose" id="apt">
+<h2>Installing and updating software (apt)</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt update                    # refresh the package list
+sudo apt full-upgrade -y           # upgrade everything (recommended on Kali)
+sudo apt install -y nmap           # install a package
+sudo apt remove nmap               # remove
+sudo apt purge nmap                # remove including config
+sudo apt autoremove -y             # clean unused dependencies
+apt search wordlist                # search packages
+apt show nmap                      # package details
+apt list --installed | wc -l       # how many packages are installed
+dpkg -l | grep nmap                # check with dpkg</code></pre></div>
+<p>Kali is a rolling release. Run <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> regularly, and use <code>full-upgrade</code> (not <code>upgrade</code>) so dependencies change properly. Learn more in <a href="kali-linux-tools-installation.html">Tools Installation</a>.</p>
+</section>
+      <section class="art-sec prose" id="net">
+<h2>Basic networking</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ip a                       # IP addresses of all interfaces  (ip -br a is shorter)
+ip r                       # routing table, shows the default gateway
+hostname -I                # my IP addresses
+ping -c 4 8.8.8.8          # test connectivity (4 packets)
+ping -c 4 example.com      # also tests DNS
+curl -I https://example.com    # HTTP headers only
+curl -s https://example.com | head
+wget https://example.com/file.zip
+ss -tulpn                  # listening ports and their programs
+nmap -sn 192.168.1.0/24    # ping sweep of YOUR OWN network</code></pre></div>
+<p>Networking basics such as IP, subnet and port are explained in the site's networking guide. A deeper command set is in <a href="kali-linux-intermediate-commands.html">Intermediate Commands</a>.</p>
+</section>
+      <section class="art-sec prose" id="system">
+<h2>System information</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>uname -a                 # kernel and architecture
+cat /etc/os-release      # distribution and version
+uptime                   # how long running, load
+date                     # date and time
+free -h                  # memory use
+df -h                    # disk space per filesystem
+du -sh ~/Downloads       # size of a folder
+lsblk                    # disks and partitions
+lscpu                    # CPU info
+lsusb ; lspci            # USB and PCI devices
+clear                    # clear screen (Ctrl+L)
+exit                     # close the shell</code></pre></div>
+</section>
+      <section class="art-sec prose" id="help">
+<h2>Getting help and shortcuts</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>man ls            # manual page (q to quit)
+ls --help         # short help
+tldr tar          # quick examples (sudo apt install tldr)
+apropos copy      # find commands by keyword</code></pre></div>
+<table>
+<thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>Tab</code></td><td>Autocomplete files and commands</td></tr>
+<tr><td><code>Ctrl+C</code></td><td>Stop the running command</td></tr>
+<tr><td><code>Ctrl+L</code></td><td>Clear the screen</td></tr>
+<tr><td><code>Ctrl+R</code></td><td>Search the command history</td></tr>
+<tr><td><code>Ctrl+A</code> / <code>Ctrl+E</code></td><td>Jump to start or end of the line</td></tr>
+<tr><td><code>Ctrl+D</code></td><td>Exit the shell or end input</td></tr>
+<tr><td><code>!!</code></td><td>Repeat the last command (<code>sudo !!</code> adds sudo)</td></tr>
+</tbody>
+</table>
+<p>More about finding help is in the <a href="kali-linux-documentation.html">Kali documentation guide</a>.</p>
+</section>
+      <section class="art-sec prose" id="fs">
+<h2>Important folders in Linux</h2>
+<table>
+<thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>/home/kali</code></td><td>Your personal files (<code>~</code>)</td></tr>
+<tr><td><code>/root</code></td><td>Home of the root user</td></tr>
+<tr><td><code>/etc</code></td><td>System configuration files</td></tr>
+<tr><td><code>/var/log</code></td><td>Logs</td></tr>
+<tr><td><code>/usr/bin</code>, <code>/usr/sbin</code></td><td>Installed programs</td></tr>
+<tr><td><code>/usr/share/wordlists</code></td><td>Wordlists in Kali</td></tr>
+<tr><td><code>/opt</code></td><td>Extra software installed manually</td></tr>
+<tr><td><code>/tmp</code></td><td>Temporary files, cleared on reboot</td></tr>
+<tr><td><code>/dev</code></td><td>Devices as files</td></tr>
+<tr><td><code>/proc</code></td><td>Live kernel and process information</td></tr>
+</tbody>
+</table>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<div class="practice"><h3>Try these in your own Kali</h3><ol>
+<li>Create <code>~/lab/day1</code> with one command, then create three files in it with <code>touch</code>.</li>
+<li>Write your name into <code>notes.txt</code> with <code>echo</code> and view it with <code>cat</code>.</li>
+<li>Find all <code>.conf</code> files under <code>/etc</code> that mention <code>ssh</code> (use <code>find</code> and <code>grep</code>).</li>
+<li>Make a script file executable and run it with <code>./script.sh</code>.</li>
+<li>Show your IP address, your default gateway and the listening ports.</li>
+<li>Update Kali and install <code>tree</code> and <code>htop</code>.</li>
+</ol>
+</div>
+<p>Done? Continue with <a href="kali-linux-intermediate-commands.html">Intermediate Commands</a> and the <a href="kali-linux-tools-list.html">Kali tools list</a>.</p>
+</section>
+      <section class="art-sec prose faq" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>What are the most important Kali Linux commands?</summary><p>ls, cd, pwd, cp, mv, rm, cat, grep, find, chmod, sudo, apt, ip, ping, ps and nmap.</p></details>
+<details><summary>What is the difference between apt upgrade and full-upgrade?</summary><p>full-upgrade can add or remove packages to resolve dependencies. It is the recommended update command on a rolling release like Kali.</p></details>
+<details><summary>How do I run a command as administrator in Kali?</summary><p>Put sudo before the command, for example sudo apt update.</p></details>
+<details><summary>How can I learn Linux commands fast?</summary><p>Type every command in a VM, read the man page, and do small practice tasks daily.</p></details>
+</section>
+      <section class="art-sec prose"><h2>Continue learning</h2><div class="rel">
+<a href="kali-linux-intermediate-commands.html"><b>Intermediate Commands</b><small>Pipes, text processing, find, archives, ssh, systemd, networking tools, cron and shell customisation.</small></a>
+<a href="kali-linux-tools-list.html"><b>Kali Tools List</b><small>The most important Kali tools by category with what they do, install commands and a starter order.</small></a>
+<a href="kali-linux-documentation.html"><b>Kali Documentation Guide</b><small>Where the official Kali docs, tools site, forums and bug tracker are, and how to read man pages.</small></a>
+<a href="install-kali-linux-desktop.html"><b>Install on Desktop / PC</b><small>Step by step installation on a PC or laptop: download, verify, USB, BIOS, installer and first setup.</small></a>
+</div>
+<p>Back to the <a href="kali-linux-tut-home.html">complete Kali Linux roadmap</a> or browse all <a href="../hacking-tools-index.html">hacking tools tutorials</a>.</p></section>
+      <div class="prevnext">
+        <a href="kali-linux-tools-list.html"><small>&larr; Previous</small><b>Kali Tools List</b></a>
+        <a class="r" href="kali-linux-intermediate-commands.html"><small>Next &rarr;</small><b>Intermediate Commands</b></a>
+      </div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="kali-linux-introduction.html">Introduction</a></li>
+        <li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Install Kali</h4><ul>
+        <li><a href="install-kali-linux-desktop.html">On Desktop</a></li>
+        <li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+        <li><a href="kali-linux-wsl.html">WSL on Windows</a></li>
+        <li><a href="kali-nethunter.html">NetHunter</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../hacking-tools-index.html">Hacking Tools</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+</body>
+</html>

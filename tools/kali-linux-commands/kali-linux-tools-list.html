@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Linux Tools List by Category | HackEr404</title>
+  <meta name="description" content="Practical Kali Linux tools list by category: recon, web, passwords, wireless, exploitation, sniffing, forensics, with install commands and a learning order.">
+  <meta name="keywords" content="kali linux tools list, kali linux tools, best kali linux tools, kali tools categories, nmap burp suite metasploit, kali metapackages, kali top 10 tools">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+
+  <link rel="canonical" href="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-list.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Kali Linux Tools List by Category | HackEr404">
+  <meta property="og:description" content="Practical Kali Linux tools list by category: recon, web, passwords, wireless, exploitation, sniffing, forensics, with install commands and a learning order.">
+  <meta property="og:url" content="https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-list.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kali Linux Tools List by Category | HackEr404">
+  <meta name="twitter:description" content="Practical Kali Linux tools list by category: recon, web, passwords, wireless, exploitation, sniffing, forensics, with install commands and a learning order.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/kalicmd.jpg">
+
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kali Linux Tools List: The Important Tools by Category", "description": "Practical Kali Linux tools list by category: recon, web, passwords, wireless, exploitation, sniffing, forensics, with install commands and a learning order.", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "image": "https://techacks404.github.io/404/images/kalicmd.jpg", "mainEntityOfPage": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-list.html", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Hacking Tools", "item": "https://techacks404.github.io/404/tools/hacking-tools-index.html"}, {"@type": "ListItem", "position": 3, "name": "Kali Linux Tutorial", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html"}, {"@type": "ListItem", "position": 4, "name": "Kali Tools List", "item": "https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-list.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tools are in Kali Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Hundreds. The count changes with each release, so check kali.org/tools for the live list."}}, {"@type": "Question", "name": "Which Kali tools should a beginner learn first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with nmap, Wireshark and Burp Suite, then add gobuster, sqlmap, john and Metasploit in a lab."}}, {"@type": "Question", "name": "How do I install all tools of one category?", "acceptedAnswer": {"@type": "Answer", "text": "Use a kali-tools metapackage such as kali-tools-web with apt install."}}, {"@type": "Question", "name": "Is Metasploit legal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as software. Use it only against systems you own or are authorised to test."}}]}</script>
+</head>
+<body data-root="../../">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../../index.html">Home</a>
+      <a href="../hacking-tools-index.html">Tools</a>
+      <a href="kali-linux-tut-home.html" class="active">Kali Linux</a>
+      <a href="../../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+      <figure class="hero-fig"><img src="../../images/kali/kali-linux-tools-list.png" alt="Kali Linux Tools List - commands and steps in Kali Linux" width="1200" height="630" decoding="async"></figure>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../hacking-tools-index.html">Tools</a> &rsaquo; <a href="kali-linux-tut-home.html">Kali Linux</a> &rsaquo; <span>Kali Tools List</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Kali Linux tutorial index">
+<ul><li><a href="kali-linux-tut-home.html">&#127968; Kali Roadmap (Start)</a></li></ul>
+<h4>Start here</h4>
+<ul>
+<li><a href="kali-linux-introduction.html">Kali Linux Introduction</a></li>
+<li><a href="kali-linux-documentation.html">Kali Documentation Guide</a></li>
+</ul>
+<h4>Install Kali</h4>
+<ul>
+<li><a href="install-kali-linux-desktop.html">Install on Desktop / PC</a></li>
+<li><a href="install-kali-linux-macos.html">Install on macOS</a></li>
+<li><a href="install-kali-linux-android.html">Install on Android</a></li>
+<li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+<li><a href="kali-linux-wsl.html">Kali on WSL (Windows)</a></li>
+<li><a href="kali-win-kex.html">Win-KeX (Kali Desktop)</a></li>
+<li><a href="kali-linux-bare-metal.html">Bare Metal (Advanced)</a></li>
+<li><a href="kali-linux-usb-live-persistence.html">USB Live and Persistence</a></li>
+<li><a href="kali-linux-cloud.html">Kali in the Cloud</a></li>
+<li><a href="kali-linux-containers-docker.html">Containers (Docker)</a></li>
+<li><a href="kali-linux-arm-raspberry-pi.html">ARM and Raspberry Pi</a></li>
+<li><a href="kali-linux-mobile.html">Kali on Mobile (Phones)</a></li>
+<li><a href="kali-nethunter.html">Kali NetHunter</a></li>
+</ul>
+<h4>Commands and tools</h4>
+<ul>
+<li><a href="kali-linux-tools-list.html" class="on">Kali Tools List</a></li>
+<li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+<li><a href="kali-linux-intermediate-commands.html">Intermediate Commands</a></li>
+<li><a href="kali-linux-pro-commands.html">Pro Level Commands</a></li>
+<li><a href="kali-linux-tools-installation.html">Tools Installation</a></li>
+</ul>
+<h4>Fixes and cheat sheet</h4>
+<ul><li><a href="kali-linux-cheat-sheet.html">Kali Linux Cheat Sheet (A-Z)</a></li><li><a href="kali-linux-not-booting-fix.html">Kali Not Booting: Fixes</a></li><li><a href="kali-wifi-adapter-not-detected.html">Wi-Fi Adapter Not Detected</a></li><li><a href="apt-update-errors-kali.html">apt update Errors: Fixes</a></li><li><a href="kali-linux-root-password.html">Kali Root Password (Reset)</a></li><li><a href="kali-linux-default-password.html">Kali Default Password</a></li><li><a href="kali-vs-parrot-vs-ubuntu.html">Kali vs Parrot vs Ubuntu</a></li></ul>
+<h4>Tool tutorials</h4>
+<ul><li><a href="../nmap-tutorial-1.html">Nmap Tutorial</a></li><li><a href="../wireshark.html">Wireshark Tutorial</a></li><li><a href="../burp-suite-1.html">Burp Suite Tutorial</a></li><li><a href="../sql-injection.html">SQL Injection + sqlmap</a></li></ul>
+<h4>తెలుగు</h4>
+<ul><li><a href="../../te/index.html">తెలుగు ట్యుటోరియల్స్</a></li></ul>
+</aside>
+    <article class="article" data-lesson="kali-linux-tools-list">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">Guide 16 of 20 &middot; 4 min read &middot; Updated Dec 2026</span>
+        <h1>Kali Linux Tools List: The Important Tools by Category</h1>
+        <p class="byline">By <a href="../../about.html">HackEr404 Team</a> &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Tested on Kali 2026.3</p>
+        <p class="lead">Kali includes hundreds of tools, which is overwhelming at first. This list groups the important ones by purpose, explains what each is for, and tells you which to learn first. It also shows the install command for every group.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>The main tool categories and the key tools in each</li><li>A beginner-friendly learning order</li><li>How to install a whole category with one command</li><li>How to find any tool and its documentation</li><li>Which tools need extra care or legal attention</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#how">How to read this list</a></li><li><a href="#info">1. Information gathering and recon</a></li><li><a href="#vuln">2. Vulnerability analysis</a></li><li><a href="#web">3. Web application testing</a></li><li><a href="#pass">4. Password attacks</a></li><li><a href="#wireless">5. Wireless</a></li><li><a href="#exploit">6. Exploitation</a></li><li><a href="#sniff">7. Sniffing and spoofing</a></li><li><a href="#post">8. Post exploitation and Active Directory</a></li><li><a href="#forensics">9. Forensics, reverse engineering and others</a></li><li><a href="#order">Which tools to learn first?</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="how">
+<h2>How to read this list</h2>
+<p>The official full list is on <a href="https://www.kali.org/tools/" target="_blank" rel="noopener">kali.org/tools</a>. Tools are added and removed over time, so always confirm with <code>apt search</code>. Do not try to learn everything. A tester usually uses a core set of 10 to 15 tools and learns others when a job requires them. See also how to install groups in <a href="kali-linux-tools-installation.html">Tools Installation</a>.</p>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>apt search &lt;keyword&gt;            # find a tool
+apt show nmap                   # description, version, size
+which nmap                      # is it installed?
+dpkg -L nmap | head             # files installed by the package</code></pre></div>
+</section>
+      <section class="art-sec prose" id="info">
+<h2>1. Information gathering and recon</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>nmap</code></td><td>Network and port scanner, service and OS detection. Learn this first</td></tr>
+<tr><td><code>whois</code>, <code>dig</code>, <code>host</code></td><td>Domain registration and DNS lookups</td></tr>
+<tr><td><code>theHarvester</code></td><td>Collects emails, subdomains and names from public sources</td></tr>
+<tr><td><code>amass</code>, <code>subfinder</code></td><td>Subdomain discovery</td></tr>
+<tr><td><code>dnsrecon</code></td><td>DNS enumeration and zone transfer checks</td></tr>
+<tr><td><code>recon-ng</code></td><td>Modular OSINT framework</td></tr>
+<tr><td><code>spiderfoot</code></td><td>Automated OSINT scans</td></tr>
+<tr><td><code>netdiscover</code>, <code>arp-scan</code></td><td>Find hosts on a local network</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-information-gathering</code></pre></div>
+</section>
+      <section class="art-sec prose" id="vuln">
+<h2>2. Vulnerability analysis</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>nikto</code></td><td>Web server scanner for outdated software and dangerous files</td></tr>
+<tr><td><code>nuclei</code></td><td>Template based vulnerability scanner</td></tr>
+<tr><td><code>openvas</code> / GVM</td><td>Full vulnerability management scanner (needs setup)</td></tr>
+<tr><td><code>lynis</code></td><td>Local security audit for Linux hosts</td></tr>
+<tr><td><code>searchsploit</code></td><td>Search the offline Exploit-DB archive</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-vulnerability</code></pre></div>
+</section>
+      <section class="art-sec prose" id="web">
+<h2>3. Web application testing</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>burpsuite</code></td><td>Intercepting proxy, the main web testing tool (Community edition included)</td></tr>
+<tr><td><code>zaproxy</code> (OWASP ZAP)</td><td>Free web proxy and scanner</td></tr>
+<tr><td><code>sqlmap</code></td><td>Detects and demonstrates SQL injection in a lab</td></tr>
+<tr><td><code>gobuster</code>, <code>ffuf</code>, <code>feroxbuster</code>, <code>dirb</code></td><td>Directory and parameter discovery</td></tr>
+<tr><td><code>whatweb</code>, <code>wafw00f</code></td><td>Identify technologies and firewalls</td></tr>
+<tr><td><code>wpscan</code></td><td>WordPress scanner</td></tr>
+<tr><td><code>commix</code>, <code>xsser</code></td><td>Command injection and XSS testing helpers</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-web</code></pre></div>
+</section>
+      <section class="art-sec prose" id="pass">
+<h2>4. Password attacks</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>john</code> (John the Ripper)</td><td>Offline password hash cracker, many formats</td></tr>
+<tr><td><code>hashcat</code></td><td>GPU accelerated hash cracker</td></tr>
+<tr><td><code>hydra</code>, <code>medusa</code></td><td>Online login testing against services you own</td></tr>
+<tr><td><code>crunch</code>, <code>cewl</code></td><td>Create and customise wordlists</td></tr>
+<tr><td><code>hash-identifier</code>, <code>hashid</code></td><td>Guess the type of a hash</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-passwords</code></pre></div>
+</section>
+      <section class="art-sec prose" id="wireless">
+<h2>5. Wireless</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>aircrack-ng</code> suite</td><td>Monitor mode, capture and audit of Wi-Fi security (own networks)</td></tr>
+<tr><td><code>kismet</code></td><td>Wireless network detector and sniffer</td></tr>
+<tr><td><code>wifite</code></td><td>Automates common wireless audit steps</td></tr>
+<tr><td><code>reaver</code>, <code>bully</code></td><td>WPS testing tools</td></tr>
+<tr><td><code>mdk4</code></td><td>Wireless stress testing in labs</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-wireless</code></pre></div>
+<p>Wi-Fi tools need an adapter that supports monitor mode. See <a href="kali-linux-bare-metal.html">Bare Metal</a>.</p>
+</section>
+      <section class="art-sec prose" id="exploit">
+<h2>6. Exploitation</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>metasploit-framework</code> (<code>msfconsole</code>)</td><td>Exploitation framework with a huge module library</td></tr>
+<tr><td><code>searchsploit</code></td><td>Find public exploits for a software version</td></tr>
+<tr><td><code>beef-xss</code></td><td>Browser exploitation framework for XSS labs</td></tr>
+<tr><td><code>set</code> (Social-Engineer Toolkit)</td><td>Social engineering simulation for awareness training</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-exploitation</code></pre></div>
+</section>
+      <section class="art-sec prose" id="sniff">
+<h2>7. Sniffing and spoofing</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>wireshark</code>, <code>tshark</code></td><td>Packet capture and deep protocol analysis</td></tr>
+<tr><td><code>tcpdump</code></td><td>Command line packet capture</td></tr>
+<tr><td><code>bettercap</code>, <code>ettercap</code></td><td>Network attack and MITM frameworks (lab only)</td></tr>
+<tr><td><code>responder</code></td><td>Name resolution poisoning in Windows lab networks</td></tr>
+<tr><td><code>mitmproxy</code></td><td>Interactive HTTP/HTTPS proxy</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-sniffing-spoofing</code></pre></div>
+</section>
+      <section class="art-sec prose" id="post">
+<h2>8. Post exploitation and Active Directory</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>impacket</code> scripts</td><td>Windows protocol tools in Python</td></tr>
+<tr><td><code>netexec</code> (nxc)</td><td>Network service enumeration, successor of CrackMapExec</td></tr>
+<tr><td><code>evil-winrm</code></td><td>WinRM shell for Windows labs</td></tr>
+<tr><td><code>bloodhound</code></td><td>Maps attack paths in Active Directory</td></tr>
+<tr><td><code>mimikatz</code> (Windows resources)</td><td>Windows credential research tool, for authorised labs</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-post-exploitation kali-tools-windows-resources</code></pre></div>
+</section>
+      <section class="art-sec prose" id="forensics">
+<h2>9. Forensics, reverse engineering and others</h2>
+<table>
+<thead><tr><th>Area</th><th>Tools</th></tr></thead>
+<tbody>
+<tr><td>Disk and file forensics</td><td><code>autopsy</code>, <code>sleuthkit</code>, <code>foremost</code>, <code>binwalk</code>, <code>exiftool</code></td></tr>
+<tr><td>Memory forensics</td><td><code>volatility3</code></td></tr>
+<tr><td>Reverse engineering</td><td><code>ghidra</code>, <code>radare2</code>, <code>gdb</code>, <code>apktool</code>, <code>jadx</code></td></tr>
+<tr><td>Reporting and notes</td><td><code>cherrytree</code>, <code>pipal</code></td></tr>
+<tr><td>Crypto and stego</td><td><code>steghide</code>, <code>hashid</code>, <code>openssl</code></td></tr>
+<tr><td>Hardware, SDR, Bluetooth</td><td><code>gqrx</code>, <code>hackrf</code>, <code>bluez</code> tools</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install -y kali-tools-forensics kali-tools-reverse-engineering</code></pre></div>
+</section>
+      <section class="art-sec prose" id="order">
+<h2>Which tools to learn first?</h2>
+<p>Follow this order. Each step builds on the previous one.</p>
+<table>
+<thead><tr><th>Step</th><th>Tool</th><th>Goal</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>ping</code>, <code>ip</code>, <code>curl</code></td><td>Understand your network and HTTP</td></tr>
+<tr><td>2</td><td><code>nmap</code></td><td>Scan your own lab hosts</td></tr>
+<tr><td>3</td><td><code>wireshark</code></td><td>See the packets you create</td></tr>
+<tr><td>4</td><td><code>burpsuite</code></td><td>Intercept web requests on DVWA or Juice Shop</td></tr>
+<tr><td>5</td><td><code>gobuster</code> / <code>ffuf</code></td><td>Discover hidden paths in a lab</td></tr>
+<tr><td>6</td><td><code>sqlmap</code></td><td>Understand SQL injection and how to fix it</td></tr>
+<tr><td>7</td><td><code>john</code> / <code>hashcat</code></td><td>Understand password hashing</td></tr>
+<tr><td>8</td><td><code>metasploit</code></td><td>Run modules against Metasploitable</td></tr>
+<tr><td>9</td><td><code>aircrack-ng</code></td><td>Audit your own Wi-Fi</td></tr>
+</tbody>
+</table>
+<p>Learn the shell first in <a href="kali-linux-basic-commands.html">Basic Commands</a>, then continue to <a href="kali-linux-intermediate-commands.html">Intermediate</a> and <a href="kali-linux-pro-commands.html">Pro</a>.</p>
+<div class="callout warn"><strong>Legal and ethical note</strong><p>Use these skills only on systems you own or have written permission to test. Unauthorised access is a crime in almost every country (for example the IT Act 2000 in India, the CFAA in the USA and the Computer Misuse Act in the UK). Practise in your own lab: a virtual machine, Metasploitable, DVWA or a legal training platform.</p></div>
+</section>
+      <section class="art-sec prose faq" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How many tools are in Kali Linux?</summary><p>Hundreds. The count changes with each release, so check kali.org/tools for the live list.</p></details>
+<details><summary>Which Kali tools should a beginner learn first?</summary><p>Start with nmap, Wireshark and Burp Suite, then add gobuster, sqlmap, john and Metasploit in a lab.</p></details>
+<details><summary>How do I install all tools of one category?</summary><p>Use a kali-tools metapackage such as kali-tools-web with apt install.</p></details>
+<details><summary>Is Metasploit legal?</summary><p>Yes, as software. Use it only against systems you own or are authorised to test.</p></details>
+</section>
+      <section class="art-sec prose"><h2>Continue learning</h2><div class="rel">
+<a href="kali-linux-tools-installation.html"><b>Tools Installation</b><small>Install tools with apt and metapackages, pipx, Go, GitHub, fix broken packages and keep Kali healthy.</small></a>
+<a href="kali-linux-basic-commands.html"><b>Basic Commands</b><small>Navigation, files, permissions, processes, packages and networking commands for absolute beginners.</small></a>
+<a href="kali-linux-documentation.html"><b>Kali Documentation Guide</b><small>Where the official Kali docs, tools site, forums and bug tracker are, and how to read man pages.</small></a>
+<a href="kali-linux-pro-commands.html"><b>Pro Level Commands</b><small>Bash scripting, tunnelling, proxychains, nmap workflows, hashcat, Metasploit, pcap analysis and automation.</small></a>
+</div>
+<p>Back to the <a href="kali-linux-tut-home.html">complete Kali Linux roadmap</a> or browse all <a href="../hacking-tools-index.html">hacking tools tutorials</a>.</p></section>
+      <div class="prevnext">
+        <a href="kali-nethunter.html"><small>&larr; Previous</small><b>Kali NetHunter</b></a>
+        <a class="r" href="kali-linux-basic-commands.html"><small>Next &rarr;</small><b>Basic Commands</b></a>
+      </div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="kali-linux-introduction.html">Introduction</a></li>
+        <li><a href="kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Install Kali</h4><ul>
+        <li><a href="install-kali-linux-desktop.html">On Desktop</a></li>
+        <li><a href="kali-linux-virtual-machines.html">Virtual Machines</a></li>
+        <li><a href="kali-linux-wsl.html">WSL on Windows</a></li>
+        <li><a href="kali-nethunter.html">NetHunter</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../hacking-tools-index.html">Hacking Tools</a></li>
+        <li><a href="../../about.html">About Us</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="../../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/searchbox.js"></script>
+  <script src="../../js/quizzes.js"></script>
+  <script src="../../js/features.js"></script>
+</body>
+</html>
