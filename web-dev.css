@@ -231,7 +231,7 @@ footer { margin-top: 70px; background: #0a0b1c; border-top: 1px solid var(--line
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .why-art { order: -1; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .menu-toggle { display: block; }
   .menu {
     position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: flex-start;
@@ -461,3 +461,13 @@ kbd { background: var(--card-2); border: 1px solid var(--line); border-radius: 5
   a { color: #000 !important; text-decoration: none; }
   .cs-table tr { break-inside: avoid; }
 }
+
+/* NAVFIX */
+@media (min-width:1181px) and (max-width:1400px){.menu{gap:18px}.menu .search-box input{width:150px}}
+
+/* BTNFIX: plain .btn had no background (browser default white) with white text */
+.btn:not(.btn-primary):not(.btn-ghost) { background: linear-gradient(135deg, #ff9a1f, #ff6a00); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(255, 122, 0, .28); }
+.btn:not(.btn-primary):not(.btn-ghost):hover { transform: translateY(-2px); filter: brightness(1.08); }
+.reader-bar .btn.on { background: linear-gradient(135deg, #1fd655, #0fa83a); color: #04210a; }
+[data-theme="light"] .btn:not(.btn-primary):not(.btn-ghost) { color: #fff; border-color: transparent; }
+[data-theme="light"] .reader-bar .btn.on { color: #04210a; }
