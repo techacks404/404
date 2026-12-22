@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithm and Flowchart: Symbols, Pseudocode, Examples | HackEr404</title>
+  <meta name="description" content="Learn what an algorithm is, how to write pseudocode and draw a flowchart with standard symbols, with worked examples, a text flowchart and tracing tips.">
+  <meta name="keywords" content="algorithm, flowchart, flowchart symbols, pseudocode, algorithm examples, problem solving, programming logic, basics of computer science">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/networking/algorithm-flowchart.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Algorithm and Flowchart: Symbols, Pseudocode, Examples | HackEr404">
+  <meta property="og:description" content="Learn what an algorithm is, how to write pseudocode and draw a flowchart with standard symbols, with worked examples, a text flowchart and tracing tips.">
+  <meta property="og:url" content="https://techacks404.github.io/404/networking/algorithm-flowchart.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/net/algorithm-flowchart.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Algorithm and Flowchart: Symbols, Pseudocode, Examples | HackEr404">
+  <meta name="twitter:description" content="Learn what an algorithm is, how to write pseudocode and draw a flowchart with standard symbols, with worked examples, a text flowchart and tracing tips.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/net/algorithm-flowchart.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Algorithm and Flowchart: Symbols, Pseudocode, Examples", "description": "Learn what an algorithm is, how to write pseudocode and draw a flowchart with standard symbols, with worked examples, a text flowchart and tracing tips.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/networking/algorithm-flowchart.html", "image": "https://techacks404.github.io/404/images/net/algorithm-flowchart.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Networking", "item": "https://techacks404.github.io/404/networking/networking-basics.html"}, {"@type": "ListItem", "position": 3, "name": "Algorithm and Flowchart: Symbols, Pseudocode, Examples", "item": "https://techacks404.github.io/404/networking/algorithm-flowchart.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an algorithm and a flowchart?", "acceptedAnswer": {"@type": "Answer", "text": "An algorithm is the set of steps, usually written as text or pseudocode. A flowchart is a diagram that shows the same steps with shapes and arrows."}}, {"@type": "Question", "name": "Is pseudocode a real programming language?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pseudocode is informal and cannot be run; it is a way to plan logic before writing real code."}}, {"@type": "Question", "name": "Why does a decision symbol have two exits?", "acceptedAnswer": {"@type": "Answer", "text": "A decision asks a yes/no question, so the flow must continue in one direction for yes and another for no."}}, {"@type": "Question", "name": "Do professional programmers still use flowcharts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, mainly for explaining processes and complicated logic to others. Day-to-day they often write pseudocode or go straight to code for simple tasks."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../networking/networking-basics.html">Networking</a> &rsaquo; <span>Algorithm and Flowchart: Symbols, Pseudocode, Examples</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="networking-basics.html">&#127968; Computer & Networking Home</a></li></ul><h4>Computer Basics</h4><ul><li><a href="fundamental-concepts.html">Fundamental Concepts of Computers</a></li><li><a href="role-of-computer.html">Role of Computers in Today's World</a></li><li><a href="computer-system.html">Computer System</a></li><li><a href="hardware-and-software.html">Hardware and Software</a></li><li><a href="analog-and-digital.html">Analog and Digital Computers</a></li><li><a href="types-of-computer.html">Types of Computers</a></li><li><a href="generations-of-computer.html">Generations of Computers</a></li></ul><h4>Software</h4><ul><li><a href="operating-system.html">Operating System</a></li><li><a href="programming-languages.html">Programming Languages</a></li><li><a href="software-programming.html">Software Programming</a></li><li><a href="algorithm-flowchart.html" class="on">Algorithm and Flowchart</a></li><li><a href="computer-applications.html">Computer Applications</a></li><li><a href="windows-desktop-elements.html">Windows Desktop Elements</a></li><li><a href="computer-multimedia.html">Computer Multimedia</a></li></ul><h4>Data</h4><ul><li><a href="data-processing.html">Data Processing</a></li></ul><h4>Networking</h4><ul><li><a href="internet.html">The Internet</a></li><li><a href="computer-networking.html">Computer Networking</a></li><li><a href="networking-terminology.html">Computer Networking Terminology</a></li><li><a href="extranet.html">Intranet and Extranet</a></li><li><a href="mobile-computer.html">Mobile Computers</a></li><li><a href="electronic-commerce.html">Electronic Commerce</a></li></ul><h4>Security</h4><ul><li><a href="computer-security.html">Computer Security</a></li><li><a href="computer-threats.html">Computer Threats</a></li><li><a href="computer-virus.html">Computer Virus</a></li></ul><h4>Career and History</h4><ul><li><a href="computer-related-jobs.html">Computer Related Jobs</a></li><li><a href="computer-science-development.html">Computer Science: Development</a></li><li><a href="computer-science-innovators.html">Computer Science: Innovators</a></li></ul><h4>Reference</h4><ul><li><a href="computer-science-abbreviations.html">Computer Science: Abbreviations</a></li><li><a href="quick-guide.html">Quick Guide</a></li><li><a href="useful-resources.html">Useful Resources</a></li></ul><h4>Practice</h4><ul><li><a href="online-quiz.html">Online Quiz</a></li><li><a href="online-test.html">Online Test</a></li><li><a href="discussions.html">Discussions</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="algorithm-flowchart">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">10 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Algorithm and Flowchart: Symbols, Pseudocode, Examples</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">An <strong>algorithm</strong> is a clear, step-by-step method for solving a problem, and a <strong>flowchart</strong> is a picture of that method. Learning to plan before coding is the most valuable beginner habit. This lesson uses plain examples, pseudocode and a text flowchart you can copy by hand.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Define an algorithm and list its key properties</li><li>Write simple pseudocode using sequence, decision and loop</li><li>Read and draw flowcharts using the standard symbols</li><li>Trace a small algorithm by hand to check it</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#algorithm">What is an algorithm?</a></li><li><a href="#pseudo">Pseudocode: algorithms in plain words</a></li><li><a href="#symbols">Flowchart symbols</a></li><li><a href="#text-flow">A simple text flowchart</a></li><li><a href="#example">Worked example: pass or fail with a loop</a></li><li><a href="#good">Qualities of a good algorithm</a></li><li><a href="#search">Another example: linear search</a></li><li><a href="#steps">How to design your own algorithm</a></li><li><a href="#practice">Summary and practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/net/algorithm-flowchart.png" alt="Algorithm and Flowchart: Symbols, Pseudocode, Examples" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="algorithm">
+<h2>What is an algorithm?</h2>
+<p>You already use algorithms daily: a recipe, directions to a friend's house or the steps to withdraw cash from an ATM. In computing, an algorithm tells a computer exactly how to turn input into output. A good algorithm has these properties:</p><ul><li><strong>Input:</strong> zero or more values it starts with.</li><li><strong>Output:</strong> at least one result.</li><li><strong>Definiteness:</strong> every step is clear and unambiguous.</li><li><strong>Finiteness:</strong> it ends after a limited number of steps.</li><li><strong>Effectiveness:</strong> each step is simple enough to be carried out.</li></ul><p>An algorithm is not tied to a language. Once the idea is right, you can code it in any language from <a href="programming-languages.html">Programming Languages</a>.</p>
+</section>
+      <section class="art-sec prose" id="pseudo">
+<h2>Pseudocode: algorithms in plain words</h2>
+<p>Pseudocode sits between English and real code. There is no official standard, so keep it consistent and readable. Here is an algorithm to find the larger of two numbers:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>START
+  READ a, b
+  IF a &gt; b THEN
+      PRINT a
+  ELSE
+      PRINT b
+  END IF
+END</code></pre></div><p>And one that adds the numbers from 1 to N using a loop:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>START
+  READ N
+  sum = 0
+  i = 1
+  WHILE i &lt;= N DO
+      sum = sum + i
+      i = i + 1
+  END WHILE
+  PRINT sum
+END</code></pre></div><p>Every algorithm is built from just three control structures: <strong>sequence</strong> (one step after another), <strong>selection</strong> (choose with IF) and <strong>iteration</strong> (repeat with a loop). These match the building blocks in <a href="software-programming.html">Software Programming</a>.</p>
+</section>
+      <section class="art-sec prose" id="symbols">
+<h2>Flowchart symbols</h2>
+<p>A flowchart uses shapes joined by arrows, flowing from top to bottom or left to right.</p><table><thead><tr><th>Symbol (shape)</th><th>Name</th><th>Meaning</th></tr></thead><tbody><tr><td>Oval / rounded box</td><td>Terminator</td><td>Start or end of the flow</td></tr><tr><td>Parallelogram</td><td>Input / Output</td><td>Read data or show a result</td></tr><tr><td>Rectangle</td><td>Process</td><td>A calculation or action</td></tr><tr><td>Diamond</td><td>Decision</td><td>A yes/no question with two exits</td></tr><tr><td>Arrow</td><td>Flow line</td><td>Direction of the next step</td></tr><tr><td>Small circle</td><td>Connector</td><td>Joins parts of a chart, or continues on another page</td></tr></tbody></table><div class="callout note"><strong>Note</strong><p>Each decision diamond should have exactly one way in and two ways out labelled Yes and No (or True and False).</p></div>
+</section>
+      <section class="art-sec prose" id="text-flow">
+<h2>A simple text flowchart</h2>
+<p>Here is the larger-of-two-numbers algorithm drawn in plain text. Square brackets mean a process, angle brackets a decision and round brackets start/end.</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>      ( START )
+          |
+          v
+   /  READ a, b  /
+          |
+          v
+     &lt; a &gt; b ? &gt;
+      /       \
+   Yes         No
+    |           |
+    v           v
+/ PRINT a /  / PRINT b /
+    \           /
+     \         /
+      v       v
+       ( END )</code></pre></div><p>In a drawing program, the oval, parallelograms and diamond would be proper shapes, but the logic is identical. If you are drawing on paper, use a ruler, keep arrows straight and avoid crossing lines.</p>
+</section>
+      <section class="art-sec prose" id="example">
+<h2>Worked example: pass or fail with a loop</h2>
+<p><strong>Problem:</strong> read marks for 3 students and print Pass if the mark is 40 or more, otherwise Fail.</p>
+<p><strong>Plan:</strong> repeat three times; each time read a mark and decide.</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>START
+  count = 1
+  WHILE count &lt;= 3 DO
+      READ marks
+      IF marks &gt;= 40 THEN
+          PRINT &quot;Pass&quot;
+      ELSE
+          PRINT &quot;Fail&quot;
+      END IF
+      count = count + 1
+  END WHILE
+END</code></pre></div><p>The same logic in Python:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>count = 1
+while count &lt;= 3:
+    marks = int(input(&quot;Marks: &quot;))
+    print(&quot;Pass&quot; if marks &gt;= 40 else &quot;Fail&quot;)
+    count += 1</code></pre></div><p><strong>Trace it by hand</strong> with inputs 55, 30, 40:</p><table><thead><tr><th>count</th><th>marks</th><th>Output</th></tr></thead><tbody><tr><td>1</td><td>55</td><td>Pass</td></tr><tr><td>2</td><td>30</td><td>Fail</td></tr><tr><td>3</td><td>40</td><td>Pass</td></tr></tbody></table><p>Tracing - filling a table of variable values step by step - is the best way to find logic mistakes before you ever run the code.</p>
+</section>
+      <section class="art-sec prose" id="good">
+<h2>Qualities of a good algorithm</h2>
+<ul><li><strong>Correct:</strong> it gives the right answer for all valid inputs, including edge cases such as zero.</li><li><strong>Efficient:</strong> it does not waste time or memory. Searching a sorted list by halving it is faster than checking every item.</li><li><strong>Simple:</strong> easy for others to understand and maintain.</li><li><strong>General:</strong> works for many inputs, not only one example.</li></ul><p>Famous beginner algorithms include finding the maximum of a list, linear search, binary search and sorting methods such as bubble sort. Learning them trains your problem-solving skills, which also help in security work, for example when automating tasks as in <a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a>.</p>
+</section>
+      <section class="art-sec prose" id="search">
+<h2>Another example: linear search</h2>
+<p><strong>Problem:</strong> check whether a number is in a list of numbers. The simplest method is to look at each item in turn until you find it or run out of items.</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>START
+  READ list, target
+  found = FALSE
+  FOR each item IN list DO
+      IF item == target THEN
+          found = TRUE
+      END IF
+  END FOR
+  IF found THEN PRINT &quot;Found&quot; ELSE PRINT &quot;Not found&quot;
+END</code></pre></div><p>For a list of 1000 items this may take up to 1000 checks. If the list is already sorted, <em>binary search</em> repeatedly compares with the middle item and throws away half of the list, so about 10 checks are enough for 1000 items. This is why the choice of algorithm matters even when both give the same answer, and why computer scientists study efficiency.</p>
+<p>Notice also the edge cases: an empty list, a target that appears twice and a target at the very end. Testing these cases is part of showing that the algorithm is correct.</p>
+</section>
+      <section class="art-sec prose" id="steps">
+<h2>How to design your own algorithm</h2>
+<ol><li>Read the problem and restate it in your own words.</li><li>List the inputs and the required output.</li><li>Work a small example by hand.</li><li>Write the steps in pseudocode.</li><li>Draw the flowchart if the logic has many branches.</li><li>Trace with normal and unusual values.</li><li>Only then write the code (see <a href="software-programming.html">Software Programming</a>).</li></ol>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Summary and practice tasks</h2>
+<p>Algorithms describe the logic, pseudocode writes it in words and flowcharts draw it. Continue to <a href="computer-applications.html">Computer Applications</a> to see the finished software people use.</p><ul><li>Write pseudocode to check whether a number is even or odd.</li><li>Draw a flowchart for making tea with at least one decision.</li><li>Write an algorithm that finds the largest of three numbers.</li><li>Trace your sum-of-1-to-N pseudocode with N = 4 and check the answer is 10.</li><li>Convert one of your algorithms into Python.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the difference between an algorithm and a flowchart?</summary><p>An algorithm is the set of steps, usually written as text or pseudocode. A flowchart is a diagram that shows the same steps with shapes and arrows.</p></details><details class="faq"><summary>Is pseudocode a real programming language?</summary><p>No. Pseudocode is informal and cannot be run; it is a way to plan logic before writing real code.</p></details><details class="faq"><summary>Why does a decision symbol have two exits?</summary><p>A decision asks a yes/no question, so the flow must continue in one direction for yes and another for no.</p></details><details class="faq"><summary>Do professional programmers still use flowcharts?</summary><p>Yes, mainly for explaining processes and complicated logic to others. Day-to-day they often write pseudocode or go straight to code for simple tasks.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="software-programming.html"><small>Guide</small><b>Software Programming</b></a><a href="programming-languages.html"><small>Guide</small><b>Programming Languages</b></a><a href="computer-applications.html"><small>Guide</small><b>Computer Applications</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a></div></section>
+
+      <div class="prevnext"><a href="software-programming.html"><small>&larr; Previous</small><b>Software Programming</b></a><a class="r" href="computer-applications.html"><small>Next &rarr;</small><b>Computer Applications</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

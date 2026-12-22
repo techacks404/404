@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Internet: How It Works, History and Services | HackEr404</title>
+  <meta name="description" content="Learn what the internet is, how data travels across it, a short history from ARPANET to the web, and the main services such as email, the web and streaming.">
+  <meta name="keywords" content="internet, what is internet, how internet works, ISP, history of internet, ARPANET, world wide web, internet services">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/networking/internet.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="The Internet: How It Works, History and Services | HackEr404">
+  <meta property="og:description" content="Learn what the internet is, how data travels across it, a short history from ARPANET to the web, and the main services such as email, the web and streaming.">
+  <meta property="og:url" content="https://techacks404.github.io/404/networking/internet.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/net/internet.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Internet: How It Works, History and Services | HackEr404">
+  <meta name="twitter:description" content="Learn what the internet is, how data travels across it, a short history from ARPANET to the web, and the main services such as email, the web and streaming.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/net/internet.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Internet: How It Works, History and Services", "description": "Learn what the internet is, how data travels across it, a short history from ARPANET to the web, and the main services such as email, the web and streaming.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/networking/internet.html", "image": "https://techacks404.github.io/404/images/net/internet.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Networking", "item": "https://techacks404.github.io/404/networking/networking-basics.html"}, {"@type": "ListItem", "position": 3, "name": "The Internet: How It Works, History and Services", "item": "https://techacks404.github.io/404/networking/internet.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who owns the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Nobody owns all of it. Thousands of ISPs, companies, universities and governments own different parts and cooperate through shared standards."}}, {"@type": "Question", "name": "Is the internet the same as the World Wide Web?", "acceptedAnswer": {"@type": "Answer", "text": "No. The web is one service, built on HTTP, that runs over the internet. Email and online games also use the internet but are not the web."}}, {"@type": "Question", "name": "What is an IP address used for?", "acceptedAnswer": {"@type": "Answer", "text": "It identifies a device or network interface so packets can be delivered to the right place. See the IP addressing section of the Computer Networking page."}}, {"@type": "Question", "name": "Why does the same page load faster at some times?", "acceptedAnswer": {"@type": "Answer", "text": "Speed depends on your connection, congestion on the path, server load and distance, so it varies during the day."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../networking/networking-basics.html">Networking</a> &rsaquo; <span>The Internet: How It Works, History and Services</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="networking-basics.html">&#127968; Computer & Networking Home</a></li></ul><h4>Computer Basics</h4><ul><li><a href="fundamental-concepts.html">Fundamental Concepts of Computers</a></li><li><a href="role-of-computer.html">Role of Computers in Today's World</a></li><li><a href="computer-system.html">Computer System</a></li><li><a href="hardware-and-software.html">Hardware and Software</a></li><li><a href="analog-and-digital.html">Analog and Digital Computers</a></li><li><a href="types-of-computer.html">Types of Computers</a></li><li><a href="generations-of-computer.html">Generations of Computers</a></li></ul><h4>Software</h4><ul><li><a href="operating-system.html">Operating System</a></li><li><a href="programming-languages.html">Programming Languages</a></li><li><a href="software-programming.html">Software Programming</a></li><li><a href="algorithm-flowchart.html">Algorithm and Flowchart</a></li><li><a href="computer-applications.html">Computer Applications</a></li><li><a href="windows-desktop-elements.html">Windows Desktop Elements</a></li><li><a href="computer-multimedia.html">Computer Multimedia</a></li></ul><h4>Data</h4><ul><li><a href="data-processing.html">Data Processing</a></li></ul><h4>Networking</h4><ul><li><a href="internet.html" class="on">The Internet</a></li><li><a href="computer-networking.html">Computer Networking</a></li><li><a href="networking-terminology.html">Computer Networking Terminology</a></li><li><a href="extranet.html">Intranet and Extranet</a></li><li><a href="mobile-computer.html">Mobile Computers</a></li><li><a href="electronic-commerce.html">Electronic Commerce</a></li></ul><h4>Security</h4><ul><li><a href="computer-security.html">Computer Security</a></li><li><a href="computer-threats.html">Computer Threats</a></li><li><a href="computer-virus.html">Computer Virus</a></li></ul><h4>Career and History</h4><ul><li><a href="computer-related-jobs.html">Computer Related Jobs</a></li><li><a href="computer-science-development.html">Computer Science: Development</a></li><li><a href="computer-science-innovators.html">Computer Science: Innovators</a></li></ul><h4>Reference</h4><ul><li><a href="computer-science-abbreviations.html">Computer Science: Abbreviations</a></li><li><a href="quick-guide.html">Quick Guide</a></li><li><a href="useful-resources.html">Useful Resources</a></li></ul><h4>Practice</h4><ul><li><a href="online-quiz.html">Online Quiz</a></li><li><a href="online-test.html">Online Test</a></li><li><a href="discussions.html">Discussions</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="internet">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>The Internet: How It Works, History and Services</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">The internet is a worldwide collection of connected networks that all agree to use the same communication rules. This page explains what it is made of, how your data crosses it, and how it differs from the web.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Define the internet and separate it from the World Wide Web</li><li>Describe the role of ISPs, routers and data centres</li><li>Follow a message from your device to a server and back</li><li>Name the main internet services and how people connect</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What is the internet?</a></li><li><a href="#history">A short history</a></li><li><a href="#parts">The physical parts of the internet</a></li><li><a href="#journey">How a request travels: a worked example</a></li><li><a href="#services">Common internet services</a></li><li><a href="#access">Ways to connect</a></li><li><a href="#safety">Staying safe and private online</a></li><li><a href="#practice">Summary and practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/net/internet.png" alt="The Internet: How It Works, History and Services" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What is the internet?</h2>
+
+<p>The internet is a <strong>network of networks</strong>. Your home Wi-Fi is one small network, a university campus is another, and a large company runs many. The internet joins millions of such networks so that any connected device can, in principle, exchange data with any other. No single company owns the whole thing. Thousands of organisations own and operate the pieces, and they cooperate by following shared technical standards.</p>
+<p>The shared rules are called protocols. The most important family is <strong>TCP/IP</strong>, which defines how data is split into packets, addressed, delivered and reassembled. You can read the details in <a href="computer-networking.html">Computer Networking</a>.</p>
+<p>A common mix-up: the internet and the World Wide Web are not the same thing. The internet is the infrastructure (cables, radio links, routers, protocols). The web is one service that runs on top of it, made of pages and links fetched with HTTP. Email, online games, video calls and file transfers also use the internet without being "the web".</p>
+</section>
+      <section class="art-sec prose" id="history">
+<h2>A short history</h2>
+
+<p>The story starts with research networks, not with consumer products.</p><table><thead><tr><th>Period</th><th>Milestone</th></tr></thead><tbody><tr><td>1969</td><td>ARPANET, funded by the US Department of Defense research agency, links its first university computers.</td></tr><tr><td>1970s</td><td>Researchers design TCP/IP so that different kinds of networks can be joined together.</td></tr><tr><td>1983</td><td>ARPANET switches to TCP/IP on 1 January; the Domain Name System is introduced the same year.</td></tr><tr><td>1989-1991</td><td>Tim Berners-Lee at CERN proposes and builds the World Wide Web: HTML, URLs and HTTP.</td></tr><tr><td>Mid 1990s</td><td>Graphical browsers and commercial internet providers bring the internet to ordinary homes.</td></tr><tr><td>2000s onward</td><td>Broadband, smartphones, social media and cloud computing make always-on access normal.</td></tr></tbody></table>
+<p>For a deeper look at how computing itself developed, see <a href="computer-science-development.html">Computer Science: Development</a>.</p>
+</section>
+      <section class="art-sec prose" id="parts">
+<h2>The physical parts of the internet</h2>
+
+<p>It is easy to imagine the internet as "the cloud", but it is very physical.</p><ul><li><strong>Access links</strong>: the connection from your home or phone, such as fibre, cable, DSL, Wi-Fi or mobile radio.</li><li><strong>ISPs (Internet Service Providers)</strong>: companies that sell you access and connect you to the wider network.</li><li><strong>Backbone links</strong>: very high-capacity fibre routes between cities and countries, including undersea cables that carry most intercontinental traffic.</li><li><strong>Internet exchange points (IXPs)</strong>: buildings where many networks meet and swap traffic directly.</li><li><strong>Routers</strong>: devices that read the destination address of each packet and pick the next hop.</li><li><strong>Data centres</strong>: warehouses of servers that host websites, apps and storage.</li></ul>
+<p>ISPs are often described in tiers: local ISPs buy connectivity from larger regional ISPs, which in turn connect to the largest carriers. In practice the arrangement is a web of paid and free agreements rather than a strict ladder.</p>
+</section>
+      <section class="art-sec prose" id="journey">
+<h2>How a request travels: a worked example</h2>
+
+<p>Suppose you type a web address into your browser. Here is a simplified journey:</p><ol><li>Your browser asks a <strong>DNS</strong> server to turn the name into an IP address (see the DNS section of <a href='computer-networking.html'>Computer Networking</a>).</li><li>Your device opens a TCP connection to that address, usually on port 443 for secure web traffic.</li><li>The request is broken into small <strong>packets</strong>. Each packet carries source and destination addresses.</li><li>Your home router forwards the packets to your ISP, which passes them across several routers towards the destination network.</li><li>The server receives the packets, rebuilds the request and sends back a response the same way.</li><li>Your browser assembles the response and draws the page.</li></ol>
+<p>Different packets of the same conversation can take different routes. The receiving side puts them in order using sequence numbers. You can watch this traffic yourself with <a href="../tools/wireshark.html">Wireshark</a>, and you can see the routers along the path with the <code>traceroute</code> command.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code># show the routers between you and a server (Linux/macOS)
+traceroute example.com
+# Windows equivalent
+tracert example.com</code></pre></div>
+</section>
+      <section class="art-sec prose" id="services">
+<h2>Common internet services</h2>
+
+<table><thead><tr><th>Service</th><th>What it does</th><th>Typical protocol</th></tr></thead><tbody><tr><td>World Wide Web</td><td>Pages, apps and APIs in a browser</td><td>HTTP / HTTPS</td></tr><tr><td>Email</td><td>Sending and storing messages</td><td>SMTP, IMAP, POP3</td></tr><tr><td>File transfer</td><td>Moving files between machines</td><td>FTP, SFTP</td></tr><tr><td>Remote login</td><td>Controlling a computer from far away</td><td>SSH</td></tr><tr><td>Name lookup</td><td>Turning names into addresses</td><td>DNS</td></tr><tr><td>Voice and video calls</td><td>Real-time conversation</td><td>RTP, WebRTC</td></tr><tr><td>Streaming</td><td>Music and video on demand</td><td>HTTP-based streaming</td></tr></tbody></table>
+<p>Shopping and banking online are built on these services too; read <a href="electronic-commerce.html">Electronic Commerce</a> for how.</p>
+</section>
+      <section class="art-sec prose" id="access">
+<h2>Ways to connect</h2>
+
+<p>Fibre gives the highest speed and lowest delay for fixed homes. Cable and DSL reuse older copper or coaxial lines. Mobile networks (4G and 5G) give access anywhere with coverage, which is why <a href="mobile-computer.html">mobile computers</a> are so convenient. Satellite links serve remote regions, with higher delay because signals travel far. Two numbers matter: <strong>bandwidth</strong> (how much data per second) and <strong>latency</strong> (how long one trip takes). A video stream needs bandwidth; a video game needs low latency.</p>
+</section>
+      <section class="art-sec prose" id="safety">
+<h2>Staying safe and private online</h2>
+
+<p>Anything sent over the internet may pass through many machines you do not control, so use <strong>HTTPS</strong> for websites, keep software updated, and use strong unique passwords. Public Wi-Fi deserves extra care. Security specialists study how the network behaves so they can defend it; if you want that career path, the <a href="../bug-bounty/bb-networking-linux.html">Networking and Linux for Bug Bounty</a> lesson builds on this page, and <a href="computer-security.html">Computer Security</a> covers the basics of protection.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Summary and practice tasks</h2>
+
+<p>The internet is a cooperative network of networks that uses TCP/IP to move packets between billions of devices. The web is only one of the services that use it.</p><ul><li>Run <code>traceroute</code> or <code>tracert</code> to two different sites and count the hops.</li><li>Find out which ISP you use and what connection type it provides.</li><li>Write one sentence explaining the difference between the internet and the web.</li><li>List five internet services you used today and the device you used for each.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Who owns the internet?</summary><p>Nobody owns all of it. Thousands of ISPs, companies, universities and governments own different parts and cooperate through shared standards.</p></details><details class="faq"><summary>Is the internet the same as the World Wide Web?</summary><p>No. The web is one service, built on HTTP, that runs over the internet. Email and online games also use the internet but are not the web.</p></details><details class="faq"><summary>What is an IP address used for?</summary><p>It identifies a device or network interface so packets can be delivered to the right place. See the IP addressing section of the Computer Networking page.</p></details><details class="faq"><summary>Why does the same page load faster at some times?</summary><p>Speed depends on your connection, congestion on the path, server load and distance, so it varies during the day.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="computer-networking.html"><small>Guide</small><b>Computer Networking</b></a><a href="networking-terminology.html"><small>Guide</small><b>Computer Networking Terminology</b></a><a href="electronic-commerce.html"><small>Guide</small><b>Electronic Commerce</b></a><a href="../tools/wireshark.html"><small>Guide</small><b>Wireshark Tutorial</b></a></div></section>
+
+      <div class="prevnext"><a href="data-processing.html"><small>&larr; Previous</small><b>Data Processing</b></a><a class="r" href="computer-networking.html"><small>Next &rarr;</small><b>Computer Networking</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

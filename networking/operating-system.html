@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operating System: Functions, Types and Examples | HackEr404</title>
+  <meta name="description" content="Learn what an operating system is, what it does (processes, memory, files, devices, security), its main types and well-known examples in plain language.">
+  <meta name="keywords" content="operating system, what is an operating system, functions of operating system, types of operating system, windows, linux, macos, android, kernel, basics of computer science">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/networking/operating-system.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Operating System: Functions, Types and Examples | HackEr404">
+  <meta property="og:description" content="Learn what an operating system is, what it does (processes, memory, files, devices, security), its main types and well-known examples in plain language.">
+  <meta property="og:url" content="https://techacks404.github.io/404/networking/operating-system.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/net/operating-system.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operating System: Functions, Types and Examples | HackEr404">
+  <meta name="twitter:description" content="Learn what an operating system is, what it does (processes, memory, files, devices, security), its main types and well-known examples in plain language.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/net/operating-system.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Operating System: Functions, Types and Examples", "description": "Learn what an operating system is, what it does (processes, memory, files, devices, security), its main types and well-known examples in plain language.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/networking/operating-system.html", "image": "https://techacks404.github.io/404/images/net/operating-system.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Networking", "item": "https://techacks404.github.io/404/networking/networking-basics.html"}, {"@type": "ListItem", "position": 3, "name": "Operating System: Functions, Types and Examples", "item": "https://techacks404.github.io/404/networking/operating-system.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Linux an operating system or a kernel?", "acceptedAnswer": {"@type": "Answer", "text": "Strictly, Linux is the kernel. A full Linux distribution such as Ubuntu or Kali combines that kernel with tools, libraries and a desktop to make a complete OS."}}, {"@type": "Question", "name": "What is the difference between an OS and an application?", "acceptedAnswer": {"@type": "Answer", "text": "The OS manages the computer's resources and provides services. An application is a program that uses those services to do a specific task for you, such as editing a photo."}}, {"@type": "Question", "name": "Can a computer work without an operating system?", "acceptedAnswer": {"@type": "Answer", "text": "Simple devices run a single program directly on the hardware, but a general-purpose computer needs an OS to run many programs and manage devices safely."}}, {"@type": "Question", "name": "What is a driver?", "acceptedAnswer": {"@type": "Answer", "text": "A driver is a small program that lets the OS control one kind of device, such as a printer or graphics card, through a standard interface."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../networking/networking-basics.html">Networking</a> &rsaquo; <span>Operating System: Functions, Types and Examples</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="networking-basics.html">&#127968; Computer & Networking Home</a></li></ul><h4>Computer Basics</h4><ul><li><a href="fundamental-concepts.html">Fundamental Concepts of Computers</a></li><li><a href="role-of-computer.html">Role of Computers in Today's World</a></li><li><a href="computer-system.html">Computer System</a></li><li><a href="hardware-and-software.html">Hardware and Software</a></li><li><a href="analog-and-digital.html">Analog and Digital Computers</a></li><li><a href="types-of-computer.html">Types of Computers</a></li><li><a href="generations-of-computer.html">Generations of Computers</a></li></ul><h4>Software</h4><ul><li><a href="operating-system.html" class="on">Operating System</a></li><li><a href="programming-languages.html">Programming Languages</a></li><li><a href="software-programming.html">Software Programming</a></li><li><a href="algorithm-flowchart.html">Algorithm and Flowchart</a></li><li><a href="computer-applications.html">Computer Applications</a></li><li><a href="windows-desktop-elements.html">Windows Desktop Elements</a></li><li><a href="computer-multimedia.html">Computer Multimedia</a></li></ul><h4>Data</h4><ul><li><a href="data-processing.html">Data Processing</a></li></ul><h4>Networking</h4><ul><li><a href="internet.html">The Internet</a></li><li><a href="computer-networking.html">Computer Networking</a></li><li><a href="networking-terminology.html">Computer Networking Terminology</a></li><li><a href="extranet.html">Intranet and Extranet</a></li><li><a href="mobile-computer.html">Mobile Computers</a></li><li><a href="electronic-commerce.html">Electronic Commerce</a></li></ul><h4>Security</h4><ul><li><a href="computer-security.html">Computer Security</a></li><li><a href="computer-threats.html">Computer Threats</a></li><li><a href="computer-virus.html">Computer Virus</a></li></ul><h4>Career and History</h4><ul><li><a href="computer-related-jobs.html">Computer Related Jobs</a></li><li><a href="computer-science-development.html">Computer Science: Development</a></li><li><a href="computer-science-innovators.html">Computer Science: Innovators</a></li></ul><h4>Reference</h4><ul><li><a href="computer-science-abbreviations.html">Computer Science: Abbreviations</a></li><li><a href="quick-guide.html">Quick Guide</a></li><li><a href="useful-resources.html">Useful Resources</a></li></ul><h4>Practice</h4><ul><li><a href="online-quiz.html">Online Quiz</a></li><li><a href="online-test.html">Online Test</a></li><li><a href="discussions.html">Discussions</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="operating-system">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Operating System: Functions, Types and Examples</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">An <strong>operating system (OS)</strong> is the main program that runs a computer. It sits between you, your applications and the hardware, and it decides who gets the processor, the memory and the disk at every moment. This lesson explains what it does, which types exist and which ones you meet every day.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Define an operating system and explain why every computer needs one</li><li>List the main functions: process, memory, file, device and security management</li><li>Tell batch, time-sharing, real-time, distributed and mobile systems apart</li><li>Recognise common examples such as Windows, Linux, macOS, Android and iOS</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What is an operating system?</a></li><li><a href="#functions">Main functions of an operating system</a></li><li><a href="#types">Types of operating systems</a></li><li><a href="#examples">Popular operating system examples</a></li><li><a href="#boot">What happens when a computer starts (booting)</a></li><li><a href="#example">A small example: how the OS runs two programs</a></li><li><a href="#choose">Choosing an operating system</a></li><li><a href="#practice">Summary and practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/net/operating-system.png" alt="Operating System: Functions, Types and Examples" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What is an operating system?</h2>
+<p>When you switch on a computer, the first big piece of software that starts is the operating system. Everything else - your browser, a game, a text editor - is an <em>application</em> that runs on top of it. Without an OS, each application would have to know how to talk to every keyboard, screen, printer and disk by itself. The OS does that shared work once, so programmers and users do not have to.</p>
+<p>A useful picture is a layered stack. The hardware is at the bottom, the OS is in the middle and applications are on top. You can read more about the two ends of this stack in <a href="hardware-and-software.html">Hardware and Software</a> and <a href="computer-system.html">Computer System</a>.</p>
+<pre class="plain">User
+  |
+Applications (browser, editor, games)
+  |
+Operating system (kernel + services)
+  |
+Hardware (CPU, RAM, disk, keyboard, screen)</pre>
+<p>The heart of the OS is the <strong>kernel</strong>. It always stays in memory and has full control of the hardware. Around it sit helper programs such as the file manager, the login screen and the <strong>shell</strong>, which is the part you type commands into or click on. Together, these give you a usable computer.</p>
+</section>
+      <section class="art-sec prose" id="functions">
+<h2>Main functions of an operating system</h2>
+<p>Operating systems do many jobs, but they can be grouped into five or six core duties.</p>
+<h3>1. Process management</h3>
+<p>A <em>program</em> is a file on disk; a <em>process</em> is that program while it is running. A modern computer has dozens of processes at once but only a few CPU cores. The OS uses a <strong>scheduler</strong> to give each process a short slice of CPU time, switching so quickly that everything seems to run at the same time.</p>
+<h3>2. Memory management</h3>
+<p>RAM is limited. The OS decides which part of RAM each process may use and stops one program from reading another program's data. When RAM runs short, it can move rarely used data to a special area on disk (called swap or the page file). This is slower but keeps the machine working.</p>
+<h3>3. File management</h3>
+<p>The OS organises disks into files and folders, tracks names, sizes and dates, and controls who may read or change each file. Common file systems include NTFS (Windows), ext4 (many Linux systems) and APFS (Apple devices).</p>
+<h3>4. Device management</h3>
+<p>Every device - printer, mouse, camera, network card - is controlled through a small program called a <strong>driver</strong>. The OS loads the right driver and gives applications one simple way to use the device.</p>
+<h3>5. Security and access control</h3>
+<p>The OS asks for a login, separates user accounts and gives different permissions to ordinary users and administrators. See <a href="computer-security.html">Computer Security</a> for the bigger picture.</p>
+<h3>6. User interface</h3>
+<p>Finally, the OS provides a way to talk to it: a <strong>command-line interface (CLI)</strong> where you type commands, or a <strong>graphical user interface (GUI)</strong> with windows, icons and a mouse. The GUI of Windows is covered in <a href="windows-desktop-elements.html">Windows Desktop Elements</a>.
+</section>
+      <section class="art-sec prose" id="types">
+<h2>Types of operating systems</h2>
+<p>Operating systems are often grouped by how they handle work and users.</p><table><thead><tr><th>Type</th><th>Idea</th><th>Typical use</th></tr></thead><tbody><tr><td>Batch</td><td>Jobs are collected and run one after another with no user interaction</td><td>Old mainframes, payroll runs</td></tr><tr><td>Time-sharing (multitasking)</td><td>CPU time is split in small slices so many users or programs share the machine</td><td>Desktops, servers</td></tr><tr><td>Real-time (RTOS)</td><td>Must respond within a strict, guaranteed time limit</td><td>Car braking systems, medical devices, factory robots</td></tr><tr><td>Distributed</td><td>Many connected computers act together as one system</td><td>Large web services, clusters</td></tr><tr><td>Network OS</td><td>Provides shared files, printers and user accounts across a network</td><td>Office servers</td></tr><tr><td>Mobile OS</td><td>Built for touch screens, batteries and app stores</td><td>Phones and tablets</td></tr><tr><td>Embedded</td><td>Small, fixed-purpose system inside a device</td><td>Routers, smart TVs, washing machines</td></tr></tbody></table><p>Another way to classify is by users and tasks. A <strong>single-user</strong> OS serves one person at a time, while a <strong>multi-user</strong> OS lets several people log in together. A <strong>single-tasking</strong> OS runs one program at a time (like early MS-DOS), while a <strong>multitasking</strong> OS runs many.</p>
+</section>
+      <section class="art-sec prose" id="examples">
+<h2>Popular operating system examples</h2>
+<table><thead><tr><th>OS</th><th>Made by</th><th>Where you see it</th></tr></thead><tbody><tr><td>Windows</td><td>Microsoft</td><td>Most desktops and laptops, many offices</td></tr><tr><td>macOS</td><td>Apple</td><td>Mac computers</td></tr><tr><td>Linux (many distributions)</td><td>Open-source community</td><td>Servers, supercomputers, developers, Android's base</td></tr><tr><td>Android</td><td>Google (built on the Linux kernel)</td><td>Most smartphones and tablets</td></tr><tr><td>iOS / iPadOS</td><td>Apple</td><td>iPhone and iPad</td></tr><tr><td>ChromeOS</td><td>Google</td><td>Chromebooks</td></tr></tbody></table><p>Linux deserves special attention in security and networking. Distributions such as Debian, Ubuntu and Kali Linux all share the Linux kernel but ship different tools. If you want to start using the terminal, try the <a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Kali Linux basic commands</a> lesson, or read how a Linux box fits into networking in <a href="../bug-bounty/bb-networking-linux.html">Networking and Linux for Bug Bounty</a>.</p>
+</section>
+      <section class="art-sec prose" id="boot">
+<h2>What happens when a computer starts (booting)</h2>
+<p>Booting means loading the OS into memory. The usual steps are:</p><ol><li>You press the power button and the firmware (BIOS or UEFI) runs a quick self-test of the hardware.</li><li>The firmware finds a bootable disk and loads a small <strong>boot loader</strong> from it.</li><li>The boot loader loads the <strong>kernel</strong> into RAM and hands control to it.</li><li>The kernel starts drivers and background services.</li><li>The login screen or desktop appears and you can work.</li></ol><p>If one of these steps fails you may see a black screen or an error message. Knowing the order helps you work out where the problem is.</p>
+</section>
+      <section class="art-sec prose" id="example">
+<h2>A small example: how the OS runs two programs</h2>
+<p>Imagine a music player and a web browser open together on a single-core CPU. The scheduler might work like this (a simplified round-robin plan):</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>Time slice 1 -&gt; music player runs  (10 ms)
+Time slice 2 -&gt; browser runs        (10 ms)
+Time slice 3 -&gt; music player runs  (10 ms)
+Time slice 4 -&gt; browser runs        (10 ms)
+... repeats many times per second</code></pre></div><p>Each program thinks it owns the CPU, but the OS is quietly taking turns. If the browser waits for a web page to arrive, the scheduler gives its turns to other work instead of wasting them. This is why one slow program should not freeze the whole system.</p><div class="callout note"><strong>Note</strong><p>Real schedulers are more complex: they use priorities and several CPU cores. Round-robin is just the easiest model to learn first.</p></div>
+</section>
+      <section class="art-sec prose" id="choose">
+<h2>Choosing an operating system</h2>
+<p>There is no single best OS; it depends on your goal.</p><ul><li><strong>General office and gaming:</strong> Windows has the widest software choice.</li><li><strong>Design and Apple ecosystem:</strong> macOS integrates well with iPhones and iPads.</li><li><strong>Servers, programming and networking practice:</strong> Linux is free, flexible and widely used.</li><li><strong>Phones:</strong> Android or iOS, depending on the device you buy.</li></ul><p>Whatever you choose, keep it updated. Updates fix bugs and close security holes, as explained in <a href="computer-threats.html">Computer Threats</a>.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Summary and practice tasks</h2>
+<p>The OS manages the CPU, memory, files, devices, security and the user interface, so applications can run safely and simply. Next, see how people give instructions to computers in <a href="programming-languages.html">Programming Languages</a>.</p><ul><li>Write one sentence explaining the difference between a program and a process.</li><li>Open the task manager (Windows) or system monitor (Linux/macOS) and list five running processes.</li><li>Find your computer's OS name and version and note which file system your main drive uses.</li><li>Match each to a type: ATM firmware, a phone, a university time-sharing server, an airplane control unit.</li><li>Draw the layered stack of hardware, OS and applications from memory.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is Linux an operating system or a kernel?</summary><p>Strictly, Linux is the kernel. A full Linux distribution such as Ubuntu or Kali combines that kernel with tools, libraries and a desktop to make a complete OS.</p></details><details class="faq"><summary>What is the difference between an OS and an application?</summary><p>The OS manages the computer's resources and provides services. An application is a program that uses those services to do a specific task for you, such as editing a photo.</p></details><details class="faq"><summary>Can a computer work without an operating system?</summary><p>Simple devices run a single program directly on the hardware, but a general-purpose computer needs an OS to run many programs and manage devices safely.</p></details><details class="faq"><summary>What is a driver?</summary><p>A driver is a small program that lets the OS control one kind of device, such as a printer or graphics card, through a standard interface.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="hardware-and-software.html"><small>Guide</small><b>Hardware and Software</b></a><a href="software-programming.html"><small>Guide</small><b>Software Programming</b></a><a href="computer-security.html"><small>Guide</small><b>Computer Security</b></a><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html"><small>Guide</small><b>Basic Commands</b></a></div></section>
+
+      <div class="prevnext"><a href="generations-of-computer.html"><small>&larr; Previous</small><b>Generations of Computers</b></a><a class="r" href="programming-languages.html"><small>Next &rarr;</small><b>Programming Languages</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>
