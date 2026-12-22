@@ -3,7 +3,12 @@
   'use strict';
   var TELEGRAM_URL = '';            // put your Telegram channel link here, e.g. 'https://t.me/yourchannel'
   var EMAIL = 'helpteamhacker404@gmail.com';
-  var LESSONS = ['kali-linux-introduction','kali-linux-documentation','install-kali-linux-desktop','install-kali-linux-macos','install-kali-linux-android','kali-linux-virtual-machines','kali-linux-wsl','kali-win-kex','kali-linux-bare-metal','kali-linux-usb-live-persistence','kali-linux-cloud','kali-linux-containers-docker','kali-linux-arm-raspberry-pi','kali-linux-mobile','kali-nethunter','kali-linux-tools-list','kali-linux-basic-commands','kali-linux-intermediate-commands','kali-linux-pro-commands','kali-linux-tools-installation'];
+  var KALIL = ['kali-linux-introduction','kali-linux-documentation','install-kali-linux-desktop','install-kali-linux-macos','install-kali-linux-android','kali-linux-virtual-machines','kali-linux-wsl','kali-win-kex','kali-linux-bare-metal','kali-linux-usb-live-persistence','kali-linux-cloud','kali-linux-containers-docker','kali-linux-arm-raspberry-pi','kali-linux-mobile','kali-nethunter','kali-linux-tools-list','kali-linux-basic-commands','kali-linux-intermediate-commands','kali-linux-pro-commands','kali-linux-tools-installation'];
+  var NETL = ["fundamental-concepts", "role-of-computer", "computer-system", "hardware-and-software", "analog-and-digital", "types-of-computer", "generations-of-computer", "operating-system", "programming-languages", "software-programming", "algorithm-flowchart", "computer-applications", "windows-desktop-elements", "computer-multimedia", "data-processing", "internet", "computer-networking", "networking-terminology", "extranet", "mobile-computer", "electronic-commerce", "computer-security", "computer-threats", "computer-virus", "computer-related-jobs", "computer-science-development", "computer-science-innovators", "computer-science-abbreviations", "quick-guide", "useful-resources", "online-quiz", "online-test", "discussions"];
+  var BBL = ["bb-networking-linux", "bb-web-basics", "bb-security-concepts", "bb-safe-labs", "bb-proxy-mastery", "bb-idor-access-control", "bb-xss", "bb-ssrf", "bb-sql-injection", "bb-auth-bypass", "bb-recon-attack-surface", "bb-automation-scripting", "bb-choosing-programs", "bb-business-logic", "bb-writing-reports", "bb-legal-scope-ethics", "bb-specialization"];
+  var WEBL = ["how-the-web-works", "web-dev-setup", "html-basics", "html-forms-tables", "html-semantic-accessibility", "css-basics", "css-box-model-layout", "css-flexbox", "css-grid", "responsive-design", "css-variables-animations", "javascript-basics", "javascript-functions-arrays", "javascript-dom", "javascript-events-forms", "javascript-async-fetch-api", "javascript-es6-modules", "git-github-basics", "github-pages-hosting", "browser-devtools-debugging", "web-security", "web-performance-seo", "web-projects"];
+  var TXL = ["termux-install-fdroid", "termux-first-setup", "termux-basic-commands", "termux-storage-access", "termux-pkg-package-manager", "termux-python-setup", "termux-nodejs-setup", "termux-git-github", "termux-editors", "termux-ssh-setup", "termux-tmux-multitasking", "termux-proot-distro", "termux-customization", "termux-shell-scripting", "termux-api", "termux-web-server", "hidden-termux-tricks", "termux-backup-restore", "termux-troubleshooting", "termux-security-privacy"];
+  var LESSONS = /\/web-development\//.test(location.pathname) ? WEBL : /\/termux\//.test(location.pathname) ? TXL : /\/networking\//.test(location.pathname) ? NETL : /\/bug-bounty\//.test(location.pathname) ? BBL : KALIL;
   var KEY = 'h404_done', TKEY = 'h404_theme', QKEY = 'h404_quiz';
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -43,7 +48,7 @@
   var slug = art ? art.getAttribute('data-lesson') : slugOf();
 
   /* hub progress card */
-  if (slug === 'kali-linux-tut-home') {
+  if (slug === 'kali-linux-tut-home' || slug === 'networking-basics' || slug === 'bug-bounty-guide' || (slug === 'index' && /web-development/.test(location.pathname)) || slug === 'termuxtricks1') {
     var anchor = document.getElementById('roadmap');
     if (anchor) {
       var card = el('div', 'progress-card', '');
