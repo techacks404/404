@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node.js in Termux: Install, npm and a First Server | HackEr404</title>
+  <meta name="description" content="Install Node.js and npm in Termux, run JavaScript from the command line, create a package.json, build a tiny local web server and fix common npm errors.">
+  <meta name="keywords" content="nodejs termux, install node termux, npm termux, javascript android, termux node server, nodejs-lts">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-nodejs-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Node.js in Termux: Install, npm and a First Server | HackEr404">
+  <meta property="og:description" content="Install Node.js and npm in Termux, run JavaScript from the command line, create a package.json, build a tiny local web server and fix common npm errors.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-nodejs-setup.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-nodejs-setup.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Node.js in Termux: Install, npm and a First Server | HackEr404">
+  <meta name="twitter:description" content="Install Node.js and npm in Termux, run JavaScript from the command line, create a package.json, build a tiny local web server and fix common npm errors.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-nodejs-setup.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Node.js in Termux", "description": "Install Node.js and npm in Termux, run JavaScript from the command line, create a package.json, build a tiny local web server and fix common npm errors.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-nodejs-setup.html", "image": "https://techacks404.github.io/404/images/tx/termux-nodejs-setup.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "Node.js in Termux", "item": "https://techacks404.github.io/404/termux/termux-nodejs-setup.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I install Node.js in Termux?", "acceptedAnswer": {"@type": "Answer", "text": "Run pkg install nodejs. npm is included with it."}}, {"@type": "Question", "name": "Should I choose nodejs or nodejs-lts?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one. LTS focuses on stability; the regular package tracks newer releases. Check pkg search for what is offered now."}}, {"@type": "Question", "name": "Why does a native npm module fail to build?", "acceptedAnswer": {"@type": "Answer", "text": "It needs compilers or libraries Android does not provide. Install clang and make, or choose a pure JavaScript alternative."}}, {"@type": "Question", "name": "Can other devices open my Node server?", "acceptedAnswer": {"@type": "Answer", "text": "Only if it listens on a reachable address and your network allows it. Stay on localhost unless you understand the exposure."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>Node.js in Termux</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html" class="on">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-nodejs-setup">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Node.js in Termux</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Node.js lets you run JavaScript outside the browser. In Termux you can install it with one command and use it for scripts, small servers and front-end tooling. This lesson walks through setup, npm, and a first local server.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install Node.js and npm</li><li>Run a script and the REPL</li><li>Create a project with package.json</li><li>Serve a simple page locally</li><li>Troubleshoot permission and build errors</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#install">Install Node.js</a></li><li><a href="#run">Run JavaScript</a></li><li><a href="#npm">npm and package.json</a></li><li><a href="#server">A first local web server</a></li><li><a href="#errors">Common problems</a></li><li><a href="#tools">What to use Node for</a></li><li><a href="#deeper">Reading files and handling JSON</a></li><li><a href="#compare">Node.js on the phone versus in the browser</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-nodejs-setup.png" alt="Node.js in Termux" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="install">
+<h2>Install Node.js</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg update &amp;&amp; pkg upgrade -y
+pkg install -y nodejs
+node --version
+npm --version</code></pre></div><p>The Termux repositories also offer a long-term support build under the name <code>nodejs-lts</code>. Use <code>pkg search nodejs</code> to see what is available now, and install one of them, not both. Version numbers change often, so do not worry if yours differs from a tutorial.</p>
+</section>
+      <section class="art-sec prose" id="run">
+<h2>Run JavaScript</h2>
+<p>Run a one-liner, start the interactive REPL, or run a file.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>node -e &quot;console.log(2 ** 10)&quot;
+node              # REPL, leave with .exit or Ctrl+D
+mkdir -p ~/js &amp;&amp; cd ~/js
+cat &gt; hi.js &lt;&lt; &#x27;EOF&#x27;
+const items = [&quot;html&quot;, &quot;css&quot;, &quot;js&quot;];
+for (const [i, name] of items.entries()) {
+  console.log(`${i + 1}. ${name.toUpperCase()}`);
+}
+EOF
+node hi.js</code></pre></div><p>If you are new to the language, work through <a href="../web-development/javascript-basics.html">JavaScript basics</a> and <a href="../web-development/javascript-functions-arrays.html">functions, arrays and objects</a> on the same phone.</p>
+</section>
+      <section class="art-sec prose" id="npm">
+<h2>npm and package.json</h2>
+<p><strong>npm</strong> is the package manager for JavaScript libraries. A <code>package.json</code> file describes your project and its dependencies.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cd ~/js
+npm init -y
+npm install dayjs
+npm ls
+node -e &quot;console.log(require(&#x27;dayjs&#x27;)().format(&#x27;YYYY-MM-DD&#x27;))&quot;</code></pre></div><p>Libraries are saved in a <code>node_modules</code> folder. Do not copy that folder around or commit it to Git; anyone can recreate it with <code>npm install</code>. Use <code>npm install -D name</code> for tools that you need only while developing.</p>
+</section>
+      <section class="art-sec prose" id="server">
+<h2>A first local web server</h2>
+<p>Node includes an <code>http</code> module, so you can make a server without any library.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const http = require(&quot;http&quot;);
+
+const server = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/html; charset=utf-8&quot; });
+  res.end(&quot;&lt;h1&gt;Hello from Termux&lt;/h1&gt;&lt;p&gt;Path: &quot; + req.url + &quot;&lt;/p&gt;&quot;);
+});
+
+server.listen(3000, () =&gt; console.log(&quot;Open http://localhost:3000&quot;));</code></pre></div><p>Save it as <code>server.js</code>, run <code>node server.js</code>, then open <code>http://localhost:3000</code> in your phone browser. Stop it with Ctrl+C. Because <code>req.url</code> is echoed into HTML here, treat this strictly as a lab toy: real apps must escape user input, as covered in <a href="../web-development/web-security.html">web security basics</a>.</p><div class="callout note"><strong>Note</strong><p>Servers bound to your phone are reachable by other devices on the same Wi-Fi only if you allow it. Keep to localhost while learning. More about serving pages is in <a href="termux-web-server.html">host a local web server</a>.</p></div>
+</section>
+      <section class="art-sec prose" id="errors">
+<h2>Common problems</h2>
+<table><thead><tr><th>Problem</th><th>What to try</th></tr></thead><tbody><tr><td>command not found: node</td><td>Install with pkg install nodejs; open a new session</td></tr><tr><td>EACCES or permission errors</td><td>Do not use sudo; install into your project, not global system paths</td></tr><tr><td>Native module fails to build</td><td>Install clang, make and python with pkg, then retry</td></tr><tr><td>Out of memory during install</td><td>Close other apps; install fewer packages at once</td></tr><tr><td>Port already in use</td><td>Stop the old process or change the port number</td></tr></tbody></table><p>Global installs (<code>npm install -g</code>) work in Termux, but prefer per-project installs while you learn. Native add-ons that compile C++ may not support Android at all, so check the package's issues page before spending time on it.</p>
+</section>
+      <section class="art-sec prose" id="tools">
+<h2>What to use Node for</h2>
+<ul><li>Small automation scripts that read and write files.</li><li>Front-end tooling such as bundlers and formatters.</li><li>Practising the Fetch API against public test APIs, see <a href="../web-development/javascript-async-fetch-api.html">async and fetch</a>.</li><li>Prototyping a back end before publishing the front end on <a href="../web-development/github-pages-hosting.html">GitHub Pages</a>.</li></ul><p>Edit files with nano or micro (<a href="termux-editors.html">editors lesson</a>) and track versions with <a href="termux-git-github.html">Git</a>.</p>
+</section>
+      <section class="art-sec prose" id="deeper">
+<h2>Reading files and handling JSON</h2>
+<p>A common beginner step after Hello World is reading data from a file. Node includes the <code>fs</code> module for that and JSON support is built into the language.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const fs = require(&quot;fs&quot;);
+
+const data = { name: &quot;Termux&quot;, tags: [&quot;android&quot;, &quot;terminal&quot;] };
+fs.writeFileSync(&quot;data.json&quot;, JSON.stringify(data, null, 2));
+
+const back = JSON.parse(fs.readFileSync(&quot;data.json&quot;, &quot;utf8&quot;));
+console.log(back.name, back.tags.length);</code></pre></div><p><code>JSON.stringify</code> turns an object into text and <code>JSON.parse</code> turns text back into an object. The <code>null, 2</code> arguments make the file indented so you can read it. Each call to the synchronous versions blocks until finished, which is fine for scripts but not for busy servers; there you use the asynchronous forms, which are explained with promises in the web development lessons.</p><p>Scripts in <code>package.json</code> give your commands short names. Add <code>"scripts": { "start": "node server.js" }</code> and run <code>npm start</code>. This is how most Node projects document how to run them.</p><p>Keep an eye on the phone's resources. A development server and a file watcher can use noticeable battery. Stop them with Ctrl+C when you have finished, and avoid leaving them running in the background overnight.</p>
+</section>
+      <section class="art-sec prose" id="compare">
+<h2>Node.js on the phone versus in the browser</h2>
+<p>JavaScript in the browser can change a page through the DOM, but it cannot read your files. JavaScript in Node has no page to change, but it can read and write files, start servers and run command-line tools. The language is the same; the available objects differ. In Node there is no <code>document</code> or <code>window</code>, and instead you get <code>process</code>, <code>require</code> and modules such as <code>fs</code> and <code>http</code>.</p><p>This split explains why you may practise the language in Termux but still test page behaviour in a real browser. Modern Node also supports ES modules: give a file the <code>.mjs</code> extension or set <code>"type": "module"</code> in package.json to use <code>import</code> statements, as described in the <a href="../web-development/javascript-es6-modules.html">ES6 modules</a> lesson.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Install Node and print <code>process.version</code>.</li><li>Write a script that prints the numbers 1 to 10 doubled.</li><li>Create a project with <code>npm init -y</code> and install one small library.</li><li>Run the http server and change the response text.</li><li>Add a <code>.gitignore</code> containing <code>node_modules/</code>.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>How do I install Node.js in Termux?</summary><p>Run pkg install nodejs. npm is included with it.</p></details><details class="faq"><summary>Should I choose nodejs or nodejs-lts?</summary><p>Pick one. LTS focuses on stability; the regular package tracks newer releases. Check pkg search for what is offered now.</p></details><details class="faq"><summary>Why does a native npm module fail to build?</summary><p>It needs compilers or libraries Android does not provide. Install clang and make, or choose a pure JavaScript alternative.</p></details><details class="faq"><summary>Can other devices open my Node server?</summary><p>Only if it listens on a reachable address and your network allows it. Stay on localhost unless you understand the exposure.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-web-server.html"><small>Guide</small><b>Host a Local Web Server from Termux</b></a><a href="termux-git-github.html"><small>Guide</small><b>Git and GitHub from Termux</b></a><a href="../web-development/javascript-basics.html"><small>Guide</small><b>JavaScript Basics: Variables, Types and Logic</b></a><a href="../web-development/javascript-async-fetch-api.html"><small>Guide</small><b>JavaScript Async, Promises and the Fetch API</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-python-setup.html"><small>&larr; Previous</small><b>Python in Termux: Setup, pip and Virtualenv</b></a><a class="r" href="termux-git-github.html"><small>Next &rarr;</small><b>Git and GitHub from Termux</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

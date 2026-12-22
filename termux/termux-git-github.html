@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git and GitHub from Termux: Setup, SSH Keys and Push | HackEr404</title>
+  <meta name="description" content="Set up Git in Termux, configure your identity, clone and commit, authenticate to GitHub with an SSH key or token, and push your first repository from Android.">
+  <meta name="keywords" content="git termux, github termux, termux git push, termux ssh key github, git clone android, personal access token">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-git-github.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Git and GitHub from Termux: Setup, SSH Keys and Push | HackEr404">
+  <meta property="og:description" content="Set up Git in Termux, configure your identity, clone and commit, authenticate to GitHub with an SSH key or token, and push your first repository from Android.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-git-github.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-git-github.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Git and GitHub from Termux: Setup, SSH Keys and Push | HackEr404">
+  <meta name="twitter:description" content="Set up Git in Termux, configure your identity, clone and commit, authenticate to GitHub with an SSH key or token, and push your first repository from Android.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-git-github.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Git and GitHub from Termux", "description": "Set up Git in Termux, configure your identity, clone and commit, authenticate to GitHub with an SSH key or token, and push your first repository from Android.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-git-github.html", "image": "https://techacks404.github.io/404/images/tx/termux-git-github.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "Git and GitHub from Termux", "item": "https://techacks404.github.io/404/termux/termux-git-github.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SSH or HTTPS: which should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Either works. SSH keys are convenient once set up; HTTPS with a token is simple for a quick start. Never share the private key or the token."}}, {"@type": "Question", "name": "Why does GitHub reject my password?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub does not accept account passwords for Git over HTTPS. Use a personal access token or an SSH key."}}, {"@type": "Question", "name": "Where is my SSH key stored in Termux?", "acceptedAnswer": {"@type": "Answer", "text": "In ~/.ssh inside the Termux home folder. The file ending in .pub is the public one you can share."}}, {"@type": "Question", "name": "Can I undo a commit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with commands such as git revert or git reset, depending on whether it was pushed. Learn the difference before using reset on shared branches."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>Git and GitHub from Termux</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html" class="on">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-git-github">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">10 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Git and GitHub from Termux</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Git records the history of your files and GitHub hosts repositories online. With Termux you can do real version control from your phone. This lesson covers installation, the daily commands, and two safe ways to log in to GitHub.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Install and configure Git</li><li>Create, commit and inspect a repository</li><li>Authenticate with an SSH key or token</li><li>Push to and clone from GitHub</li><li>Avoid leaking secrets in commits</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#install">Install and configure Git</a></li><li><a href="#repo">Your first repository</a></li><li><a href="#ssh">Authenticate with an SSH key</a></li><li><a href="#token">Authenticate with HTTPS and a token</a></li><li><a href="#push">Connect to GitHub and push</a></li><li><a href="#safety">Keep secrets out of Git</a></li><li><a href="#workflow">A daily workflow and branches</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-git-github.png" alt="Git and GitHub from Termux" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="install">
+<h2>Install and configure Git</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg install -y git openssh
+git --version
+git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+git config --global init.defaultBranch main
+git config --list</code></pre></div><p>The name and email are written into each commit. On GitHub you can use the private no-reply address shown in your email settings instead of a real email if you prefer. Concepts are covered in more depth in the <a href="../web-development/git-github-basics.html">Git and GitHub basics</a> lesson.</p>
+</section>
+      <section class="art-sec prose" id="repo">
+<h2>Your first repository</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p ~/projects/notes &amp;&amp; cd ~/projects/notes
+git init
+echo &quot;# My notes&quot; &gt; README.md
+git status
+git add README.md
+git commit -m &quot;Add README&quot;
+git log --oneline</code></pre></div><p>Git has three places a change can live: the working folder, the <strong>staging area</strong> (what <code>git add</code> fills), and the repository history (what <code>git commit</code> writes). <code>git status</code> shows which stage each file is in.</p><table><thead><tr><th>Command</th><th>Use</th></tr></thead><tbody><tr><td>git status</td><td>See changes and staged files</td></tr><tr><td>git add file</td><td>Stage a file</td></tr><tr><td>git commit -m "msg"</td><td>Save a snapshot</td></tr><tr><td>git log --oneline</td><td>Short history</td></tr><tr><td>git diff</td><td>Show unstaged changes</td></tr><tr><td>git restore file</td><td>Discard changes in a file (cannot be undone)</td></tr><tr><td>git switch -c name</td><td>Create and switch to a branch</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="ssh">
+<h2>Authenticate with an SSH key</h2>
+<p>SSH keys come in pairs: a private key that stays on your phone, and a public key that you give to GitHub. Never share the private key.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ssh-keygen -t ed25519 -C &quot;termux-phone&quot;
+cat ~/.ssh/id_ed25519.pub</code></pre></div><p>Press Enter to accept the default file and choose a passphrase if you like. Copy the printed public key, then on GitHub open Settings, SSH and GPG keys, and add a new key. Test the connection:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>ssh -T git@github.com</code></pre></div><p>The first time, you will be asked to trust GitHub's host key; compare it against the fingerprints GitHub publishes in its documentation. A success message mentions your user name. More about keys is in <a href="termux-ssh-setup.html">SSH in Termux</a>.</p>
+</section>
+      <section class="art-sec prose" id="token">
+<h2>Authenticate with HTTPS and a token</h2>
+<p>The other option is HTTPS. GitHub no longer accepts account passwords for Git operations over HTTPS; you use a <strong>personal access token</strong> instead, created in your GitHub developer settings. Give the token only the permissions it needs and an expiry date.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/USER/REPO.git
+# when asked for a password, paste the token (it will not show on screen)</code></pre></div><p>Tokens are secrets. Do not paste them into scripts, screenshots or chat. The GitHub command-line tool <code>gh</code> may be available through <code>pkg search gh</code> and can handle login for you; confirm the package exists on your mirror first.</p>
+</section>
+      <section class="art-sec prose" id="push">
+<h2>Connect to GitHub and push</h2>
+<ol><li>Create an empty repository on GitHub (no README) using the website.</li><li>Copy its SSH address, which looks like <code>git@github.com:USER/REPO.git</code>.</li><li>Add it as a remote and push as shown below.</li></ol><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git remote add origin git@github.com:USER/REPO.git
+git branch -M main
+git push -u origin main
+
+# later
+git pull
+git push</code></pre></div><p><code>git clone</code> downloads a repository that already exists. <code>git pull</code> brings in new commits from GitHub. If a push is rejected, pull first, resolve any conflicts, then push again. Once your static site is in a repository, you can host it using <a href="../web-development/github-pages-hosting.html">GitHub Pages</a>.</p>
+</section>
+      <section class="art-sec prose" id="safety">
+<h2>Keep secrets out of Git</h2>
+<p>Anything you commit and push can be copied by others, and deleting it later does not erase the history. Use a <code>.gitignore</code> file to skip secrets and generated folders.</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>node_modules/
+env/
+__pycache__/
+.env
+*.key</code></pre></div><div class="callout warn"><strong>Careful</strong><p>If you accidentally push a password, token or key, treat it as compromised: revoke or rotate it immediately, then clean the history. Removing the file in a new commit is not enough.</p></div>
+</section>
+      <section class="art-sec prose" id="workflow">
+<h2>A daily workflow and branches</h2>
+<p>Once the basics work, adopt a small routine. Start by pulling, do your work, review and commit in small steps, then push. Small commits with clear messages make history readable and mistakes easy to undo.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git pull
+git switch -c fix-typo
+# edit files
+git diff
+git add -A
+git commit -m &quot;Fix typo in intro&quot;
+git switch main
+git merge fix-typo
+git push</code></pre></div><p>A <strong>branch</strong> is a separate line of work. Creating one for each change means the main branch always stays in a working state. On GitHub you can push the branch and open a pull request so that a change is reviewed before merging. For a static website the same flow leads to a published update as described in the <a href="../web-development/github-pages-hosting.html">GitHub Pages</a> lesson.</p><p>Write commit messages in the present tense and keep the first line short, for example <em>Add contact form</em>. If a merge shows a <em>conflict</em>, Git marks the clashing lines in the file with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Edit the file to the correct result, remove the markers, <code>git add</code> it and commit.</p><p>If you need a safety copy of work in progress, <code>git stash</code> sets your uncommitted changes aside and <code>git stash pop</code> brings them back.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Install Git and set your name and email.</li><li>Create a repository, make three commits, and read them with <code>git log --oneline</code>.</li><li>Generate an ed25519 key, add the public half to GitHub and run <code>ssh -T</code>.</li><li>Create a GitHub repository and push your local one to it.</li><li>Write a <code>.gitignore</code> for a Python or Node project. See also <a href="termux-python-setup.html">Python</a> and <a href="termux-nodejs-setup.html">Node.js</a> setups.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>SSH or HTTPS: which should I use?</summary><p>Either works. SSH keys are convenient once set up; HTTPS with a token is simple for a quick start. Never share the private key or the token.</p></details><details class="faq"><summary>Why does GitHub reject my password?</summary><p>GitHub does not accept account passwords for Git over HTTPS. Use a personal access token or an SSH key.</p></details><details class="faq"><summary>Where is my SSH key stored in Termux?</summary><p>In ~/.ssh inside the Termux home folder. The file ending in .pub is the public one you can share.</p></details><details class="faq"><summary>Can I undo a commit?</summary><p>Yes, with commands such as git revert or git reset, depending on whether it was pushed. Learn the difference before using reset on shared branches.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="../web-development/git-github-basics.html"><small>Guide</small><b>Git and GitHub Basics</b></a><a href="../web-development/github-pages-hosting.html"><small>Guide</small><b>Host a Website Free on GitHub Pages</b></a><a href="termux-ssh-setup.html"><small>Guide</small><b>SSH in Termux: Connect and Use Keys</b></a><a href="termux-editors.html"><small>Guide</small><b>Nano, Vim and Micro: Editing Files in Termux</b></a></div></section>
+
+      <div class="prevnext"><a href="termux-nodejs-setup.html"><small>&larr; Previous</small><b>Node.js in Termux</b></a><a class="r" href="termux-editors.html"><small>Next &rarr;</small><b>Nano, Vim and Micro: Editing Files in Termux</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back Up and Restore Termux: Files and Packages | HackEr404</title>
+  <meta name="description" content="Back up Termux safely: archive your home folder with tar, save a package list, export proot-distro guests and restore everything after a reinstall.">
+  <meta name="keywords" content="termux backup, termux restore, termux tar backup, backup termux home, termux reinstall, termux package list, proot-distro backup">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/termux/termux-backup-restore.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Back Up and Restore Termux: Files and Packages | HackEr404">
+  <meta property="og:description" content="Back up Termux safely: archive your home folder with tar, save a package list, export proot-distro guests and restore everything after a reinstall.">
+  <meta property="og:url" content="https://techacks404.github.io/404/termux/termux-backup-restore.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/tx/termux-backup-restore.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Back Up and Restore Termux: Files and Packages | HackEr404">
+  <meta name="twitter:description" content="Back up Termux safely: archive your home folder with tar, save a package list, export proot-distro guests and restore everything after a reinstall.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/tx/termux-backup-restore.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Back Up and Restore Termux", "description": "Back up Termux safely: archive your home folder with tar, save a package list, export proot-distro guests and restore everything after a reinstall.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/termux/termux-backup-restore.html", "image": "https://techacks404.github.io/404/images/tx/termux-backup-restore.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Termux", "item": "https://techacks404.github.io/404/termux/termuxtricks1.html"}, {"@type": "ListItem", "position": 3, "name": "Back Up and Restore Termux", "item": "https://techacks404.github.io/404/termux/termux-backup-restore.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where should I store Termux backups?", "acceptedAnswer": {"@type": "Answer", "text": "Copy them to shared storage first, then to a computer or private encrypted storage. Files only inside Termux are lost if the app is uninstalled."}}, {"@type": "Question", "name": "Can I restore a backup on a different phone?", "acceptedAnswer": {"@type": "Answer", "text": "Often partly. Files and package lists transfer well, but a full usr backup requires the same CPU architecture and Termux source."}}, {"@type": "Question", "name": "Do I need to back up packages?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a list of names is enough, since packages can be downloaded again. Back up your own files and configuration instead."}}, {"@type": "Question", "name": "Does Git replace backups?", "acceptedAnswer": {"@type": "Answer", "text": "It protects code you push to a remote repository, but not untracked files, configuration or SSH keys, so combine both."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../termux/termuxtricks1.html">Termux</a> &rsaquo; <span>Back Up and Restore Termux</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="termuxtricks1.html">&#127968; Termux Course Home</a></li></ul><h4>Getting Started</h4><ul><li><a href="termux-install-fdroid.html">Install Termux the Right Way (F-Droid)</a></li><li><a href="termux-first-setup.html">Termux First Setup: Update and Mirrors</a></li><li><a href="termux-basic-commands.html">Termux Basic Commands for Beginners</a></li><li><a href="termux-storage-access.html">Termux Storage Access and File Management</a></li></ul><h4>Packages and Languages</h4><ul><li><a href="termux-pkg-package-manager.html">pkg and apt: Install and Manage Packages</a></li><li><a href="termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a></li><li><a href="termux-nodejs-setup.html">Node.js in Termux</a></li><li><a href="termux-git-github.html">Git and GitHub from Termux</a></li><li><a href="termux-editors.html">Nano, Vim and Micro: Editing Files in Termux</a></li></ul><h4>Remote and Multitasking</h4><ul><li><a href="termux-ssh-setup.html">SSH in Termux: Connect and Use Keys</a></li><li><a href="termux-tmux-multitasking.html">tmux and Multitasking in Termux</a></li><li><a href="termux-proot-distro.html">Run Debian or Ubuntu in Termux with proot-distro</a></li></ul><h4>Customize and Automate</h4><ul><li><a href="termux-customization.html">Customize Termux: Prompt, Colors, Fonts, Extra Keys</a></li><li><a href="termux-shell-scripting.html">Shell Scripts and Aliases in Termux</a></li><li><a href="termux-api.html">Termux:API: Battery, Notifications, Clipboard and More</a></li><li><a href="termux-web-server.html">Host a Local Web Server from Termux</a></li></ul><h4>Tips and Maintenance</h4><ul><li><a href="hidden-termux-tricks.html">Hidden Termux Tricks and Shortcuts</a></li><li><a href="termux-backup-restore.html" class="on">Back Up and Restore Termux</a></li><li><a href="termux-troubleshooting.html">Termux Troubleshooting: Common Errors Fixed</a></li><li><a href="termux-security-privacy.html">Termux Safety: Permissions, Privacy and Legal Use</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="termux-backup-restore">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">8 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Back Up and Restore Termux</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Reinstalling Android, changing phones or fixing a broken installation can wipe everything inside Termux. A few minutes spent on backups saves hours later. This guide shows three levels: copy your own files, save a package list, and make a full archive that you can restore.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Decide what to back up and where to store it</li><li>Create a dated tar archive of the home folder</li><li>Save and replay a list of installed packages</li><li>Make a full Termux backup and restore it</li><li>Back up proot-distro guests and verify the result</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#what">What lives where</a></li><li><a href="#light">Level 1: back up your own files</a></li><li><a href="#pkgs">Level 2: save the package list</a></li><li><a href="#full">Level 3: full backup and restore</a></li><li><a href="#proot">Backing up proot-distro guests</a></li><li><a href="#auto">Automate and verify</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/tx/termux-backup-restore.png" alt="Back Up and Restore Termux" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="what">
+<h2>What lives where</h2>
+<p>Termux stores everything in the app's private data folder, <code>/data/data/com.termux/files</code>. It has two main parts. The <strong>home</strong> folder (<code>~</code> or <code>$HOME</code>) holds your files, configuration and scripts. The <strong>usr</strong> folder (<code>$PREFIX</code>) holds installed programs and system files. Uninstalling the app deletes both, and the folder is not reachable from other apps, so a backup must be copied to shared storage or to another machine.</p><p>The cleanest approach is to separate what is irreplaceable from what can be reinstalled. Your projects, notes, SSH keys and dotfiles are irreplaceable. Packages can simply be downloaded again, so a list of their names is usually enough. Think about this before you start, and also read about <a href='termux-storage-access.html'>storage access</a> because you need it to write backups to the phone's shared folders.</p>
+</section>
+      <section class="art-sec prose" id="light">
+<h2>Level 1: back up your own files</h2>
+<p>Grant storage access once, then archive the folders you care about. The tar command bundles and compresses them. The date in the file name stops one backup from overwriting another.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-setup-storage
+mkdir -p ~/storage/shared/termux-backups
+tar -czf ~/storage/shared/termux-backups/home-$(date +%F).tar.gz -C ~ projects notes .bashrc .termux .ssh</code></pre></div><p>Check what is inside the archive without extracting it, to be sure the backup is usable:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>tar -tzf ~/storage/shared/termux-backups/home-$(date +%F).tar.gz | head</code></pre></div><div class="callout warn"><strong>Careful</strong><p>Your <code>.ssh</code> folder holds private keys. A backup that includes it must be stored somewhere private, ideally encrypted, and not on a shared drive or in public cloud folders. See <a href='termux-security-privacy.html'>Termux Safety</a> and <a href='termux-ssh-setup.html'>SSH in Termux</a>.</p></div>
+</section>
+      <section class="art-sec prose" id="pkgs">
+<h2>Level 2: save the package list</h2>
+<p>To restore your tool set on a clean install, save the names of the packages you added. Termux builds on apt, so the following works with the standard commands described in <a href='termux-pkg-package-manager.html'>pkg and apt</a>.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg list-installed 2&gt;/dev/null | cut -d/ -f1 | grep -v &#x27;^Listing&#x27; &gt; ~/storage/shared/termux-backups/packages.txt</code></pre></div><p>Later, on a fresh Termux, update first and then reinstall from the list. This will also include base packages already present; that is harmless.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>pkg update
+xargs -a ~/storage/shared/termux-backups/packages.txt pkg install -y</code></pre></div><p>Language-level packages need their own lists. For Python run <code>pip freeze &gt; requirements.txt</code> inside your project (see <a href='termux-python-setup.html'>Python in Termux</a>), and for Node rely on the <code>package.json</code> file in the project (see <a href='termux-nodejs-setup.html'>Node.js in Termux</a>). Keep these files inside Git repositories, as explained in <a href='termux-git-github.html'>Git and GitHub from Termux</a>, and your code is already backed up when you push it.</p>
+</section>
+      <section class="art-sec prose" id="full">
+<h2>Level 3: full backup and restore</h2>
+<p>A full archive of the home and usr folders lets you restore the entire environment. The Termux wiki documents this approach; the commands below follow it, but check the current wiki page before you use them because details may change. Run the backup from within Termux.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-setup-storage
+tar -zcf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr</code></pre></div><p>To restore after a reinstall of the same kind of Termux app, copy the archive back to the phone and extract it over the new, empty installation:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>termux-setup-storage
+tar -zxf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions</code></pre></div><p>Then close and reopen Termux. Keep the following in mind. Restore onto the same CPU architecture; an archive from a different type of device may contain programs that cannot run there. Install Termux from the same source as before, since packages and add-ons are signed per source. And be careful: the restore command overwrites files in the target folders, so do it on a fresh install, not on a system you want to keep. Newer backups should be tested on a spare setup if you can.</p><div class="callout note"><strong>Note</strong><p>Backups that include <code>usr</code> are large and tied to the Termux version. For moving to a new phone, Levels 1 and 2 are often cleaner: reinstall Termux, restore your files and replay the package list.</p></div>
+</section>
+      <section class="art-sec prose" id="proot">
+<h2>Backing up proot-distro guests</h2>
+<p>Linux guests installed with proot-distro (see <a href='termux-proot-distro.html'>Debian or Ubuntu with proot-distro</a>) are inside <code>usr</code>, so a full backup would include them, but you can also export one on its own.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>proot-distro backup debian --output ~/storage/shared/termux-backups/debian.tar.gz
+proot-distro restore ~/storage/shared/termux-backups/debian.tar.gz</code></pre></div><p>Run <code>proot-distro help</code> to confirm the exact options available in your version. Guests can be several gigabytes, so exclude them from frequent backups and keep your code outside them.</p>
+</section>
+      <section class="art-sec prose" id="auto">
+<h2>Automate and verify</h2>
+<p>A backup you never test is only a hope. Once a month, extract an archive into a temporary folder and open a few files. A short script makes routine backups painless; see <a href='termux-shell-scripting.html'>Shell Scripts and Aliases</a> for the building blocks.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+dest=&quot;$HOME/storage/shared/termux-backups&quot;
+mkdir -p &quot;$dest&quot;
+tar -czf &quot;$dest/home-$(date +%F).tar.gz&quot; -C &quot;$HOME&quot; projects notes .bashrc .termux
+ls -1t &quot;$dest&quot;/home-*.tar.gz | tail -n +8 | xargs -r rm --
+echo &quot;Backup done&quot;</code></pre></div><p>The last line before the echo deletes all but the seven newest archives; test it on harmless files first. Finally, copy the folder off the phone: to a computer, an encrypted drive or a private cloud. Shared storage on the phone does not survive a factory reset. Add a notification at the end with <a href='termux-api.html'>Termux:API</a> if you want a reminder that it completed.</p><h3>Practice tasks</h3><ul><li>Create a dated archive of your <code>projects</code> folder and list its contents.</li><li>Save a package list and write down how you would reinstall from it.</li><li>Write a backup script that keeps only the last seven archives.</li><li>Copy the latest archive to a computer.</li><li>Test a restore into a temporary folder, not over your real files.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Where should I store Termux backups?</summary><p>Copy them to shared storage first, then to a computer or private encrypted storage. Files only inside Termux are lost if the app is uninstalled.</p></details><details class="faq"><summary>Can I restore a backup on a different phone?</summary><p>Often partly. Files and package lists transfer well, but a full usr backup requires the same CPU architecture and Termux source.</p></details><details class="faq"><summary>Do I need to back up packages?</summary><p>Usually a list of names is enough, since packages can be downloaded again. Back up your own files and configuration instead.</p></details><details class="faq"><summary>Does Git replace backups?</summary><p>It protects code you push to a remote repository, but not untracked files, configuration or SSH keys, so combine both.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="termux-storage-access.html"><small>Guide</small><b>Termux Storage Access and File Management</b></a><a href="termux-proot-distro.html"><small>Guide</small><b>Run Debian or Ubuntu in Termux with proot-distro</b></a><a href="termux-git-github.html"><small>Guide</small><b>Git and GitHub from Termux</b></a><a href="termux-security-privacy.html"><small>Guide</small><b>Termux Safety: Permissions, Privacy and Legal Use</b></a></div></section>
+
+      <div class="prevnext"><a href="hidden-termux-tricks.html"><small>&larr; Previous</small><b>Hidden Termux Tricks and Shortcuts</b></a><a class="r" href="termux-troubleshooting.html"><small>Next &rarr;</small><b>Termux Troubleshooting: Common Errors Fixed</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>
