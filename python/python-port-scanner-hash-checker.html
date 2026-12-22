@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Port Scanner and File Hash Checker | HackEr404</title>
+  <meta name="description" content="Build a threaded TCP port scanner with banner grabbing and a SHA-256 file hash checker with integrity monitoring in Python. Copy-paste code with real output.">
+  <meta name="keywords" content="python port scanner, python socket scanner, python hash checker, sha256 python, file integrity monitor python, python security scripts">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python Port Scanner and File Hash Checker | HackEr404">
+  <meta property="og:description" content="Build a threaded TCP port scanner with banner grabbing and a SHA-256 file hash checker with integrity monitoring in Python. Copy-paste code with real output.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python Port Scanner and File Hash Checker", "description": "Build a threaded TCP port scanner with banner grabbing and a SHA-256 file hash checker with integrity monitoring in Python. Copy-paste code with real output.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html"}, {"@type": "ListItem", "position": 3, "name": "Python Port Scanner and File Hash Checker", "item": "https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it legal to write a port scanner?", "acceptedAnswer": {"@type": "Answer", "text": "Writing one is fine, and security courses teach it. Scanning systems you do not own or have permission to test can break the law. Stick to localhost, your own devices and authorised labs."}}, {"@type": "Question", "name": "Why build this when Nmap exists?", "acceptedAnswer": {"@type": "Answer", "text": "For real work, use Nmap. Building a small scanner teaches you what the tools do under the hood: handshakes, timeouts, banners and why results can be misleading."}}, {"@type": "Question", "name": "Does the scanner work in Termux without root?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A connect scan uses ordinary sockets, so it needs no special permission. That is also why it is limited compared with raw-packet scans."}}, {"@type": "Question", "name": "Why SHA-256 instead of MD5?", "acceptedAnswer": {"@type": "Answer", "text": "MD5 and SHA-1 have known collision attacks, so a determined attacker can craft different files with the same hash. SHA-256 has no practical attack and is the standard choice for verifying downloads."}}, {"@type": "Question", "name": "Can this find vulnerabilities?", "acceptedAnswer": {"@type": "Answer", "text": "No. It finds open ports and the banners they show. Finding vulnerabilities means identifying versions and testing them, which is a separate step."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-port-scanner-hash-checker.html">Python for Security</a> &rsaquo; <span>Python Port Scanner and File Hash Checker</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li class="on"><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-port-scanner-hash-checker">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">16 min read &middot; Updated 23 Dec 2026</span>
+        <h1>Python Port Scanner and File Hash Checker</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 23 Dec 2026 &middot; <strong>Code tested on Python 3.12</strong></p>
+        <p class="lead">Most Python tutorials stop at printing hello. This one builds two small security tools you can actually use: a port scanner that shows what a machine exposes, and a hash checker that tells you whether a file is really the one you think it is. Plain Python 3, no installs, works in Termux and on Kali.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>How a TCP connect scan works and what each failure means</li><li>Write a threaded port scanner with banner grabbing and JSON output</li><li>Hash large files safely and verify downloads</li><li>Build a small file integrity monitor</li><li>Know the limits of both tools</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#rules">Ground rules before you scan anything</a></li><li><a href="#how">What a connect scan really does</a></li><li><a href="#scanner">The scanner: portscan.py</a></li><li><a href="#run">Run it against your own machine</a></li><li><a href="#limits">Where this scanner falls short</a></li><li><a href="#hash">The hash checker: hashcheck.py</a></li><li><a href="#use">Using it: verify a download</a></li><li><a href="#monitor">Using it: a tiny file integrity monitor</a></li><li><a href="#layout">Keeping your scripts organised</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="rules">
+<h2>Ground rules before you scan anything</h2>
+<div class="callout warn"><strong>Only scan what you are allowed to scan</strong><p>Scanning a machine you do not own, or do not have written permission to test, can be illegal in many countries, and even a simple scan shows up in the target's logs. Practise on <code>127.0.0.1</code>, your own phone, your home network, or labs built to be attacked. Read <a href="../bug-bounty/bb-legal-scope-ethics.html">legal scope and ethics</a> first if you plan to test real targets.</p></div><p>Everything here uses only Python's standard library, so there is nothing to <code>pip install</code>. If Python is not set up yet, start with <a href="../termux/termux-python-setup.html">Python in Termux</a>. Every output block below was copied from a real run of the script above it, on a loopback test setup.</p>
+</section>
+      <section class="art-sec prose" id="how">
+<h2>What a connect scan really does</h2>
+<p>Every TCP connection begins with a three-step handshake: you send SYN, the server answers SYN-ACK, you send ACK. When Python calls <code>socket.create_connection()</code>, the operating system does that handshake for you. If it completes, the port is open. That is all a <strong>connect scan</strong> is: try to connect, and write down what happened. It is the same idea as <code>nmap -sT</code>.</p><p>The interesting part is how a connection can fail, because the failure tells you something:</p><table><thead><tr><th>What happens</th><th>Python sees</th><th>Usually means</th></tr></thead><tbody><tr><td>Server replies with a reset</td><td><code>ConnectionRefusedError</code></td><td>Port is closed, nothing is listening</td></tr><tr><td>No reply before the timeout</td><td><code>TimeoutError</code> (socket.timeout)</td><td>A firewall is silently dropping packets, or the host is down</td></tr><tr><td>Handshake completes</td><td>a connected socket</td><td>Port is open</td></tr></tbody></table><p>My scanner treats every failure as "not open" to stay short. Nmap separates closed from filtered, and that difference matters when you are mapping a firewall. The big advantage of a connect scan is that it needs no root, which is why it runs on a normal, non-rooted phone. The cost is that it completes the full handshake, so the target application sees and may log every probe.</p>
+</section>
+      <section class="art-sec prose" id="scanner">
+<h2>The scanner: portscan.py</h2>
+<p>Save this as <code>portscan.py</code>. It takes a host and a port list, checks ports in parallel, grabs a banner where it can, and can save the result as JSON.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;portscan.py - a small TCP connect scanner with banner grabbing.
+Scan only hosts you own or have written permission to test.&quot;&quot;&quot;
+import argparse
+import json
+import socket
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+COMMON = {21: &quot;ftp&quot;, 22: &quot;ssh&quot;, 23: &quot;telnet&quot;, 25: &quot;smtp&quot;, 53: &quot;dns&quot;, 80: &quot;http&quot;,
+          110: &quot;pop3&quot;, 143: &quot;imap&quot;, 443: &quot;https&quot;, 445: &quot;smb&quot;, 3306: &quot;mysql&quot;,
+          3389: &quot;rdp&quot;, 5432: &quot;postgres&quot;, 6379: &quot;redis&quot;, 8000: &quot;http-alt&quot;,
+          8080: &quot;http-alt&quot;, 8443: &quot;https-alt&quot;}
+HTTP_PORTS = {80, 8000, 8080}
+
+
+def parse_ports(text):
+    &quot;&quot;&quot;Turn &#x27;22,80,8000-8010&#x27; into a sorted list of ints.&quot;&quot;&quot;
+    ports = set()
+    for part in text.split(&quot;,&quot;):
+        part = part.strip()
+        if not part:
+            continue
+        if &quot;-&quot; in part:
+            low, high = part.split(&quot;-&quot;, 1)
+            ports.update(range(int(low), int(high) + 1))
+        else:
+            ports.add(int(part))
+    for p in ports:
+        if not 1 &lt;= p &lt;= 65535:
+            raise ValueError(f&quot;port out of range: {p}&quot;)
+    return sorted(ports)
+
+
+def grab_banner(sock, port):
+    &quot;&quot;&quot;Read the first line a service sends. HTTP needs a request first.&quot;&quot;&quot;
+    try:
+        if port in HTTP_PORTS:
+            sock.sendall(b&quot;HEAD / HTTP/1.0\r\n\r\n&quot;)
+        data = sock.recv(256).decode(errors=&quot;replace&quot;).strip()
+        return data.splitlines()[0][:80] if data else &quot;&quot;
+    except OSError:
+        return &quot;&quot;
+
+
+def check(ip, port, timeout):
+    &quot;&quot;&quot;Return a dict if the port accepts a connection, else None.&quot;&quot;&quot;
+    try:
+        with socket.create_connection((ip, port), timeout=timeout) as s:
+            s.settimeout(timeout)
+            return {&quot;port&quot;: port,
+                    &quot;service&quot;: COMMON.get(port, &quot;unknown&quot;),
+                    &quot;banner&quot;: grab_banner(s, port)}
+    except OSError:  # refused, timed out, unreachable
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=&quot;Simple TCP port scanner&quot;)
+    ap.add_argument(&quot;host&quot;)
+    ap.add_argument(&quot;-p&quot;, &quot;--ports&quot;, default=&quot;1-1024&quot;, help=&quot;e.g. 22,80,8000-8010&quot;)
+    ap.add_argument(&quot;-t&quot;, &quot;--timeout&quot;, type=float, default=0.5)
+    ap.add_argument(&quot;-w&quot;, &quot;--workers&quot;, type=int, default=100)
+    ap.add_argument(&quot;-o&quot;, &quot;--output&quot;, help=&quot;save results as JSON&quot;)
+    args = ap.parse_args()
+
+    try:
+        ports = parse_ports(args.ports)
+    except ValueError as e:
+        sys.exit(f&quot;bad --ports value: {e}&quot;)
+    try:
+        ip = socket.gethostbyname(args.host)
+    except socket.gaierror:
+        sys.exit(f&quot;cannot resolve {args.host}&quot;)
+
+    print(f&quot;Scanning {args.host} ({ip}): {len(ports)} ports, {args.workers} workers&quot;)
+    start = time.time()
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        found = [r for r in pool.map(lambda p: check(ip, p, args.timeout), ports) if r]
+
+    print(f&quot;{&#x27;PORT&#x27;:&lt;8}{&#x27;SERVICE&#x27;:&lt;12}BANNER&quot;)
+    for r in found:
+        print(f&quot;{r[&#x27;port&#x27;]:&lt;8}{r[&#x27;service&#x27;]:&lt;12}{r[&#x27;banner&#x27;]}&quot;)
+    print(f&quot;\n{len(found)} open, finished in {time.time() - start:.1f}s&quot;)
+
+    if args.output:
+        with open(args.output, &quot;w&quot;) as f:
+            json.dump({&quot;host&quot;: args.host, &quot;ip&quot;: ip, &quot;open&quot;: found}, f, indent=2)
+        print(f&quot;saved {args.output}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div><h3>How it works, piece by piece</h3><ul><li><strong>parse_ports</strong> turns <code>22,80,8000-8010</code> into a sorted list and rejects anything outside 1 to 65535 before a single packet is sent.</li><li><strong>check</strong> opens a connection with a short timeout. The <code>with</code> block closes the socket for you. One <code>except OSError</code> is enough because refused connections, timeouts and unreachable networks are all subclasses of it.</li><li><strong>grab_banner</strong> reads the first line a service sends. SSH, FTP and SMTP talk first, so just listening works. A web server waits for you, so for HTTP ports it sends a minimal <code>HEAD</code> request. The <em>service</em> column is only a guess from the port number, while the <em>banner</em> is the evidence. Plenty of servers run on non-standard ports, so trust the banner.</li><li><strong>ThreadPoolExecutor</strong> does the parallel part. Scanning spends nearly all its time waiting for the network, not computing, so threads are the right tool. <code>pool.map</code> also keeps the results in port order.</li></ul>
+</section>
+      <section class="art-sec prose" id="run">
+<h2>Run it against your own machine</h2>
+<p>Open two Termux sessions (swipe from the left edge, tap New session). In the first, start a throwaway web server:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python -m http.server 8000</code></pre></div><p>In the second, scan localhost, including the port range that holds it:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python portscan.py 127.0.0.1 -p 1-1024,8000-8010</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Scanning 127.0.0.1 (127.0.0.1): 1035 ports, 100 workers
+PORT    SERVICE     BANNER
+8000    http-alt    HTTP/1.0 200 OK
+
+1 open, finished in 0.0s</code></pre></div><p>Only port 8000 answered, and the banner shows what Python's built-in server says. To see an SSH-style banner without installing a real SSH server, here is a tiny fake service that listens on 2222 and greets whoever connects:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import socket
+s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind((&quot;127.0.0.1&quot;, 2222)); s.listen()
+while True:
+    c, _ = s.accept(); c.sendall(b&quot;SSH-2.0-OpenSSH_9.6\r\n&quot;); c.close()</code></pre></div><p>Run it in another session with <code>python fake_ssh.py</code>, then scan both ports and save the result:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python portscan.py 127.0.0.1 -p 2222,8000 -o scan.json</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Scanning 127.0.0.1 (127.0.0.1): 2 ports, 100 workers
+PORT    SERVICE     BANNER
+2222    unknown     SSH-2.0-OpenSSH_9.6
+8000    http-alt    HTTP/1.0 200 OK
+
+2 open, finished in 0.0s
+saved scan.json</code></pre></div><p>The JSON file is the useful part for automation. Scan the same machine weekly and compare two files, and you have a cheap way to notice that something new started listening. Bad input fails cleanly, which is what you want from a script other scripts will call:</p><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>bad --ports value: port out of range: 70000</code></pre></div>
+</section>
+      <section class="art-sec prose" id="limits">
+<h2>Where this scanner falls short</h2>
+<ul><li><strong>Timeout.</strong> The default 0.5 seconds is fine on localhost or a home LAN. Over mobile data or a VPN, raise it to 1 or 2 with <code>-t</code>, or you will miss ports that are open but slow.</li><li><strong>Workers.</strong> Each connection uses a file descriptor, and phones often allow fewer per process than a PC. Check with <code>ulimit -n</code> and keep <code>-w</code> well under it. More threads does not mean faster once the network is the bottleneck.</li><li><strong>Fragile devices.</strong> Cheap routers, printers and IoT gadgets can misbehave when hit with hundreds of connections at once. Another reason to scan only what you own.</li><li><strong>TCP only.</strong> DNS, SNMP and many games use UDP, which needs a different technique.</li><li><strong>No vulnerability knowledge.</strong> This tells you what is open, not what is wrong with it. For OS detection, SYN scans and scripts, use real <a href="../tools/nmap-tutorial-1.html">Nmap</a>.</li></ul><p>Good next steps to build yourself: read targets from a file, add a <code>--top 100</code> option with the most common ports, or write the diff script that compares two <code>scan.json</code> files and prints what changed.</p>
+</section>
+      <section class="art-sec prose" id="hash">
+<h2>The hash checker: hashcheck.py</h2>
+<p>A hash function turns a file of any size into a short fixed fingerprint. Change a single byte and the fingerprint changes completely. That is why download pages publish a SHA-256 next to the file: after downloading, you hash it yourself and compare. A match means the bytes are identical to what the publisher hashed. A mismatch means corruption or tampering.</p><table><thead><tr><th>Algorithm</th><th>Use it for</th></tr></thead><tbody><tr><td>MD5</td><td>Spotting accidental corruption only. Collisions can be crafted, so never trust it against an attacker.</td></tr><tr><td>SHA-1</td><td>Same story. A practical collision was shown in 2017.</td></tr><tr><td>SHA-256</td><td>The sensible default for verifying downloads and integrity checks.</td></tr><tr><td>SHA-512</td><td>Also fine. Longer output, same purpose.</td></tr></tbody></table><p>This script does three jobs: hash one file (optionally against an expected value), snapshot a folder, and verify a folder against an earlier snapshot.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;hashcheck.py - hash a file, verify a download, or watch a folder for changes.&quot;&quot;&quot;
+import argparse
+import hashlib
+import hmac
+import json
+import sys
+from pathlib import Path
+
+CHUNK = 1024 * 1024  # read 1 MB at a time so big files do not fill RAM
+
+
+def file_hash(path, algo=&quot;sha256&quot;):
+    h = hashlib.new(algo)
+    with open(path, &quot;rb&quot;) as f:
+        while chunk := f.read(CHUNK):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def cmd_file(args):
+    digest = file_hash(args.path, args.algo)
+    print(f&quot;{args.algo}  {digest}  {args.path}&quot;)
+    if args.expect:
+        want = args.expect.strip().lower()
+        if hmac.compare_digest(digest, want):
+            print(&quot;MATCH: the file is exactly what the publisher hashed&quot;)
+        else:
+            print(&quot;MISMATCH: do not trust this file&quot;)
+            sys.exit(1)
+
+
+def scan_folder(folder):
+    root = Path(folder)
+    return {str(p.relative_to(root)): file_hash(p)
+            for p in sorted(root.rglob(&quot;*&quot;)) if p.is_file()}
+
+
+def cmd_snapshot(args):
+    data = scan_folder(args.folder)
+    Path(args.output).write_text(json.dumps(data, indent=2))
+    print(f&quot;saved {len(data)} hashes to {args.output}&quot;)
+
+
+def cmd_verify(args):
+    old = json.loads(Path(args.manifest).read_text())
+    new = scan_folder(args.folder)
+    changed = [p for p in old if p in new and old[p] != new[p]]
+    missing = [p for p in old if p not in new]
+    added = [p for p in new if p not in old]
+    for label, items in ((&quot;CHANGED&quot;, changed), (&quot;MISSING&quot;, missing), (&quot;NEW&quot;, added)):
+        for p in items:
+            print(f&quot;{label:&lt;8}{p}&quot;)
+    if not (changed or missing or added):
+        print(f&quot;OK: all {len(old)} files match the snapshot&quot;)
+        return
+    print(f&quot;\n{len(changed)} changed, {len(missing)} missing, {len(added)} new&quot;)
+    sys.exit(1)  # non-zero exit lets cron or a script react
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest=&quot;cmd&quot;, required=True)
+
+    f = sub.add_parser(&quot;file&quot;, help=&quot;hash one file, optionally compare&quot;)
+    f.add_argument(&quot;path&quot;)
+    f.add_argument(&quot;--algo&quot;, default=&quot;sha256&quot;, choices=[&quot;sha256&quot;, &quot;sha512&quot;, &quot;sha1&quot;, &quot;md5&quot;])
+    f.add_argument(&quot;--expect&quot;, help=&quot;hash published by the vendor&quot;)
+    f.set_defaults(func=cmd_file)
+
+    s = sub.add_parser(&quot;snapshot&quot;, help=&quot;record hashes of a folder&quot;)
+    s.add_argument(&quot;folder&quot;)
+    s.add_argument(&quot;-o&quot;, &quot;--output&quot;, default=&quot;manifest.json&quot;)
+    s.set_defaults(func=cmd_snapshot)
+
+    v = sub.add_parser(&quot;verify&quot;, help=&quot;compare a folder to a snapshot&quot;)
+    v.add_argument(&quot;folder&quot;)
+    v.add_argument(&quot;manifest&quot;)
+    v.set_defaults(func=cmd_verify)
+
+    args = ap.parse_args()
+    args.func(args)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div><h3>Details worth understanding</h3><ul><li><strong>Chunked reading.</strong> <code>while chunk := f.read(CHUNK)</code> reads 1 MB at a time, so hashing a 4 GB ISO does not need 4 GB of memory. The <code>:=</code> operator needs Python 3.8 or newer.</li><li><strong>hmac.compare_digest.</strong> It compares in constant time. For a public checksum that is not strictly needed, but it is the correct habit whenever you compare secrets such as tokens, so I use it everywhere.</li><li><strong>strip().lower().</strong> People paste hashes with trailing spaces and capital letters. Normalise first, or you get false mismatches that waste your time.</li><li><strong>Exit codes.</strong> The script exits with 1 on a mismatch. That lets other scripts react, for example <code>python hashcheck.py file x.iso --expect "$H" &amp;&amp; echo safe</code>.</li></ul>
+</section>
+      <section class="art-sec prose" id="use">
+<h2>Using it: verify a download</h2>
+<p>Create a small test file and hash it:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir demo
+echo &quot;hello&quot; &gt; demo/a.txt
+echo &quot;config=1&quot; &gt; demo/b.conf
+python hashcheck.py file demo/a.txt</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>sha256  5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  demo/a.txt</code></pre></div><p>Now compare against a value the publisher gave you. The first uses the right hash, the second a wrong one:</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python hashcheck.py file demo/a.txt --expect 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>sha256  5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  demo/a.txt
+MATCH: the file is exactly what the publisher hashed</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python hashcheck.py file demo/a.txt --expect 0000</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>sha256  5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  demo/a.txt
+MISMATCH: do not trust this file</code></pre></div>
+</section>
+      <section class="art-sec prose" id="monitor">
+<h2>Using it: a tiny file integrity monitor</h2>
+<p>Tools like Tripwire and AIDE work on one idea: record a hash of every important file now, and check later whether any changed. You can do a small version in two commands.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python hashcheck.py snapshot demo -o manifest.json</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>saved 2 hashes to manifest.json</code></pre></div><p>Now simulate trouble: edit one file, delete another and drop in a new one, then verify.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>echo &quot;tampered=1&quot; &gt;&gt; demo/b.conf
+rm demo/a.txt
+echo &quot;x&quot; &gt; demo/new.sh
+python hashcheck.py verify demo manifest.json</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>CHANGED b.conf
+MISSING a.txt
+NEW     new.sh
+
+1 changed, 1 missing, 1 new</code></pre></div><div class="callout note"><strong>A hash proves a match, not trust</strong><p>If an attacker controls the download page, they also control the hash printed on it. For real assurance, get the hash from a different channel, or better, verify a cryptographic signature (GPG or minisign). The same goes for your <code>manifest.json</code>: if an attacker can edit the folder, they can edit the manifest too, so keep it on another device, in a Git repo, or read-only.</p></div>
+</section>
+      <section class="art-sec prose" id="layout">
+<h2>Keeping your scripts organised</h2>
+<p>A simple layout is enough: one folder for the tools and one for output.</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>~/sec/
+  portscan.py
+  hashcheck.py
+  reports/        scan results and manifests go here</code></pre></div><p>Add <code>#!/usr/bin/env python3</code> at the top (already in the scripts above) and run <code>chmod +x portscan.py</code>, then you can call <code>./portscan.py 127.0.0.1</code> directly. One caution if you keep this on GitHub: your repo is public, so do not commit scan results of other people's systems or anything with real hostnames in it. Add <code>reports/</code> to a <code>.gitignore</code> file.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Add a <code>--targets file.txt</code> option that scans every host listed in a file, one per line.</li><li>Add a <code>--top 100</code> option backed by a list of the most common ports.</li><li>Write <code>diffscan.py</code>, which takes two JSON results and prints newly opened and newly closed ports.</li><li>Make the scanner report closed and filtered ports as separate counts instead of lumping them together.</li><li>Download any Linux ISO or tool, find its published SHA-256, and verify it with the script.</li><li>Snapshot your project folder, change a file, and confirm <code>verify</code> catches it. Then try to explain why your manifest is not safe if the attacker is on the same machine.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is it legal to write a port scanner?</summary><p>Writing one is fine, and security courses teach it. Scanning systems you do not own or have permission to test can break the law. Stick to localhost, your own devices and authorised labs.</p></details><details class="faq"><summary>Why build this when Nmap exists?</summary><p>For real work, use Nmap. Building a small scanner teaches you what the tools do under the hood: handshakes, timeouts, banners and why results can be misleading.</p></details><details class="faq"><summary>Does the scanner work in Termux without root?</summary><p>Yes. A connect scan uses ordinary sockets, so it needs no special permission. That is also why it is limited compared with raw-packet scans.</p></details><details class="faq"><summary>Why SHA-256 instead of MD5?</summary><p>MD5 and SHA-1 have known collision attacks, so a determined attacker can craft different files with the same hash. SHA-256 has no practical attack and is the standard choice for verifying downloads.</p></details><details class="faq"><summary>Can this find vulnerabilities?</summary><p>No. It finds open ports and the banners they show. Finding vulnerabilities means identifying versions and testing them, which is a separate step.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="python-log-parser-api-wrapper.html"><small>Guide</small><b>Python Log Parser and API Wrapper</b></a><a href="../termux/termux-python-setup.html"><small>Guide</small><b>Python in Termux: Setup, pip and Virtualenv</b></a><a href="../tools/nmap-tutorial-1.html"><small>Guide</small><b>Nmap Tutorial</b></a><a href="../bug-bounty/bb-legal-scope-ethics.html"><small>Guide</small><b>Legal Scope and Ethics</b></a></div></section>
+
+      <div class="prevnext"><a href="../termux/termux-python-setup.html"><small>&larr; Previous</small><b>Python in Termux: Setup, pip and Virtualenv</b></a><a class="r" href="python-log-parser-api-wrapper.html"><small>Next &rarr;</small><b>Python Log Parser and API Wrapper</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

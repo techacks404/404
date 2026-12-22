@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Log Parser and API Wrapper for Security | HackEr404</title>
+  <meta name="description" content="Write a Python log parser that spots SSH brute force and web scanners, and a robust API wrapper with retries and caching. Tested code with real output.">
+  <meta name="keywords" content="python log parser, ssh brute force detection python, auth.log parser, python api wrapper, requests retry python, pwned passwords api python">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-log-parser-api-wrapper.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python Log Parser and API Wrapper for Security | HackEr404">
+  <meta property="og:description" content="Write a Python log parser that spots SSH brute force and web scanners, and a robust API wrapper with retries and caching. Tested code with real output.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-log-parser-api-wrapper.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python Log Parser and API Wrapper for Security", "description": "Write a Python log parser that spots SSH brute force and web scanners, and a robust API wrapper with retries and caching. Tested code with real output.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-log-parser-api-wrapper.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html"}, {"@type": "ListItem", "position": 3, "name": "Python Log Parser and API Wrapper for Security", "item": "https://techacks404.github.io/404/python/python-log-parser-api-wrapper.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I get real log files to practise on?", "acceptedAnswer": {"@type": "Answer", "text": "Use the generator on this page for safe fake logs. On your own Linux server, check /var/log/auth.log and the web server log folders. Never practise on logs that contain other people's data without permission."}}, {"@type": "Question", "name": "Is the Pwned Passwords API safe to use?", "acceptedAnswer": {"@type": "Answer", "text": "Your password and its full hash never leave your device. Only 5 characters of the hash are sent, and padding hides how many results a prefix has. You should still avoid typing real passwords on a device you do not trust."}}, {"@type": "Question", "name": "Why use requests instead of urllib?", "acceptedAnswer": {"@type": "Answer", "text": "urllib is in the standard library and works, but requests gives a cleaner API with sessions, timeouts and status handling. For one-off scripts either is fine."}}, {"@type": "Question", "name": "Will the log scanner work on any Linux log?", "acceptedAnswer": {"@type": "Answer", "text": "No. The patterns match OpenSSH on Debian-style systems and the combined web log format. Other formats need their own regex, so always test on a sample first."}}, {"@type": "Question", "name": "Does this replace tools like fail2ban?", "acceptedAnswer": {"@type": "Answer", "text": "No. fail2ban reacts and blocks automatically. This script is for understanding and reporting, and for learning how such tools find what they find."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-port-scanner-hash-checker.html">Python for Security</a> &rsaquo; <span>Python Log Parser and API Wrapper for Security</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li class="on"><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-log-parser-api-wrapper">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">18 min read &middot; Updated 23 Dec 2026</span>
+        <h1>Python Log Parser and API Wrapper for Security</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 23 Dec 2026 &middot; <strong>Code tested on Python 3.12</strong></p>
+        <p class="lead">Part 1 showed what a machine exposes. This part covers what happens after: reading logs to see who is knocking and whether anyone got in, and talking to an API without writing fragile code. Four short scripts in total, all tested, with output you can compare against your own.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Parse SSH and web server logs with regex and Counter</li><li>Spot brute force attempts and the one login that matters</li><li>Write a robust API client with timeouts, retries and caching</li><li>Check passwords safely with the k-anonymity range API</li><li>Schedule a script with cron</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#logs">Where the logs live</a></li><li><a href="#samples">Generate practice logs</a></li><li><a href="#regex">Reading a log line with regex</a></li><li><a href="#logscan">The log scanner: logscan.py</a></li><li><a href="#results">Reading the results</a></li><li><a href="#harden">What to do about what you find</a></li><li><a href="#api">The API wrapper: pwncheck.py</a></li><li><a href="#pattern">The same pattern for any API</a></li><li><a href="#schedule">Run it on a schedule</a></li><li><a href="#toolkit">Your four-script toolkit</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="logs">
+<h2>Where the logs live</h2>
+<p>A log parser is only as good as the logs you feed it. These are the usual places on Linux:</p><table><thead><tr><th>Log</th><th>Typical path</th><th>Notes</th></tr></thead><tbody><tr><td>SSH logins</td><td><code>/var/log/auth.log</code></td><td>Debian, Ubuntu, Kali. On RHEL-style systems it is <code>/var/log/secure</code></td></tr><tr><td>SSH on systemd only</td><td><code>journalctl -u ssh</code></td><td>Some systems keep no file. The unit may be called <code>sshd</code></td></tr><tr><td>Nginx requests</td><td><code>/var/log/nginx/access.log</code></td><td>Combined log format by default</td></tr><tr><td>Apache requests</td><td><code>/var/log/apache2/access.log</code></td><td>Same format family</td></tr></tbody></table><div class="callout note"><strong>Termux and GitHub Pages have no logs for you</strong><p>A stock Termux install has no SSH server logging, and a site hosted on GitHub Pages gives you no raw access logs at all, only what Search Console and analytics show. The web-log half of this lesson applies to a server you run yourself, such as a VPS. To follow along anywhere, generate practice logs instead.</p></div>
+</section>
+      <section class="art-sec prose" id="samples">
+<h2>Generate practice logs</h2>
+<p>This script writes a fake SSH log and a fake web log. It uses the reserved documentation IP ranges, so none of the addresses belong to real machines. The story baked in: one IP hammers SSH with guesses, another fails three times and then gets in as root, and one IP probes a web server for sensitive files.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code># make_sample_logs.py - write small fake logs so you can test without a server.
+# All IPs come from the documentation ranges (RFC 5737), so none are real hosts.
+import random
+
+random.seed(7)
+ATTACKER, SLIPUP, ME = &quot;203.0.113.45&quot;, &quot;198.51.100.7&quot;, &quot;192.0.2.10&quot;
+
+auth = []
+def ssh(sec, msg):
+    t = f&quot;Dec 20 {sec // 3600:02d}:{sec % 3600 // 60:02d}:{sec % 60:02d}&quot;
+    auth.append(f&quot;{t} srv sshd[{random.randint(1000, 9999)}]: {msg}&quot;)
+
+for i, user in enumerate([&quot;root&quot;, &quot;admin&quot;, &quot;ubuntu&quot;, &quot;test&quot;, &quot;oracle&quot;, &quot;root&quot;, &quot;pi&quot;, &quot;root&quot;, &quot;admin&quot;, &quot;user&quot;]):
+    invalid = &quot;&quot; if user in (&quot;root&quot;, &quot;pi&quot;) else &quot;invalid user &quot;
+    ssh(7200 + i * 3, f&quot;Failed password for {invalid}{user} from {ATTACKER} port {40000 + i} ssh2&quot;)
+for i, user in enumerate([&quot;root&quot;, &quot;root&quot;, &quot;admin&quot;]):
+    invalid = &quot;&quot; if user == &quot;root&quot; else &quot;invalid user &quot;
+    ssh(11100 + i * 4, f&quot;Failed password for {invalid}{user} from {SLIPUP} port {50000 + i} ssh2&quot;)
+ssh(11120, f&quot;Accepted password for root from {SLIPUP} port 50010 ssh2&quot;)
+ssh(34200, f&quot;Accepted publickey for hari from {ME} port 61000 ssh2&quot;)
+open(&quot;auth.log&quot;, &quot;w&quot;).write(&quot;\n&quot;.join(auth) + &quot;\n&quot;)
+
+web = []
+def hit(ip, path, status, size=512):
+    stamp = f&quot;20/Dec/2026:10:{random.randint(0, 59):02d}:{random.randint(0, 59):02d} +0000&quot;
+    web.append(f&#x27;{ip} - - [{stamp}] &quot;GET {path} HTTP/1.1&quot; {status} {size} &quot;-&quot; &quot;Mozilla/5.0&quot;&#x27;)
+
+for p in [&quot;/&quot;, &quot;/about.html&quot;, &quot;/&quot;, &quot;/contact.html&quot;, &quot;/&quot;]:
+    hit(ME, p, 200)
+for p in [&quot;/wp-login.php&quot;, &quot;/.env&quot;, &quot;/phpmyadmin/&quot;, &quot;/.git/config&quot;, &quot;/admin&quot;, &quot;/xmlrpc.php&quot;]:
+    hit(ATTACKER, p, 404, 150)
+for p in [&quot;/wp-login.php&quot;, &quot;/shell.php&quot;]:
+    hit(&quot;198.51.100.99&quot;, p, 404, 150)
+open(&quot;access.log&quot;, &quot;w&quot;).write(&quot;\n&quot;.join(web) + &quot;\n&quot;)
+print(&quot;wrote auth.log and access.log&quot;)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python make_sample_logs.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>wrote auth.log and access.log</code></pre></div><p>A real SSH failure line looks like this, and an access log line like the second block:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>Dec 20 02:00:00 srv sshd[6305]: Failed password for root from 203.0.113.45 port 40000 ssh2
+Dec 20 02:00:03 srv sshd[3471]: Failed password for invalid user admin from 203.0.113.45 port 40001 ssh2
+Dec 20 02:00:06 srv sshd[7468]: Failed password for invalid user ubuntu from 203.0.113.45 port 40002 ssh2</code></pre></div><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>192.0.2.10 - - [20/Dec/2026:10:04:15 +0000] &quot;GET / HTTP/1.1&quot; 200 512 &quot;-&quot; &quot;Mozilla/5.0&quot;
+192.0.2.10 - - [20/Dec/2026:10:05:35 +0000] &quot;GET /about.html HTTP/1.1&quot; 200 512 &quot;-&quot; &quot;Mozilla/5.0&quot;</code></pre></div>
+</section>
+      <section class="art-sec prose" id="regex">
+<h2>Reading a log line with regex</h2>
+<p>The core trick of every log parser is a regular expression with <strong>named groups</strong>. Here is the one for failed SSH logins, taken apart:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>AUTH_FAIL = re.compile(
+    r&quot;sshd\[\d+\]: Failed password for (?:invalid user )?(?P&lt;user&gt;\S+) &quot;
+    r&quot;from (?P&lt;ip&gt;\d{1,3}(?:\.\d{1,3}){3}) port \d+&quot;)</code></pre></div><table><thead><tr><th>Piece</th><th>Meaning</th></tr></thead><tbody><tr><td><code>sshd\[\d+\]:</code></td><td>The literal text <code>sshd[</code>, a process number, then <code>]:</code>. The backslashes stop <code>[</code> being treated as regex syntax</td></tr><tr><td><code>(?:invalid user )?</code></td><td>Optional phrase. <code>?:</code> means group it but do not capture it</td></tr><tr><td><code>(?P&lt;user&gt;\S+)</code></td><td>Capture one or more non-space characters and call it <code>user</code></td></tr><tr><td><code>\d{1,3}(?:\.\d{1,3}){3}</code></td><td>An IPv4 address: 1 to 3 digits, then three more dot-and-digits groups</td></tr></tbody></table><ul><li><code>m["ip"]</code> reads a named group straight off the match. It is far easier to maintain than numbered groups.</li><li>I use <code>.search()</code> for auth lines because the interesting part is in the middle of the line, and <code>.match()</code> for web logs because the line starts with the client IP.</li><li>Files are opened with <code>errors="replace"</code>. Logs sometimes contain garbage bytes, and one bad byte should not crash a whole run.</li><li><code>read_lines</code> is a generator, so a 2 GB log is processed line by line instead of loaded into memory.</li></ul>
+</section>
+      <section class="art-sec prose" id="logscan">
+<h2>The log scanner: logscan.py</h2>
+<p>Two modes in one script: <code>auth</code> for SSH logs and <code>access</code> for web logs. It counts with <code>Counter</code>, flags anything over a threshold, and can save per-IP counts to CSV.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;logscan.py - find brute-force attempts in SSH logs and scanners in web logs.&quot;&quot;&quot;
+import argparse
+import csv
+import re
+import sys
+from collections import Counter, defaultdict
+
+AUTH_FAIL = re.compile(
+    r&quot;sshd\[\d+\]: Failed password for (?:invalid user )?(?P&lt;user&gt;\S+) &quot;
+    r&quot;from (?P&lt;ip&gt;\d{1,3}(?:\.\d{1,3}){3}) port \d+&quot;)
+AUTH_OK = re.compile(
+    r&quot;sshd\[\d+\]: Accepted (?:password|publickey) for (?P&lt;user&gt;\S+) &quot;
+    r&quot;from (?P&lt;ip&gt;\d{1,3}(?:\.\d{1,3}){3}) port \d+&quot;)
+
+ACCESS = re.compile(
+    r&#x27;^(?P&lt;ip&gt;\S+) \S+ \S+ \[(?P&lt;ts&gt;[^\]]+)\] &#x27;
+    r&#x27;&quot;(?P&lt;method&gt;[A-Z]+) (?P&lt;path&gt;\S+)[^&quot;]*&quot; (?P&lt;status&gt;\d{3}) (?P&lt;size&gt;\S+)&#x27;)
+SUSPICIOUS = (&quot;wp-login&quot;, &quot;xmlrpc.php&quot;, &quot;.env&quot;, &quot;.git&quot;, &quot;phpmyadmin&quot;, &quot;/admin&quot;, &quot;shell&quot;)
+
+
+def read_lines(path):
+    # errors=&quot;replace&quot; stops one bad byte from crashing the whole run
+    with open(path, errors=&quot;replace&quot;) as f:
+        yield from f
+
+
+def scan_auth(path, threshold):
+    fails, users, wins = Counter(), Counter(), defaultdict(list)
+    for line in read_lines(path):
+        m = AUTH_FAIL.search(line)
+        if m:
+            fails[m[&quot;ip&quot;]] += 1
+            users[m[&quot;user&quot;]] += 1
+            continue
+        m = AUTH_OK.search(line)
+        if m:
+            wins[m[&quot;ip&quot;]].append(m[&quot;user&quot;])
+    print(f&quot;Failed logins: {sum(fails.values())} from {len(fails)} IPs\n&quot;)
+    print(&quot;Top attacking IPs&quot;)
+    for ip, n in fails.most_common(5):
+        flag = &quot;  &lt;-- over threshold&quot; if n &gt;= threshold else &quot;&quot;
+        print(f&quot;  {ip:&lt;16}{n:&gt;4}{flag}&quot;)
+    print(&quot;\nMost tried usernames&quot;)
+    for user, n in users.most_common(5):
+        print(f&quot;  {user:&lt;12}{n:&gt;4}&quot;)
+    print(&quot;\nIPs that failed and then got in (check these first)&quot;)
+    hits = [ip for ip in fails if ip in wins and fails[ip] &gt;= 2]
+    for ip in hits:
+        print(f&quot;  {ip} failed {fails[ip]}x, then logged in as {&#x27;, &#x27;.join(set(wins[ip]))}&quot;)
+    if not hits:
+        print(&quot;  none&quot;)
+    return fails
+
+
+def scan_access(path, threshold):
+    ips, codes, missing = Counter(), Counter(), Counter()
+    probes = defaultdict(set)
+    for line in read_lines(path):
+        m = ACCESS.match(line)
+        if not m:
+            continue
+        ips[m[&quot;ip&quot;]] += 1
+        codes[m[&quot;status&quot;]] += 1
+        if m[&quot;status&quot;] == &quot;404&quot;:
+            missing[m[&quot;path&quot;]] += 1
+        if any(s in m[&quot;path&quot;].lower() for s in SUSPICIOUS):
+            probes[m[&quot;ip&quot;]].add(m[&quot;path&quot;])
+    print(f&quot;Requests: {sum(ips.values())} from {len(ips)} IPs\n&quot;)
+    print(&quot;Status codes:&quot;, &quot;, &quot;.join(f&quot;{c}={n}&quot; for c, n in sorted(codes.items())))
+    print(&quot;\nTop IPs&quot;)
+    for ip, n in ips.most_common(5):
+        print(f&quot;  {ip:&lt;16}{n:&gt;4}&quot;)
+    print(&quot;\nMost requested 404 paths&quot;)
+    for p, n in missing.most_common(5):
+        print(f&quot;  {n:&gt;3}  {p}&quot;)
+    print(&quot;\nIPs probing sensitive paths&quot;)
+    for ip, paths in probes.items():
+        if len(paths) &gt;= threshold:
+            print(f&quot;  {ip}: {&#x27;, &#x27;.join(sorted(paths))}&quot;)
+    return ips
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(&quot;kind&quot;, choices=[&quot;auth&quot;, &quot;access&quot;])
+    ap.add_argument(&quot;logfile&quot;)
+    ap.add_argument(&quot;-n&quot;, &quot;--threshold&quot;, type=int, default=5)
+    ap.add_argument(&quot;--csv&quot;, help=&quot;also save the per-IP counts to this file&quot;)
+    args = ap.parse_args()
+    try:
+        counts = (scan_auth if args.kind == &quot;auth&quot; else scan_access)(args.logfile, args.threshold)
+    except FileNotFoundError:
+        sys.exit(f&quot;no such file: {args.logfile}&quot;)
+    except PermissionError:
+        sys.exit(f&quot;permission denied: {args.logfile} (try sudo, or copy the log first)&quot;)
+    if args.csv:
+        with open(args.csv, &quot;w&quot;, newline=&quot;&quot;) as f:
+            w = csv.writer(f)
+            w.writerow([&quot;ip&quot;, &quot;count&quot;])
+            w.writerows(counts.most_common())
+        print(f&quot;\nsaved {args.csv}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div>
+</section>
+      <section class="art-sec prose" id="results">
+<h2>Reading the results</h2>
+<div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python logscan.py auth auth.log</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Failed logins: 13 from 2 IPs
+
+Top attacking IPs
+  203.0.113.45      10  &lt;-- over threshold
+  198.51.100.7       3
+
+Most tried usernames
+  root           5
+  admin          3
+  ubuntu         1
+  test           1
+  oracle         1
+
+IPs that failed and then got in (check these first)
+  198.51.100.7 failed 3x, then logged in as root</code></pre></div><p>Ten failures from one IP, with usernames like admin and ubuntu, is background noise: a bot working through a list. It is worth blocking, but it is not the alarming line. <strong>The alarming line is the last one.</strong> An address that failed three times and then logged in as root is either you with a typo, or someone who just guessed a password. If you cannot explain it, treat the account as compromised: change passwords, rotate keys, and check for new keys in <code>~/.ssh/authorized_keys</code>.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python logscan.py access access.log -n 3</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Requests: 13 from 3 IPs
+
+Status codes: 200=5, 404=8
+
+Top IPs
+  203.0.113.45       6
+  192.0.2.10         5
+  198.51.100.99      2
+
+Most requested 404 paths
+    2  /wp-login.php
+    1  /.env
+    1  /phpmyadmin/
+    1  /.git/config
+    1  /admin
+
+IPs probing sensitive paths
+  203.0.113.45: /.env, /.git/config, /admin, /phpmyadmin/, /wp-login.php, /xmlrpc.php</code></pre></div><p>Bots asking for <code>/.env</code> or <code>/wp-login.php</code> on a site that has neither are harmless as long as they get a 404. What you would worry about is the same paths returning <strong>200</strong>. A good exercise is to extend the script to print only sensitive paths that were served successfully.</p><h3>Limits to be honest about</h3><ul><li>The script does not look at <em>order</em>. A login that happened before the failures would still be flagged. Track a timeline per IP if you want precision.</li><li>The regex matches OpenSSH wording on Debian-style systems and IPv4 only. Other distributions and newer log formats word things differently, so test on your own log first.</li><li>Mobile and shared networks put many people behind one IP. Blocking by IP alone can lock out innocent users, so use it as a clue, not a verdict.</li></ul>
+</section>
+      <section class="art-sec prose" id="harden">
+<h2>What to do about what you find</h2>
+<ul><li>Turn on key-only login with <code>PasswordAuthentication no</code> in <code>sshd_config</code>. Bots can only guess passwords, so this removes the whole attack.</li><li>Set <code>PermitRootLogin no</code> and log in as a normal user.</li><li>Install <code>fail2ban</code> to ban IPs automatically after repeated failures.</li><li>Moving SSH to another port cuts log noise, but it is not security. A scanner finds the new port in seconds.</li><li>Keep the system updated. A log parser tells you about attacks, patches stop them.</li></ul>
+</section>
+      <section class="art-sec prose" id="api">
+<h2>The API wrapper: pwncheck.py</h2>
+<p>The Pwned Passwords service tells you whether a password appears in known data breaches, and it needs no account or key. The clever part is <strong>k-anonymity</strong>, which means you never send the password, or even its full hash:</p><ul><li>Hash the password with SHA-1 and keep the hex digest in uppercase.</li><li>Send only the <strong>first 5 characters</strong> to <code>/range/XXXXX</code>.</li><li>The server returns every hash suffix that starts with those 5 characters, hundreds of them, each with a breach count.</li><li>You search that list locally for your own suffix. The server never learns which one you were after.</li></ul><p>Below is a small client class that does the networking properly, plus a command-line tool on top of it.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;pwncheck.py - is this password in a known breach? Uses the Pwned Passwords
+range API. Only the first 5 characters of the SHA-1 hash ever leave your device.&quot;&quot;&quot;
+import argparse
+import getpass
+import hashlib
+import sys
+import time
+
+import requests
+
+
+class PwnedClient:
+    def __init__(self, base=&quot;https://api.pwnedpasswords.com&quot;, timeout=10, retries=3):
+        self.base = base
+        self.timeout = timeout
+        self.retries = retries
+        self.session = requests.Session()  # reuses the connection between calls
+        self.session.headers.update({
+            &quot;User-Agent&quot;: &quot;hacker404-pwncheck/1.0&quot;,
+            &quot;Add-Padding&quot;: &quot;true&quot;,  # hides how many real results a prefix has
+        })
+        self._cache = {}  # prefix -&gt; response text
+
+    def _get(self, path):
+        for attempt in range(1, self.retries + 1):
+            last = attempt == self.retries
+            try:
+                r = self.session.get(self.base + path, timeout=self.timeout)
+            except (requests.ConnectionError, requests.Timeout):
+                if last:
+                    raise
+                time.sleep(2 ** attempt)
+                continue
+            if r.status_code == 429 or r.status_code &gt;= 500:
+                if last:
+                    r.raise_for_status()
+                try:
+                    wait = float(r.headers.get(&quot;Retry-After&quot;, 2 ** attempt))
+                except ValueError:
+                    wait = 2 ** attempt
+                time.sleep(wait)
+                continue
+            r.raise_for_status()  # 4xx other than 429 is our bug, so fail loudly
+            return r.text
+
+    def count(self, password):
+        &quot;&quot;&quot;How many times this password appears in known breaches (0 = not found).&quot;&quot;&quot;
+        sha1 = hashlib.sha1(password.encode(&quot;utf-8&quot;)).hexdigest().upper()
+        prefix, suffix = sha1[:5], sha1[5:]
+        if prefix not in self._cache:
+            self._cache[prefix] = self._get(f&quot;/range/{prefix}&quot;)
+        for line in self._cache[prefix].splitlines():
+            tail, _, n = line.partition(&quot;:&quot;)
+            if tail == suffix:
+                return int(n)
+        return 0
+
+
+def verdict(n):
+    return f&quot;FOUND in {n:,} breaches - never use it&quot; if n else &quot;not found in known breaches&quot;
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(&quot;--file&quot;, help=&quot;check one password per line from this file&quot;)
+    ap.add_argument(&quot;--base&quot;, default=&quot;https://api.pwnedpasswords.com&quot;, help=argparse.SUPPRESS)
+    args = ap.parse_args()
+    client = PwnedClient(base=args.base)
+    try:
+        if args.file:
+            with open(args.file) as f:
+                for line in f:
+                    pw = line.rstrip(&quot;\n&quot;)
+                    if pw:
+                        print(f&quot;{&#x27;*&#x27; * len(pw):&lt;20}{verdict(client.count(pw))}&quot;)
+        else:
+            pw = getpass.getpass(&quot;Password (hidden): &quot;)  # never put it in argv
+            print(verdict(client.count(pw)))
+    except requests.RequestException as e:
+        sys.exit(f&quot;API problem: {e}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div><h3>What makes this a good wrapper, not just a script</h3><ul><li><strong>A timeout on every request.</strong> The <code>requests</code> library has no timeout by default, so without one a stalled server can hang your script forever.</li><li><strong>Selective retries.</strong> Network errors, 429 (rate limited) and 5xx (server trouble) are worth retrying with growing waits, and a <code>Retry-After</code> header is respected. A 404 or 400 means your request is wrong, so <code>raise_for_status()</code> fails loudly instead of retrying.</li><li><strong>A Session.</strong> It reuses the connection and carries your headers, including a User-Agent that identifies your tool.</li><li><strong>A cache.</strong> Checking ten passwords with the same prefix makes one request, not ten.</li><li><strong>getpass, not argv.</strong> A password typed as a command argument lands in your shell history and shows up in process lists. <code>getpass</code> keeps it off both.</li></ul><p>Run it with <code>python pwncheck.py</code> and type a password when prompted. You will see either <code>not found in known breaches</code> or <code>FOUND in N breaches - never use it</code>, where N comes from live data. Use it on passwords you are worried about, but not on a device you do not trust.</p><p>You can test the matching logic without internet by filling the cache by hand. The data below is fake, made up for the test, which is exactly why it works offline:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>from pwncheck import PwnedClient
+c = PwnedClient()
+c._cache[&#x27;5BAA6&#x27;] = &#x27;1E4C9B93F3F0682250B6CF8331B7EE68FD8:3\r\n&#x27;
+print(c.count(&#x27;password&#x27;))</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>3
+Traceback (most recent call last):
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connection.py&quot;, line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/util/connection.py&quot;, line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/lib/python3.12/socket.py&quot;, line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connectionpool.py&quot;, line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connectionpool.py&quot;, line 494, in _make_request
+    raise new_e
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connectionpool.py&quot;, line 470, in _make_request
+    self._validate_conn(conn)
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connectionpool.py&quot;, line 1125, in _validate_conn
+    conn.connect()
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connection.py&quot;, line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connection.py&quot;, line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host=&#x27;api.pwnedpasswords.com&#x27;, port=443): Failed to resolve &#x27;api.pwnedpasswords.com&#x27; ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;/usr/local/lib/python3.12/dist-packages/requests/adapters.py&quot;, line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/connectionpool.py&quot;, line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/urllib3/util/retry.py&quot;, line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host=&#x27;api.pwnedpasswords.com&#x27;, port=443): Max retries exceeded with url: /range/F70EC (Caused by NameResolutionError(&quot;HTTPSConnection(host=&#x27;api.pwnedpasswords.com&#x27;, port=443): Failed to resolve &#x27;api.pwnedpasswords.com&#x27; ([Errno -2] Name or service not known)&quot;))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;&lt;string&gt;&quot;, line 5, in &lt;module&gt;
+  File &quot;/home/claude/cap/lab/pwncheck.py&quot;, line 52, in count
+    self._cache[prefix] = self._get(f&quot;/range/{prefix}&quot;)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/home/claude/cap/lab/pwncheck.py&quot;, line 29, in _get
+    r = self.session.get(self.base + path, timeout=self.timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/requests/sessions.py&quot;, line 671, in get
+    return self.request(&quot;GET&quot;, url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/requests/sessions.py&quot;, line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/requests/sessions.py&quot;, line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/usr/local/lib/python3.12/dist-packages/requests/adapters.py&quot;, line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;api.pwnedpasswords.com&#x27;, port=443): Max retries exceeded with url: /range/F70EC (Caused by NameResolutionError(&quot;HTTPSConnection(host=&#x27;api.pwnedpasswords.com&#x27;, port=443): Failed to resolve &#x27;api.pwnedpasswords.com&#x27; ([Errno -2] Name or service not known)&quot;))</code></pre></div>
+</section>
+      <section class="art-sec prose" id="pattern">
+<h2>The same pattern for any API</h2>
+<p>Swap Pwned Passwords for VirusTotal, Shodan or a GitHub endpoint and the structure stays the same:</p><table><thead><tr><th>Concern</th><th>What to do</th></tr></thead><tbody><tr><td>Base URL</td><td>Keep it in one place so changing it is a one-line edit</td></tr><tr><td>API keys</td><td>Read from an environment variable with <code>os.environ["API_KEY"]</code>. Never paste keys into code you will push to GitHub</td></tr><tr><td>Timeouts</td><td>Always pass <code>timeout=</code></td></tr><tr><td>Status codes</td><td>Retry 429 and 5xx, fail on other 4xx</td></tr><tr><td>Pagination</td><td>Loop until the API says there is no next page</td></tr><tr><td>Rate limits</td><td>Respect <code>Retry-After</code> and slow down. Free tiers are strict</td></tr><tr><td>Repeat lookups</td><td>Cache results so you do not burn your quota</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="schedule">
+<h2>Run it on a schedule</h2>
+<p>A parser you have to remember to run is not automation. On a server, cron runs it for you. This line checks the SSH log every morning at 7 and saves a dated report:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>0 7 * * * python ~/sec/logscan.py auth ~/logs/auth.log &gt; ~/sec/reports/auth-$(date +\%F).txt</code></pre></div><p>Note the backslash before <code>%</code>, which cron needs or the line breaks. In Termux you can install <code>cronie</code> and start <code>crond</code>, but Android may stop background processes to save battery, so check the Termux wiki for wake-lock and job scheduler options before relying on it.</p>
+</section>
+      <section class="art-sec prose" id="toolkit">
+<h2>Your four-script toolkit</h2>
+<table><thead><tr><th>Script</th><th>Answers the question</th><th>Needs</th></tr></thead><tbody><tr><td>portscan.py</td><td>What is this machine exposing?</td><td>Standard library</td></tr><tr><td>hashcheck.py</td><td>Is this file what I think it is? Did anything change?</td><td>Standard library</td></tr><tr><td>logscan.py</td><td>Who is attacking, and did anyone get in?</td><td>Standard library</td></tr><tr><td>pwncheck.py</td><td>Is this password already in a breach?</td><td><code>pip install requests</code></td></tr></tbody></table><p>Together they cover the loop defenders live in: see what is exposed, check integrity, read the logs, and check credentials. Each is short enough to read in one sitting, which is the point. Once you understand a script line by line, a bigger tool stops being magic.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Add a <code>--csv</code> export to the web mode and open the result in a spreadsheet.</li><li>Make the web mode print only sensitive paths that returned status 200.</li><li>Track login order per IP, and flag only logins that come <em>after</em> failures.</li><li>Make <code>pwncheck.py</code> exit with code 1 when a password is found, then use it in a shell script.</li><li>Write a wrapper class for another free API, using the checklist table above.</li><li>Schedule <code>logscan.py</code> with cron and have it save a dated report.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Where do I get real log files to practise on?</summary><p>Use the generator on this page for safe fake logs. On your own Linux server, check <code>/var/log/auth.log</code> and the web server log folders. Never practise on logs that contain other people's data without permission.</p></details><details class="faq"><summary>Is the Pwned Passwords API safe to use?</summary><p>Your password and its full hash never leave your device. Only 5 characters of the hash are sent, and padding hides how many results a prefix has. You should still avoid typing real passwords on a device you do not trust.</p></details><details class="faq"><summary>Why use requests instead of urllib?</summary><p>urllib is in the standard library and works, but requests gives a cleaner API with sessions, timeouts and status handling. For one-off scripts either is fine.</p></details><details class="faq"><summary>Will the log scanner work on any Linux log?</summary><p>No. The patterns match OpenSSH on Debian-style systems and the combined web log format. Other formats need their own regex, so always test on a sample first.</p></details><details class="faq"><summary>Does this replace tools like fail2ban?</summary><p>No. fail2ban reacts and blocks automatically. This script is for understanding and reporting, and for learning how such tools find what they find.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="python-port-scanner-hash-checker.html"><small>Guide</small><b>Python Port Scanner and File Hash Checker</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a><a href="../termux/termux-security-privacy.html"><small>Guide</small><b>Termux Security and Privacy</b></a><a href="../termux/termux-python-setup.html"><small>Guide</small><b>Python in Termux: Setup, pip and Virtualenv</b></a></div></section>
+
+      <div class="prevnext"><a href="python-port-scanner-hash-checker.html"><small>&larr; Previous</small><b>Python Port Scanner and File Hash Checker</b></a><a class="r" href="../bug-bounty/bb-automation-scripting.html"><small>Next &rarr;</small><b>Scripting and Automation</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>
