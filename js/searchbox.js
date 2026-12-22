@@ -2,6 +2,782 @@
 (function () {
   var SEARCH_DATA = [
     {
+      title: "Basics of Computer Science and Networking",
+      url: "networking/networking-basics.html",
+      description: "Basics of Computer Science and Networking - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "basics of computer science and networking"]
+    },
+    {
+      title: "Bug Bounty Roadmap for Beginners",
+      url: "bug-bounty/bug-bounty-guide.html",
+      description: "Bug Bounty Roadmap for Beginners - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "bug bounty roadmap for beginners"]
+    },
+    {
+      title: "Web Development Course for Beginners",
+      url: "web-development/index.html",
+      description: "Web Development Course for Beginners - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "web development course for beginners"]
+    },
+    {
+      title: "Termux Tutorial: Complete Beginner Course",
+      url: "termux/hidden-termux-tricks.html",
+      description: "Termux Tutorial: Complete Beginner Course - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux tutorial: complete beginner course"]
+    },
+    {
+      title: "How the Web Works: Browser, Server, HTTP",
+      url: "web-development/how-the-web-works.html",
+      description: "How the Web Works: Browser, Server, HTTP - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "how the web works: browser, server, http"]
+    },
+    {
+      title: "Web Development Setup: VS Code and Tools",
+      url: "web-development/web-dev-setup.html",
+      description: "Web Development Setup: VS Code and Tools - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "web development setup: vs code and tools"]
+    },
+    {
+      title: "HTML Basics: Tags, Elements and Page Structure",
+      url: "web-development/html-basics.html",
+      description: "HTML Basics: Tags, Elements and Page Structure - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "html basics: tags, elements and page structure"]
+    },
+    {
+      title: "HTML Forms, Tables, Images and Links",
+      url: "web-development/html-forms-tables.html",
+      description: "HTML Forms, Tables, Images and Links - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "html forms, tables, images and links"]
+    },
+    {
+      title: "Semantic HTML and Accessibility",
+      url: "web-development/html-semantic-accessibility.html",
+      description: "Semantic HTML and Accessibility - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "semantic html and accessibility"]
+    },
+    {
+      title: "CSS Basics: Selectors, Colors and Text",
+      url: "web-development/css-basics.html",
+      description: "CSS Basics: Selectors, Colors and Text - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "css basics: selectors, colors and text"]
+    },
+    {
+      title: "CSS Box Model, Display and Positioning",
+      url: "web-development/css-box-model-layout.html",
+      description: "CSS Box Model, Display and Positioning - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "css box model, display and positioning"]
+    },
+    {
+      title: "CSS Flexbox Tutorial",
+      url: "web-development/css-flexbox.html",
+      description: "CSS Flexbox Tutorial - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "css flexbox tutorial"]
+    },
+    {
+      title: "CSS Grid Tutorial",
+      url: "web-development/css-grid.html",
+      description: "CSS Grid Tutorial - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "css grid tutorial"]
+    },
+    {
+      title: "Responsive Web Design and Media Queries",
+      url: "web-development/responsive-design.html",
+      description: "Responsive Web Design and Media Queries - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "responsive web design and media queries"]
+    },
+    {
+      title: "CSS Variables, Transitions and Animations",
+      url: "web-development/css-variables-animations.html",
+      description: "CSS Variables, Transitions and Animations - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "css variables, transitions and animations"]
+    },
+    {
+      title: "JavaScript Basics: Variables, Types and Logic",
+      url: "web-development/javascript-basics.html",
+      description: "JavaScript Basics: Variables, Types and Logic - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "javascript basics: variables, types and logic"]
+    },
+    {
+      title: "JavaScript Functions, Arrays and Objects",
+      url: "web-development/javascript-functions-arrays.html",
+      description: "JavaScript Functions, Arrays and Objects - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "javascript functions, arrays and objects"]
+    },
+    {
+      title: "JavaScript DOM: Select and Change Page Content",
+      url: "web-development/javascript-dom.html",
+      description: "JavaScript DOM: Select and Change Page Content - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "javascript dom: select and change page content"]
+    },
+    {
+      title: "JavaScript Events and Form Handling",
+      url: "web-development/javascript-events-forms.html",
+      description: "JavaScript Events and Form Handling - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "javascript events and form handling"]
+    },
+    {
+      title: "JavaScript Async, Promises and the Fetch API",
+      url: "web-development/javascript-async-fetch-api.html",
+      description: "JavaScript Async, Promises and the Fetch API - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "javascript async, promises and the fetch api"]
+    },
+    {
+      title: "Modern JavaScript: ES6+ and Modules",
+      url: "web-development/javascript-es6-modules.html",
+      description: "Modern JavaScript: ES6+ and Modules - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "modern javascript: es6+ and modules"]
+    },
+    {
+      title: "Git and GitHub Basics",
+      url: "web-development/git-github-basics.html",
+      description: "Git and GitHub Basics - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "git and github basics"]
+    },
+    {
+      title: "Host a Website Free on GitHub Pages",
+      url: "web-development/github-pages-hosting.html",
+      description: "Host a Website Free on GitHub Pages - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "host a website free on github pages"]
+    },
+    {
+      title: "Browser DevTools and Debugging",
+      url: "web-development/browser-devtools-debugging.html",
+      description: "Browser DevTools and Debugging - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "browser devtools and debugging"]
+    },
+    {
+      title: "Web Security Basics for Developers",
+      url: "web-development/web-security.html",
+      description: "Web Security Basics for Developers - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "web security basics for developers"]
+    },
+    {
+      title: "Web Performance and Basic SEO",
+      url: "web-development/web-performance-seo.html",
+      description: "Web Performance and Basic SEO - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "web performance and basic seo"]
+    },
+    {
+      title: "Beginner Web Projects to Build",
+      url: "web-development/web-projects.html",
+      description: "Beginner Web Projects to Build - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Web Development",
+      tags: ["web development", "beginner web projects to build"]
+    },
+    {
+      title: "Install Termux the Right Way (F-Droid)",
+      url: "termux/termux-install-fdroid.html",
+      description: "Install Termux the Right Way (F-Droid) - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "install termux the right way (f-droid)"]
+    },
+    {
+      title: "Termux First Setup: Update and Mirrors",
+      url: "termux/termux-first-setup.html",
+      description: "Termux First Setup: Update and Mirrors - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux first setup: update and mirrors"]
+    },
+    {
+      title: "Termux Basic Commands for Beginners",
+      url: "termux/termux-basic-commands.html",
+      description: "Termux Basic Commands for Beginners - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux basic commands for beginners"]
+    },
+    {
+      title: "Termux Storage Access and File Management",
+      url: "termux/termux-storage-access.html",
+      description: "Termux Storage Access and File Management - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux storage access and file management"]
+    },
+    {
+      title: "pkg and apt: Install and Manage Packages",
+      url: "termux/termux-pkg-package-manager.html",
+      description: "pkg and apt: Install and Manage Packages - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "pkg and apt: install and manage packages"]
+    },
+    {
+      title: "Python in Termux: Setup, pip and Virtualenv",
+      url: "termux/termux-python-setup.html",
+      description: "Python in Termux: Setup, pip and Virtualenv - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "python in termux: setup, pip and virtualenv"]
+    },
+    {
+      title: "Node.js in Termux",
+      url: "termux/termux-nodejs-setup.html",
+      description: "Node.js in Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "node.js in termux"]
+    },
+    {
+      title: "Git and GitHub from Termux",
+      url: "termux/termux-git-github.html",
+      description: "Git and GitHub from Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "git and github from termux"]
+    },
+    {
+      title: "Nano, Vim and Micro: Editing Files in Termux",
+      url: "termux/termux-editors.html",
+      description: "Nano, Vim and Micro: Editing Files in Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "nano, vim and micro: editing files in termux"]
+    },
+    {
+      title: "SSH in Termux: Connect and Use Keys",
+      url: "termux/termux-ssh-setup.html",
+      description: "SSH in Termux: Connect and Use Keys - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "ssh in termux: connect and use keys"]
+    },
+    {
+      title: "tmux and Multitasking in Termux",
+      url: "termux/termux-tmux-multitasking.html",
+      description: "tmux and Multitasking in Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "tmux and multitasking in termux"]
+    },
+    {
+      title: "Run Debian or Ubuntu in Termux with proot-distro",
+      url: "termux/termux-proot-distro.html",
+      description: "Run Debian or Ubuntu in Termux with proot-distro - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "run debian or ubuntu in termux with proot-distro"]
+    },
+    {
+      title: "Customize Termux: Prompt, Colors, Fonts, Extra Keys",
+      url: "termux/termux-customization.html",
+      description: "Customize Termux: Prompt, Colors, Fonts, Extra Keys - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "customize termux: prompt, colors, fonts, extra keys"]
+    },
+    {
+      title: "Shell Scripts and Aliases in Termux",
+      url: "termux/termux-shell-scripting.html",
+      description: "Shell Scripts and Aliases in Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "shell scripts and aliases in termux"]
+    },
+    {
+      title: "Termux:API: Battery, Notifications, Clipboard and More",
+      url: "termux/termux-api.html",
+      description: "Termux:API: Battery, Notifications, Clipboard and More - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux:api: battery, notifications, clipboard and more"]
+    },
+    {
+      title: "Host a Local Web Server from Termux",
+      url: "termux/termux-web-server.html",
+      description: "Host a Local Web Server from Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "host a local web server from termux"]
+    },
+    {
+      title: "Hidden Termux Tricks and Shortcuts",
+      url: "termux/hidden-termux-tricks.html",
+      description: "Hidden Termux Tricks and Shortcuts - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "hidden termux tricks and shortcuts"]
+    },
+    {
+      title: "Back Up and Restore Termux",
+      url: "termux/termux-backup-restore.html",
+      description: "Back Up and Restore Termux - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "back up and restore termux"]
+    },
+    {
+      title: "Termux Troubleshooting: Common Errors Fixed",
+      url: "termux/termux-troubleshooting.html",
+      description: "Termux Troubleshooting: Common Errors Fixed - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux troubleshooting: common errors fixed"]
+    },
+    {
+      title: "Termux Safety: Permissions, Privacy and Legal Use",
+      url: "termux/termux-security-privacy.html",
+      description: "Termux Safety: Permissions, Privacy and Legal Use - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Termux",
+      tags: ["termux", "termux safety: permissions, privacy and legal use"]
+    },
+    {
+      title: "Fundamental Concepts of Computers",
+      url: "networking/fundamental-concepts.html",
+      description: "Fundamental Concepts of Computers - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "fundamental concepts of computers"]
+    },
+    {
+      title: "Role of Computers in Today's World",
+      url: "networking/role-of-computer.html",
+      description: "Role of Computers in Today's World - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "role of computers in today's world"]
+    },
+    {
+      title: "Computer System",
+      url: "networking/computer-system.html",
+      description: "Computer System - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer system"]
+    },
+    {
+      title: "Hardware and Software",
+      url: "networking/hardware-and-software.html",
+      description: "Hardware and Software - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "hardware and software"]
+    },
+    {
+      title: "Analog and Digital Computers",
+      url: "networking/analog-and-digital.html",
+      description: "Analog and Digital Computers - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "analog and digital computers"]
+    },
+    {
+      title: "Types of Computers",
+      url: "networking/types-of-computer.html",
+      description: "Types of Computers - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "types of computers"]
+    },
+    {
+      title: "Generations of Computers",
+      url: "networking/generations-of-computer.html",
+      description: "Generations of Computers - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "generations of computers"]
+    },
+    {
+      title: "Operating System",
+      url: "networking/operating-system.html",
+      description: "Operating System - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "operating system"]
+    },
+    {
+      title: "Programming Languages",
+      url: "networking/programming-languages.html",
+      description: "Programming Languages - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "programming languages"]
+    },
+    {
+      title: "Software Programming",
+      url: "networking/software-programming.html",
+      description: "Software Programming - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "software programming"]
+    },
+    {
+      title: "Algorithm and Flowchart",
+      url: "networking/algorithm-flowchart.html",
+      description: "Algorithm and Flowchart - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "algorithm and flowchart"]
+    },
+    {
+      title: "Computer Applications",
+      url: "networking/computer-applications.html",
+      description: "Computer Applications - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer applications"]
+    },
+    {
+      title: "Windows Desktop Elements",
+      url: "networking/windows-desktop-elements.html",
+      description: "Windows Desktop Elements - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "windows desktop elements"]
+    },
+    {
+      title: "Computer Multimedia",
+      url: "networking/computer-multimedia.html",
+      description: "Computer Multimedia - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer multimedia"]
+    },
+    {
+      title: "Data Processing",
+      url: "networking/data-processing.html",
+      description: "Data Processing - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "data processing"]
+    },
+    {
+      title: "The Internet",
+      url: "networking/internet.html",
+      description: "The Internet - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "the internet"]
+    },
+    {
+      title: "Computer Networking",
+      url: "networking/computer-networking.html",
+      description: "Computer Networking - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer networking"]
+    },
+    {
+      title: "Computer Networking Terminology",
+      url: "networking/networking-terminology.html",
+      description: "Computer Networking Terminology - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer networking terminology"]
+    },
+    {
+      title: "Intranet and Extranet",
+      url: "networking/extranet.html",
+      description: "Intranet and Extranet - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "intranet and extranet"]
+    },
+    {
+      title: "Mobile Computers",
+      url: "networking/mobile-computer.html",
+      description: "Mobile Computers - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "mobile computers"]
+    },
+    {
+      title: "Electronic Commerce",
+      url: "networking/electronic-commerce.html",
+      description: "Electronic Commerce - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "electronic commerce"]
+    },
+    {
+      title: "Computer Security",
+      url: "networking/computer-security.html",
+      description: "Computer Security - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer security"]
+    },
+    {
+      title: "Computer Threats",
+      url: "networking/computer-threats.html",
+      description: "Computer Threats - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer threats"]
+    },
+    {
+      title: "Computer Virus",
+      url: "networking/computer-virus.html",
+      description: "Computer Virus - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer virus"]
+    },
+    {
+      title: "Computer Related Jobs",
+      url: "networking/computer-related-jobs.html",
+      description: "Computer Related Jobs - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer related jobs"]
+    },
+    {
+      title: "Computer Science: Development",
+      url: "networking/computer-science-development.html",
+      description: "Computer Science: Development - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer science: development"]
+    },
+    {
+      title: "Computer Science: Innovators",
+      url: "networking/computer-science-innovators.html",
+      description: "Computer Science: Innovators - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer science: innovators"]
+    },
+    {
+      title: "Computer Science: Abbreviations",
+      url: "networking/computer-science-abbreviations.html",
+      description: "Computer Science: Abbreviations - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "computer science: abbreviations"]
+    },
+    {
+      title: "Quick Guide",
+      url: "networking/quick-guide.html",
+      description: "Quick Guide - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "quick guide"]
+    },
+    {
+      title: "Useful Resources",
+      url: "networking/useful-resources.html",
+      description: "Useful Resources - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "useful resources"]
+    },
+    {
+      title: "Online Quiz",
+      url: "networking/online-quiz.html",
+      description: "Online Quiz - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "online quiz"]
+    },
+    {
+      title: "Online Test",
+      url: "networking/online-test.html",
+      description: "Online Test - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "online test"]
+    },
+    {
+      title: "Discussions",
+      url: "networking/discussions.html",
+      description: "Discussions - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Networking",
+      tags: ["networking", "discussions"]
+    },
+    {
+      title: "Networking and Linux for Bug Bounty",
+      url: "bug-bounty/bb-networking-linux.html",
+      description: "Networking and Linux for Bug Bounty - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "networking and linux for bug bounty"]
+    },
+    {
+      title: "Web Basics: HTML, JavaScript, APIs, DevTools",
+      url: "bug-bounty/bb-web-basics.html",
+      description: "Web Basics: HTML, JavaScript, APIs, DevTools - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "web basics: html, javascript, apis, devtools"]
+    },
+    {
+      title: "Security Concepts: AuthN, AuthZ, OWASP Top 10",
+      url: "bug-bounty/bb-security-concepts.html",
+      description: "Security Concepts: AuthN, AuthZ, OWASP Top 10 - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "security concepts: authn, authz, owasp top 10"]
+    },
+    {
+      title: "Safe Practice Labs",
+      url: "bug-bounty/bb-safe-labs.html",
+      description: "Safe Practice Labs - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "safe practice labs"]
+    },
+    {
+      title: "Proxy Mastery: Burp, ZAP, Caido",
+      url: "bug-bounty/bb-proxy-mastery.html",
+      description: "Proxy Mastery: Burp, ZAP, Caido - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "proxy mastery: burp, zap, caido"]
+    },
+    {
+      title: "IDOR and Broken Access Control",
+      url: "bug-bounty/bb-idor-access-control.html",
+      description: "IDOR and Broken Access Control - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "idor and broken access control"]
+    },
+    {
+      title: "Cross-Site Scripting (XSS)",
+      url: "bug-bounty/bb-xss.html",
+      description: "Cross-Site Scripting (XSS) - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "cross-site scripting (xss)"]
+    },
+    {
+      title: "Server-Side Request Forgery (SSRF)",
+      url: "bug-bounty/bb-ssrf.html",
+      description: "Server-Side Request Forgery (SSRF) - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "server-side request forgery (ssrf)"]
+    },
+    {
+      title: "SQL Injection for Bug Bounty",
+      url: "bug-bounty/bb-sql-injection.html",
+      description: "SQL Injection for Bug Bounty - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "sql injection for bug bounty"]
+    },
+    {
+      title: "Authentication Bypass and Session Flaws",
+      url: "bug-bounty/bb-auth-bypass.html",
+      description: "Authentication Bypass and Session Flaws - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "authentication bypass and session flaws"]
+    },
+    {
+      title: "Reconnaissance and Attack Surface Mapping",
+      url: "bug-bounty/bb-recon-attack-surface.html",
+      description: "Reconnaissance and Attack Surface Mapping - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "reconnaissance and attack surface mapping"]
+    },
+    {
+      title: "Scripting and Automation",
+      url: "bug-bounty/bb-automation-scripting.html",
+      description: "Scripting and Automation - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "scripting and automation"]
+    },
+    {
+      title: "Choosing Programs and Targets",
+      url: "bug-bounty/bb-choosing-programs.html",
+      description: "Choosing Programs and Targets - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "choosing programs and targets"]
+    },
+    {
+      title: "Business Logic Flaws and Race Conditions",
+      url: "bug-bounty/bb-business-logic.html",
+      description: "Business Logic Flaws and Race Conditions - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "business logic flaws and race conditions"]
+    },
+    {
+      title: "Writing Crisp Bug Reports",
+      url: "bug-bounty/bb-writing-reports.html",
+      description: "Writing Crisp Bug Reports - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "writing crisp bug reports"]
+    },
+    {
+      title: "Scope, Law and Ethics",
+      url: "bug-bounty/bb-legal-scope-ethics.html",
+      description: "Scope, Law and Ethics - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "scope, law and ethics"]
+    },
+    {
+      title: "Specialization Paths",
+      url: "bug-bounty/bb-specialization.html",
+      description: "Specialization Paths - HackEr404 guide.",
+      date: "2026-12-20",
+      category: "Bug Bounty",
+      tags: ["bug bounty", "specialization paths"]
+    },
+    {
       title: "Kali Linux Cheat Sheet (A-Z)",
       url: "tools/kali-linux-commands/kali-linux-cheat-sheet.html",
       description: "Kali Linux Cheat Sheet (A-Z) - HackEr404 guide.",
@@ -123,23 +899,15 @@
     },
     {
       title: "Nmap Tutorial 1",
-      url: "tools/nmaptut1.html",
+      url: "tools/nmap-tutorial-1.html",
       description: "Scan networks, discover open ports and services step by step.",
       date: "2025-11-10",
       category: "Networking",
       tags: ["nmap", "scanning", "ports", "network", "tools"]
     },
     {
-      title: "Nmap Tutorial 2",
-      url: "tools/nmaptut2.html",
-      description: "Advanced Nmap flags, OS detection and service version scanning.",
-      date: "2025-11-15",
-      category: "Networking",
-      tags: ["nmap", "scanning", "recon", "tools"]
-    },
-    {
       title: "SQL Injection Tutorial",
-      url: "tools/sqltut01.html",
+      url: "tools/sql-injection.html",
       description: "Learn how SQL injection works and how to secure web databases.",
       date: "2025-11-20",
       category: "Tools",
@@ -147,31 +915,15 @@
     },
     {
       title: "Burp Suite Basics",
-      url: "tools/burpsuitetut01.html",
+      url: "tools/burp-suite-1.html",
       description: "Intercept and analyse web traffic using Burp Suite proxy.",
       date: "2025-11-25",
       category: "Tools",
       tags: ["burp", "proxy", "web", "intercept", "tools"]
     },
     {
-      title: "Burp Suite Tutorial 2",
-      url: "tools/burpsuitetut2.html",
-      description: "Repeater, Intruder and testing web requests safely in labs.",
-      date: "2025-12-01",
-      category: "Tools",
-      tags: ["burp", "repeater", "intruder", "web", "tools"]
-    },
-    {
-      title: "Metasploit Tutorial",
-      url: "tools/metatut1.html",
-      description: "Basics of Metasploit framework for authorised lab testing.",
-      date: "2025-12-05",
-      category: "Tools",
-      tags: ["metasploit", "msfconsole", "lab", "tools"]
-    },
-    {
       title: "Wireshark Tutorial",
-      url: "tools/wiretut1.html",
+      url: "tools/wireshark.html",
       description: "Capture and inspect network packets with Wireshark.",
       date: "2025-12-08",
       category: "Networking",
@@ -179,7 +931,7 @@
     },
     {
       title: "Kali Linux Commands",
-      url: "tools/kalicomds.html",
+      url: "tools/kali-linux-commands/kali-linux-basic-commands.html",
       description: "100+ essential Linux commands for beginners and learners.",
       date: "2025-12-10",
       category: "Kali Linux",
@@ -187,7 +939,7 @@
     },
     {
       title: "Termux Tricks",
-      url: "termux/termuxtricks1.html",
+      url: "termux/hidden-termux-tricks.html",
       description: "Turn your Android phone into a safe learning lab without root.",
       date: "2025-12-12",
       category: "Termux",
@@ -195,7 +947,7 @@
     },
     {
       title: "Bug Bounty Tutorial",
-      url: "bugbountytut1.html",
+      url: "bug-bounty/bug-bounty-guide.html",
       description: "Beginner walkthrough to find bugs and submit your first report.",
       date: "2025-12-14",
       category: "Bug Bounty",
@@ -203,7 +955,7 @@
     },
     {
       title: "Networking Basics",
-      url: "networking/networking1.html",
+      url: "networking/networking-basics.html",
       description: "Core networking concepts every security learner should know.",
       date: "2025-12-16",
       category: "Networking",
@@ -211,7 +963,7 @@
     },
     {
       title: "Frontend Web Development",
-      url: "myfrontend/frontend.html",
+      url: "web-development/index.html",
       description: "Build responsive websites using HTML, CSS and JavaScript.",
       date: "2025-12-18",
       category: "Web Dev",
@@ -219,7 +971,7 @@
     },
     {
       title: "All Hacking Tools",
-      url: "tools/tools.html",
+      url: "tools/hacking-tools-index.html",
       description: "Complete list of security and learning tools covered on HackEr404.",
       date: "2025-12-19",
       category: "Tools",
