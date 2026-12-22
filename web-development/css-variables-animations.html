@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Variables, Transitions and Animations Guide | HackEr404</title>
+  <meta name="description" content="Learn CSS custom properties, transitions, transforms and @keyframes animations with clear examples, theme switching and reduced-motion best practice.">
+  <meta name="keywords" content="css variables, css custom properties, css transitions, css animations, keyframes, css transform, prefers-reduced-motion">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/css-variables-animations.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="CSS Variables, Transitions and Animations Guide | HackEr404">
+  <meta property="og:description" content="Learn CSS custom properties, transitions, transforms and @keyframes animations with clear examples, theme switching and reduced-motion best practice.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/css-variables-animations.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/css-variables-animations.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Variables, Transitions and Animations Guide | HackEr404">
+  <meta name="twitter:description" content="Learn CSS custom properties, transitions, transforms and @keyframes animations with clear examples, theme switching and reduced-motion best practice.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/css-variables-animations.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CSS Variables, Transitions and Animations", "description": "Learn CSS custom properties, transitions, transforms and @keyframes animations with clear examples, theme switching and reduced-motion best practice.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/css-variables-animations.html", "image": "https://techacks404.github.io/404/images/web/css-variables-animations.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "CSS Variables, Transitions and Animations", "item": "https://techacks404.github.io/404/web-development/css-variables-animations.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are CSS variables the same as Sass variables?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sass variables are resolved when the stylesheet is compiled, while CSS custom properties exist in the browser, follow the cascade and can be changed by JavaScript at runtime."}}, {"@type": "Question", "name": "What is the difference between a transition and an animation?", "acceptedAnswer": {"@type": "Answer", "text": "A transition animates between two states when a property changes, such as on hover. An animation uses @keyframes, can run automatically, repeat and pass through several steps."}}, {"@type": "Question", "name": "Which CSS properties are best to animate?", "acceptedAnswer": {"@type": "Answer", "text": "Transform and opacity are the best choices because browsers can animate them smoothly without recalculating the page layout."}}, {"@type": "Question", "name": "How do I support users who dislike motion?", "acceptedAnswer": {"@type": "Answer", "text": "Use the prefers-reduced-motion media query to shorten or disable animations and transitions for people who enabled the reduce-motion setting."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>CSS Variables, Transitions and Animations</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html" class="on">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="css-variables-animations">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">10 min read &middot; Updated 20 Dec 2026</span>
+        <h1>CSS Variables, Transitions and Animations</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Custom properties make your stylesheet easier to maintain, and transitions and animations make interfaces feel alive. This lesson covers variables, hover transitions, transforms and keyframe animations, plus the accessibility rules that keep motion friendly.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Declare and use CSS variables with var() and fallbacks</li><li>Build a light and dark theme by swapping variables</li><li>Animate hover and focus states with transition</li><li>Create looping effects with @keyframes and animation</li><li>Respect prefers-reduced-motion and animate performant properties</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#vars">CSS custom properties (variables)</a></li><li><a href="#theme">Building a dark mode with variables</a></li><li><a href="#transition">Transitions: smooth changes between states</a></li><li><a href="#transform">Transforms</a></li><li><a href="#keyframes">Keyframe animations</a></li><li><a href="#good">Performance and accessibility</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/css-variables-animations.png" alt="CSS Variables, Transitions and Animations" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="vars">
+<h2>CSS custom properties (variables)</h2>
+<p>A custom property is a name beginning with two dashes that holds a value. You declare it on a selector and read it with <code>var()</code>. Putting variables on <code>:root</code> makes them available everywhere.</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>:root {
+  --brand: #2b6cb0;
+  --radius: 8px;
+  --space: 1rem;
+}
+.button {
+  background: var(--brand);
+  border-radius: var(--radius);
+  padding: var(--space) calc(var(--space) * 2);
+  color: var(--text, #fff);   /* fallback used if --text is not defined */
+}</code></pre></div><p>If you later decide the brand colour should change, you edit one line instead of hunting through hundreds. Unlike variables in Sass, which are replaced at build time, CSS variables live in the browser. They follow the cascade and inheritance, so a child can override a parent's value and JavaScript can change them while the page runs.</p>
+</section>
+      <section class="art-sec prose" id="theme">
+<h2>Building a dark mode with variables</h2>
+<p>Variables shine when switching themes. Define the colours once, then redefine them for a different condition.</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>:root {
+  --bg: #ffffff;
+  --text: #1a202c;
+  --card: #f1f5f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f172a; --text: #e2e8f0; --card: #1e293b; }
+}
+/* manual toggle: add class=&quot;dark&quot; to &lt;html&gt; */
+:root.dark { --bg: #0f172a; --text: #e2e8f0; --card: #1e293b; }
+
+body { background: var(--bg); color: var(--text); }
+.card { background: var(--card); padding: 1rem; border-radius: 8px; }</code></pre></div><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>document.documentElement.classList.toggle(&quot;dark&quot;);
+document.documentElement.style.setProperty(&quot;--brand&quot;, &quot;#e53e3e&quot;); // change one variable</code></pre></div><p>The JavaScript lines show how scripts interact with styles; you will learn the DOM side in <a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a>. For other adaptive features, see <a href="responsive-design.html">Responsive Web Design and Media Queries</a>.</p>
+</section>
+      <section class="art-sec prose" id="transition">
+<h2>Transitions: smooth changes between states</h2>
+<p>By default a style change is instant. <code>transition</code> tells the browser to animate between the old and new value. You specify the property, the duration, a timing function and an optional delay.</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.button {
+  background: var(--brand);
+  transform: translateY(0);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+.button:hover,
+.button:focus-visible {
+  background: #1e4e8c;
+  transform: translateY(-2px);
+}</code></pre></div><table><thead><tr><th>Timing function</th><th>Feel</th></tr></thead><tbody><tr><td><code>ease</code> (default)</td><td>Starts quick, ends slowly</td></tr><tr><td><code>linear</code></td><td>Constant speed, good for spinners</td></tr><tr><td><code>ease-in</code> / <code>ease-out</code></td><td>Slow start / slow finish</td></tr><tr><td><code>cubic-bezier(...)</code></td><td>Custom curve you design</td></tr></tbody></table><p>Put the transition on the <em>base</em> rule, not only on <code>:hover</code>, so the effect works in both directions. Keep durations short; 150-300ms feels responsive, while over 500ms starts to feel sluggish for small controls. Always style <code>:focus-visible</code> as well as <code>:hover</code> so keyboard users get the same feedback.</p>
+</section>
+      <section class="art-sec prose" id="transform">
+<h2>Transforms</h2>
+<p><code>transform</code> moves, scales, rotates or skews an element without affecting the layout of its neighbours.</p><table><thead><tr><th>Function</th><th>Example</th><th>Effect</th></tr></thead><tbody><tr><td>translate</td><td><code>translate(20px, 10px)</code></td><td>Move right and down</td></tr><tr><td>scale</td><td><code>scale(1.1)</code></td><td>Grow by 10%</td></tr><tr><td>rotate</td><td><code>rotate(15deg)</code></td><td>Turn clockwise</td></tr><tr><td>skew</td><td><code>skewX(10deg)</code></td><td>Slant horizontally</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>.thumb { transition: transform 250ms ease; }
+.thumb:hover { transform: scale(1.05) rotate(-1deg); }</code></pre></div><p>Several functions can be combined in one declaration; they are applied right to left. Because transforms do not trigger layout recalculation, browsers can often run them on the GPU, which makes them smoother than animating <code>left</code>, <code>top</code>, <code>width</code> or <code>height</code>.</p>
+</section>
+      <section class="art-sec prose" id="keyframes">
+<h2>Keyframe animations</h2>
+<p>Transitions need a trigger and go from A to B. For effects that start by themselves, repeat, or have several steps, define <code>@keyframes</code> and attach it with <code>animation</code>.</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  50%  { transform: scale(1.15); opacity: .7; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+.badge {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-text { animation: fade-up 600ms ease-out both; }</code></pre></div><p>The <code>animation</code> shorthand holds name, duration, timing function, delay, iteration count, direction and fill mode. The keyword <code>both</code> keeps the starting style before the animation begins and the ending style afterwards. You can pause an animation with <code>animation-play-state: paused</code>, a handy trick for <code>:hover</code>.</p>
+</section>
+      <section class="art-sec prose" id="good">
+<h2>Performance and accessibility</h2>
+<p>Animate <code>transform</code> and <code>opacity</code> whenever you can. Changing size, margin or position forces the browser to recompute the layout of the page on every frame. Use the <code>will-change</code> property sparingly, only on elements that really are about to animate.</p>
+<p>Motion can cause discomfort or nausea for some people. Operating systems expose a "reduce motion" setting, and CSS can read it:</p><div class="codebox"><div class="code-head"><span>css</span><button class="copy" type="button">Copy</button></div><pre><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre></div><p>Avoid flashing content, and never make essential information depend on an animation alone. For a look at how animations perform in practice, open the Performance panel described in <a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a>.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<p>Reference pages on MDN (search "CSS custom properties" and "Using CSS animations") list every property and its browser support.</p><ul><li>Create five variables for colours and spacing, then restyle a page by changing only the variables.</li><li>Add a dark theme using <code>prefers-color-scheme</code> and a button that toggles a <code>dark</code> class with JavaScript.</li><li>Make a card that lifts and gains a shadow on hover and keyboard focus with a 200ms transition.</li><li>Build a loading spinner from a bordered circle and a <code>rotate</code> keyframe animation.</li><li>Add the reduced-motion media query and confirm that your animations stop when the setting is on.</li><li>Combine with <a href="css-grid.html">CSS Grid</a> to animate a gallery whose images scale up on hover.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Are CSS variables the same as Sass variables?</summary><p>No. Sass variables are resolved when the stylesheet is compiled, while CSS custom properties exist in the browser, follow the cascade and can be changed by JavaScript at runtime.</p></details><details class="faq"><summary>What is the difference between a transition and an animation?</summary><p>A transition animates between two states when a property changes, such as on hover. An animation uses @keyframes, can run automatically, repeat and pass through several steps.</p></details><details class="faq"><summary>Which CSS properties are best to animate?</summary><p>Transform and opacity are the best choices because browsers can animate them smoothly without recalculating the page layout.</p></details><details class="faq"><summary>How do I support users who dislike motion?</summary><p>Use the prefers-reduced-motion media query to shorten or disable animations and transitions for people who enabled the reduce-motion setting.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="css-basics.html"><small>Guide</small><b>CSS Basics: Selectors, Colors and Text</b></a><a href="responsive-design.html"><small>Guide</small><b>Responsive Web Design and Media Queries</b></a><a href="javascript-dom.html"><small>Guide</small><b>JavaScript DOM: Select and Change Page Content</b></a><a href="browser-devtools-debugging.html"><small>Guide</small><b>Browser DevTools and Debugging</b></a></div></section>
+
+      <div class="prevnext"><a href="responsive-design.html"><small>&larr; Previous</small><b>Responsive Web Design and Media Queries</b></a><a class="r" href="javascript-basics.html"><small>Next &rarr;</small><b>JavaScript Basics: Variables, Types and Logic</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Basics: Variables, Types and Logic | HackEr404</title>
+  <meta name="description" content="Start JavaScript the right way: let and const, data types, operators, template literals, if/else, switch and loops, with runnable examples for beginners.">
+  <meta name="keywords" content="javascript basics, javascript for beginners, let const var, javascript data types, javascript operators, if else, for loop">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/javascript-basics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="JavaScript Basics: Variables, Types and Logic | HackEr404">
+  <meta property="og:description" content="Start JavaScript the right way: let and const, data types, operators, template literals, if/else, switch and loops, with runnable examples for beginners.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/javascript-basics.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/javascript-basics.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript Basics: Variables, Types and Logic | HackEr404">
+  <meta name="twitter:description" content="Start JavaScript the right way: let and const, data types, operators, template literals, if/else, switch and loops, with runnable examples for beginners.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/javascript-basics.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "JavaScript Basics: Variables, Data Types and Logic", "description": "Start JavaScript the right way: let and const, data types, operators, template literals, if/else, switch and loops, with runnable examples for beginners.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/javascript-basics.html", "image": "https://techacks404.github.io/404/images/web/javascript-basics.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Basics: Variables, Data Types and Logic", "item": "https://techacks404.github.io/404/web-development/javascript-basics.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use var, let or const?", "acceptedAnswer": {"@type": "Answer", "text": "Use const by default, let when the variable must be reassigned, and avoid var in new code because its function scope and hoisting cause confusing bugs."}}, {"@type": "Question", "name": "What is the difference between == and ===?", "acceptedAnswer": {"@type": "Answer", "text": "The double equals converts types before comparing, so 5 == \"5\" is true. Triple equals compares value and type, so it is false and much safer."}}, {"@type": "Question", "name": "Is JavaScript the same as Java?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are different languages with different designs. The name was a marketing choice in the 1990s."}}, {"@type": "Question", "name": "Why does 0.1 + 0.2 not equal 0.3?", "acceptedAnswer": {"@type": "Answer", "text": "Numbers are stored in binary floating point, and 0.1 and 0.2 cannot be represented exactly, so the result has a tiny error. Round the result or work in whole units such as cents."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>JavaScript Basics: Variables, Data Types and Logic</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html" class="on">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="javascript-basics">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">11 min read &middot; Updated 20 Dec 2026</span>
+        <h1>JavaScript Basics: Variables, Data Types and Logic</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">JavaScript is the programming language of the browser. This first lesson teaches the building blocks: variables, data types, operators, conditions and loops. Every idea comes with a short example you can paste into the browser console.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Run JavaScript in the console and in a script tag</li><li>Declare variables with const and let and know why to avoid var</li><li>Recognise the main data types and convert between them</li><li>Use operators, including strict equality ===</li><li>Write conditions and loops to control program flow</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#start">Running your first JavaScript</a></li><li><a href="#vars">Variables: const, let and var</a></li><li><a href="#types">Data types</a></li><li><a href="#ops">Operators and template literals</a></li><li><a href="#cond">Making decisions: if, else and switch</a></li><li><a href="#loops">Loops</a></li><li><a href="#practice">Putting it together: practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/javascript-basics.png" alt="JavaScript Basics: Variables, Data Types and Logic" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="start">
+<h2>Running your first JavaScript</h2>
+<p>HTML gives a page its structure and <a href="css-basics.html">CSS</a> its looks; JavaScript gives it behaviour. Despite the name, it is unrelated to Java. The language is standardised as ECMAScript, and MDN is the best reference while you learn. You can run code in two quick ways.</p>
+<p><strong>1. The console.</strong> Press F12, open the Console tab, type <code>2 + 3</code> and press Enter. (See <a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a> for more.)</p>
+<p><strong>2. A script in a page.</strong> Save this as <code>index.html</code> and open it in a browser. If you have not prepared an editor yet, follow <a href="web-dev-setup.html">Web Development Setup</a>.</p><div class="codebox"><div class="code-head"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Hello JS&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>// app.js
+console.log(&quot;Hello from JavaScript!&quot;);
+alert(&quot;Welcome!&quot;);   // popup, fine for testing only</code></pre></div><p>Comments start with <code>//</code> for one line or sit between <code>/* ... */</code>. Statements usually end with a semicolon; it is optional in many cases but consistent use avoids surprises.</p>
+</section>
+      <section class="art-sec prose" id="vars">
+<h2>Variables: const, let and var</h2>
+<p>A variable is a named box for a value. Modern JavaScript has two good ways to create one.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const siteName = &quot;HackEr404&quot;;   // cannot be reassigned
+let visitors = 0;               // can be reassigned
+visitors = visitors + 1;
+
+siteName = &quot;Other&quot;;             // TypeError: Assignment to constant variable</code></pre></div><table><thead><tr><th>Keyword</th><th>Reassign?</th><th>Scope</th><th>Advice</th></tr></thead><tbody><tr><td><code>const</code></td><td>No</td><td>Block</td><td>Default choice</td></tr><tr><td><code>let</code></td><td>Yes</td><td>Block</td><td>Use when the value changes</td></tr><tr><td><code>var</code></td><td>Yes</td><td>Function</td><td>Old style; avoid in new code</td></tr></tbody></table><p>Use <code>const</code> by default and switch to <code>let</code> only when you really need to reassign. Note that <code>const</code> stops reassignment, not change: a <code>const</code> array can still have items pushed into it. Names are case-sensitive, may contain letters, digits, <code>_</code> and <code>$</code>, cannot start with a digit, and by convention use camelCase such as <code>userName</code>.</p>
+</section>
+      <section class="art-sec prose" id="types">
+<h2>Data types</h2>
+<p>JavaScript is dynamically typed: the variable has no fixed type, the <em>value</em> does. The <code>typeof</code> operator reveals it.</p><table><thead><tr><th>Type</th><th>Example</th><th>Notes</th></tr></thead><tbody><tr><td>string</td><td><code>"hello"</code>, <code>'hi'</code></td><td>Text</td></tr><tr><td>number</td><td><code>42</code>, <code>3.14</code></td><td>Integers and decimals share one type</td></tr><tr><td>bigint</td><td><code>123n</code></td><td>Very large integers</td></tr><tr><td>boolean</td><td><code>true</code>, <code>false</code></td><td>Logic values</td></tr><tr><td>undefined</td><td><code>let x;</code></td><td>Declared, no value yet</td></tr><tr><td>null</td><td><code>null</code></td><td>Deliberately empty</td></tr><tr><td>symbol</td><td><code>Symbol('id')</code></td><td>Unique identifiers, advanced</td></tr><tr><td>object</td><td><code>{a: 1}</code>, <code>[1,2]</code></td><td>Everything else, including arrays</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>console.log(typeof &quot;hi&quot;);        // &quot;string&quot;
+console.log(typeof 10);          // &quot;number&quot;
+console.log(typeof [1, 2]);      // &quot;object&quot; (arrays are objects)
+console.log(typeof null);        // &quot;object&quot; (a famous historical quirk)
+console.log(0.1 + 0.2);          // 0.30000000000000004 (floating point)
+
+console.log(Number(&quot;42&quot;));       // 42
+console.log(String(99));         // &quot;99&quot;
+console.log(parseInt(&quot;15px&quot;));   // 15
+console.log(Number(&quot;abc&quot;));      // NaN (not a number)</code></pre></div><p>The floating point result is not a JavaScript bug; most languages behave this way because decimals like 0.1 cannot be stored exactly in binary. For money, calculate in whole cents.</p>
+</section>
+      <section class="art-sec prose" id="ops">
+<h2>Operators and template literals</h2>
+<p>Arithmetic operators are <code>+ - * / %</code> (remainder) and <code>**</code> (power). Assignment shortcuts include <code>+=</code>, <code>-=</code> and <code>++</code>. The <code>+</code> operator also joins strings, which can surprise beginners.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>console.log(5 + 3);        // 8
+console.log(&quot;5&quot; + 3);      // &quot;53&quot;  (string wins)
+console.log(&quot;5&quot; - 3);      // 2     (minus converts to number)
+console.log(10 % 3);       // 1
+console.log(2 ** 5);       // 32
+
+const name = &quot;Asha&quot;;
+const age = 21;
+console.log(`${name} is ${age} years old.`);   // template literal with backticks</code></pre></div><p>Template literals (backticks) let you embed expressions in <code>${...}</code> and write multi-line strings. For comparisons, always prefer <strong>strict equality</strong>.</p><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>===</code></td><td>Equal value and type</td><td><code>5 === "5"</code> is false</td></tr><tr><td><code>==</code></td><td>Equal after type conversion (avoid)</td><td><code>5 == "5"</code> is true</td></tr><tr><td><code>!==</code></td><td>Not strictly equal</td><td><code>a !== b</code></td></tr><tr><td><code>&gt; &lt; &gt;= &lt;=</code></td><td>Comparison</td><td><code>age &gt;= 18</code></td></tr><tr><td><code>&amp;&amp;</code> <code>||</code> <code>!</code></td><td>AND, OR, NOT</td><td><code>a &gt; 0 &amp;&amp; a &lt; 10</code></td></tr><tr><td><code>??</code></td><td>Use right side if left is null/undefined</td><td><code>name ?? "Guest"</code></td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="cond">
+<h2>Making decisions: if, else and switch</h2>
+<p>Conditions run code only when a test is true. JavaScript treats some values as "falsy": <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code>. Everything else is "truthy".</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const score = 72;
+
+if (score &gt;= 90) {
+  console.log(&quot;Grade A&quot;);
+} else if (score &gt;= 70) {
+  console.log(&quot;Grade B&quot;);
+} else {
+  console.log(&quot;Keep practising&quot;);
+}
+
+const day = &quot;Sat&quot;;
+switch (day) {
+  case &quot;Sat&quot;:
+  case &quot;Sun&quot;:
+    console.log(&quot;Weekend&quot;);
+    break;
+  default:
+    console.log(&quot;Weekday&quot;);
+}
+
+const status = score &gt;= 40 ? &quot;pass&quot; : &quot;fail&quot;;   // ternary operator</code></pre></div><p>Remember <code>break</code> in each <code>switch</code> case, or execution falls through to the next one.</p>
+</section>
+      <section class="art-sec prose" id="loops">
+<h2>Loops</h2>
+<p>Loops repeat work. Use <code>for</code> when you know the count, <code>while</code> when you repeat until something changes, and <code>for...of</code> to walk through the items of an array.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>for (let i = 1; i &lt;= 3; i++) {
+  console.log(&quot;Round&quot;, i);
+}
+
+let n = 3;
+while (n &gt; 0) {
+  console.log(n);
+  n--;
+}
+
+const fruits = [&quot;apple&quot;, &quot;mango&quot;, &quot;kiwi&quot;];
+for (const fruit of fruits) {
+  if (fruit === &quot;mango&quot;) continue;   // skip this one
+  console.log(fruit);
+}</code></pre></div><div class="callout warn"><strong>Careful</strong><p>A <code>while</code> loop whose condition never becomes false runs forever and freezes the tab. Always make sure something inside the loop moves it toward the end.</p></div><p>Arrays and objects get a full lesson next in <a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a>.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Putting it together: practice tasks</h2>
+<p>A small program that uses everything above:</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const prices = [120, 45, 300, 80];
+let total = 0;
+for (const p of prices) total += p;
+const message = total &gt; 500 ? &quot;Free shipping&quot; : &quot;Add more items&quot;;
+console.log(`Total: ${total} - ${message}`);</code></pre></div><p><strong>Practice tasks</strong></p><ul><li>Declare your name, age and city with <code>const</code> and print one sentence using a template literal.</li><li>Write a program that prints the numbers 1 to 20, replacing multiples of 3 with "Fizz" (FizzBuzz warm-up).</li><li>Predict the output of <code>"10" + 5</code>, <code>"10" - 5</code> and <code>10 == "10"</code>, then check in the console.</li><li>Write an if/else chain that turns a temperature into "cold", "warm" or "hot".</li><li>When ready, continue to <a href="javascript-dom.html">JavaScript DOM</a> to change real page content.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Should I use var, let or const?</summary><p>Use const by default, let when the variable must be reassigned, and avoid var in new code because its function scope and hoisting cause confusing bugs.</p></details><details class="faq"><summary>What is the difference between == and ===?</summary><p>The double equals converts types before comparing, so 5 == "5" is true. Triple equals compares value and type, so it is false and much safer.</p></details><details class="faq"><summary>Is JavaScript the same as Java?</summary><p>No. They are different languages with different designs. The name was a marketing choice in the 1990s.</p></details><details class="faq"><summary>Why does 0.1 + 0.2 not equal 0.3?</summary><p>Numbers are stored in binary floating point, and 0.1 and 0.2 cannot be represented exactly, so the result has a tiny error. Round the result or work in whole units such as cents.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="javascript-functions-arrays.html"><small>Guide</small><b>JavaScript Functions, Arrays and Objects</b></a><a href="javascript-dom.html"><small>Guide</small><b>JavaScript DOM: Select and Change Page Content</b></a><a href="browser-devtools-debugging.html"><small>Guide</small><b>Browser DevTools and Debugging</b></a><a href="web-dev-setup.html"><small>Guide</small><b>Web Development Setup: VS Code and Tools</b></a></div></section>
+
+      <div class="prevnext"><a href="css-variables-animations.html"><small>&larr; Previous</small><b>CSS Variables, Transitions and Animations</b></a><a class="r" href="javascript-functions-arrays.html"><small>Next &rarr;</small><b>JavaScript Functions, Arrays and Objects</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

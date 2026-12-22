@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern JavaScript: ES6+ Features and Modules | HackEr404</title>
+  <meta name="description" content="Learn modern JavaScript: let and const, arrow functions, template literals, destructuring, spread, optional chaining and ES modules with import and export.">
+  <meta name="keywords" content="javascript es6, es6 modules, import export javascript, arrow functions, destructuring, template literals, optional chaining, javascript modules tutorial">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/javascript-es6-modules.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Modern JavaScript: ES6+ Features and Modules | HackEr404">
+  <meta property="og:description" content="Learn modern JavaScript: let and const, arrow functions, template literals, destructuring, spread, optional chaining and ES modules with import and export.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/javascript-es6-modules.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/javascript-es6-modules.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Modern JavaScript: ES6+ Features and Modules | HackEr404">
+  <meta name="twitter:description" content="Learn modern JavaScript: let and const, arrow functions, template literals, destructuring, spread, optional chaining and ES modules with import and export.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/javascript-es6-modules.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Modern JavaScript: ES6+ Features and Modules", "description": "Learn modern JavaScript: let and const, arrow functions, template literals, destructuring, spread, optional chaining and ES modules with import and export.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/javascript-es6-modules.html", "image": "https://techacks404.github.io/404/images/web/javascript-es6-modules.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "Modern JavaScript: ES6+ Features and Modules", "item": "https://techacks404.github.io/404/web-development/javascript-es6-modules.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a build tool to use ES modules?", "acceptedAnswer": {"@type": "Answer", "text": "No. Modern browsers load modules natively with <script type=\"module\">. A build tool becomes useful when you install npm packages or want to bundle many files for speed."}}, {"@type": "Question", "name": "What is the difference between a named and a default export?", "acceptedAnswer": {"@type": "Answer", "text": "A named export is imported by its exact name inside braces, and a file can have many. A default export is imported without braces and a file can have only one."}}, {"@type": "Question", "name": "Why do I get a CORS error when opening my module page?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers do not allow modules to load from file:// addresses. Run a small local web server and open the page through http://localhost."}}, {"@type": "Question", "name": "Should I still use var?", "acceptedAnswer": {"@type": "Answer", "text": "Almost never. const and let have clearer scoping rules and prevent many accidental bugs, so use const first and let when you must reassign."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>Modern JavaScript: ES6+ Features and Modules</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html" class="on">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="javascript-es6-modules">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>Modern JavaScript: ES6+ Features and Modules</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">ES6 (also called ECMAScript 2015) and the yearly releases after it changed how JavaScript is written. This lesson covers the features you will see in almost every modern codebase, then shows how to split a project into <strong>modules</strong> with <code>import</code> and <code>export</code>.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Use let, const, arrow functions and template literals confidently</li><li>Unpack arrays and objects with destructuring, spread and rest</li><li>Use optional chaining and nullish coalescing to avoid common errors</li><li>Split code into files with ES modules (import and export)</li><li>Load a module in the browser with type="module"</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#why">What ES6+ means</a></li><li><a href="#let-const">let, const and template literals</a></li><li><a href="#arrow">Arrow functions and default parameters</a></li><li><a href="#destructuring">Destructuring, spread and rest</a></li><li><a href="#safe">Optional chaining and nullish coalescing</a></li><li><a href="#modules">ES modules: export and import</a></li><li><a href="#dynamic">Dynamic import and organising a project</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/javascript-es6-modules.png" alt="Modern JavaScript: ES6+ Features and Modules" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="why">
+<h2>What ES6+ means</h2>
+
+<p>JavaScript is standardised as <strong>ECMAScript</strong> by a committee called TC39. ES6 (2015) was the biggest single update, and since then a new edition appears every year. Developers use the phrase "ES6+" for everything from 2015 onwards. Current browsers support nearly all of it, so you can write this style directly without a build step. For exact browser support of a single feature, check the compatibility table on <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" rel="noopener">MDN Web Docs</a>.</p>
+<p>If you are not yet comfortable with variables, functions and arrays, read <a href="javascript-basics.html">JavaScript Basics</a> and <a href="javascript-functions-arrays.html">Functions, Arrays and Objects</a> first. Here we build on them.</p>
+</section>
+      <section class="art-sec prose" id="let-const">
+<h2>let, const and template literals</h2>
+
+<p>Old code used <code>var</code>, which is function-scoped and can be redeclared by accident. Modern code uses <code>const</code> by default and <code>let</code> only when the variable must be reassigned. Both are block-scoped: they exist only inside the nearest pair of braces.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const taxRate = 0.18;          // never reassigned
+let total = 0;                 // will change
+
+for (let i = 1; i &lt;= 3; i++) {
+  total += i * 100;
+}
+
+const name = &quot;Asha&quot;;
+console.log(`Hello ${name}, your total with tax is ${(total * (1 + taxRate)).toFixed(2)}`);</code></pre></div>
+<p>The backtick string is a <strong>template literal</strong>. It can span several lines and it evaluates any expression inside <code>${ }</code>. This is clearer than joining pieces with <code>+</code>.</p>
+<div class="callout note"><strong>Note</strong><p><code>const</code> stops you from re-assigning the variable, not from changing the contents of an object or array it points to. <code>const list = []; list.push(1);</code> is perfectly valid.</p></div>
+</section>
+      <section class="art-sec prose" id="arrow">
+<h2>Arrow functions and default parameters</h2>
+
+<p>Arrow functions are a shorter way to write function expressions. They are ideal for small callbacks.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const prices = [250, 99, 1200, 45];
+
+const double = (n) =&gt; n * 2;                    // implicit return
+const expensive = prices.filter((p) =&gt; p &gt; 100);
+const labels = prices.map((p, i) =&gt; `Item ${i + 1}: ${p}`);
+
+function greet(user = &quot;friend&quot;) {               // default parameter
+  return `Welcome, ${user}`;
+}
+console.log(greet());          // Welcome, friend
+console.log(expensive, labels);</code></pre></div>
+<p>One important difference: an arrow function does not have its own <code>this</code>. It uses the <code>this</code> of the code around it. That makes arrows convenient inside methods and event handlers that need the outer value, but a poor choice for object methods that rely on their own <code>this</code>.</p>
+</section>
+      <section class="art-sec prose" id="destructuring">
+<h2>Destructuring, spread and rest</h2>
+
+<p><strong>Destructuring</strong> pulls values out of arrays and objects into variables in one line. The <strong>spread</strong> operator (<code>...</code>) copies or expands; the same three dots used in a parameter list are called <strong>rest</strong> and collect the remaining values.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const user = { id: 7, name: &quot;Ravi&quot;, city: &quot;Pune&quot;, role: &quot;student&quot; };
+const { name, city } = user;                 // object destructuring
+const [first, second, ...others] = [10, 20, 30, 40];   // array + rest
+
+const updated = { ...user, city: &quot;Delhi&quot; };  // copy with one change
+const merged = [...[1, 2], ...[3, 4]];       // [1, 2, 3, 4]
+
+function sum(...numbers) {                   // rest parameter
+  return numbers.reduce((a, b) =&gt; a + b, 0);
+}
+console.log(name, first, others, updated.city, merged, sum(1, 2, 3));</code></pre></div>
+<p>Spreading creates a <em>shallow</em> copy. Nested objects are still shared between the original and the copy, so change them carefully.</p>
+</section>
+      <section class="art-sec prose" id="safe">
+<h2>Optional chaining and nullish coalescing</h2>
+
+<p>Real data is often incomplete. Reading a property of <code>undefined</code> throws an error. Optional chaining (<code>?.</code>) stops and returns <code>undefined</code> instead, and the nullish coalescing operator (<code>??</code>) supplies a fallback only for <code>null</code> or <code>undefined</code>.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const profile = { name: &quot;Mina&quot;, address: null };
+
+console.log(profile.address?.city);          // undefined, no error
+console.log(profile.phone ?? &quot;not provided&quot;); // not provided
+
+const count = 0;
+console.log(count || 5);   // 5   (|| treats 0 as missing)
+console.log(count ?? 5);   // 0   (?? keeps 0)</code></pre></div>
+<p>That last pair is the reason <code>??</code> exists: zero, an empty string and <code>false</code> are valid values that <code>||</code> would wrongly replace.</p>
+</section>
+      <section class="art-sec prose" id="modules">
+<h2>ES modules: export and import</h2>
+
+<p>A <strong>module</strong> is a JavaScript file with its own scope. Anything you want to share must be exported, and other files bring it in with <code>import</code>. This avoids global variables and makes dependencies visible.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>// math.js
+export const PI = 3.14159;
+export function area(radius) {
+  return PI * radius * radius;
+}
+export default function describe(radius) {   // one default export per file
+  return `Circle with radius ${radius}`;
+}</code></pre></div><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>// main.js
+import describe, { area, PI } from &quot;./math.js&quot;;
+import * as math from &quot;./math.js&quot;;           // namespace import
+
+console.log(describe(2), area(2), PI, math.area(3));</code></pre></div><div class="codebox"><div class="code-head"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;!-- index.html --&gt;
+&lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;</code></pre></div><ul><li>A <strong>named export</strong> is imported with braces and the exact name; a <strong>default export</strong> is imported without braces under any name you like.</li><li>Paths must start with <code>./</code>, <code>../</code> or <code>/</code> and, in the browser, must include the <code>.js</code> extension.</li><li>Module scripts are deferred automatically and run in strict mode.</li><li>Each module is evaluated once, even if several files import it.</li></ul><div class="callout warn"><strong>Careful</strong><p>Browsers block module loading from <code>file://</code> URLs because of CORS rules. Serve the folder over HTTP instead, for example with the VS Code Live Server extension (see <a href="web-dev-setup.html">Web Development Setup</a>) or <code>python3 -m http.server</code>.</p></div>
+</section>
+      <section class="art-sec prose" id="dynamic">
+<h2>Dynamic import and organising a project</h2>
+
+<p>Sometimes you only need a module after a user action, such as opening a chart screen. <code>import()</code> loads a module on demand and returns a promise, which works well with the ideas in <a href="javascript-async-fetch-api.html">Async, Promises and the Fetch API</a>.</p>
+<div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>document.querySelector(&quot;#show-chart&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
+  const { drawChart } = await import(&quot;./chart.js&quot;);
+  drawChart(&quot;#chart-area&quot;);
+});</code></pre></div>
+<p>A tidy beginner structure looks like this:</p>
+<table><thead><tr><th>File</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>main.js</code></td><td>Starts the app and connects the pieces</td></tr><tr><td><code>api.js</code></td><td>Functions that call <code>fetch</code></td></tr><tr><td><code>storage.js</code></td><td>Reading and writing <code>localStorage</code></td></tr><tr><td><code>ui.js</code></td><td>Functions that change the DOM (see <a href="javascript-dom.html">DOM lesson</a>)</td></tr></tbody></table>
+<p>For a larger project you will probably use a bundler such as Vite, which combines modules and installs packages from npm. The syntax you learned here stays the same.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Rewrite a loop that uses <code>var</code> and string concatenation with <code>const</code>, <code>let</code> and template literals.</li><li>Write <code>formatPrice(amount, currency = "INR")</code> as an arrow function and use destructuring to read both values from an object.</li><li>Create <code>utils.js</code> with three exported helper functions and import them into <code>main.js</code>.</li><li>Serve the folder locally and confirm the browser console shows no module errors (see <a href="browser-devtools-debugging.html">Browser DevTools</a>).</li><li>Use <code>?.</code> and <code>??</code> to print a user's city from data where the address may be missing.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Do I need a build tool to use ES modules?</summary><p>No. Modern browsers load modules natively with <code>&lt;script type="module"&gt;</code>. A build tool becomes useful when you install npm packages or want to bundle many files for speed.</p></details><details class="faq"><summary>What is the difference between a named and a default export?</summary><p>A named export is imported by its exact name inside braces, and a file can have many. A default export is imported without braces and a file can have only one.</p></details><details class="faq"><summary>Why do I get a CORS error when opening my module page?</summary><p>Browsers do not allow modules to load from file:// addresses. Run a small local web server and open the page through http://localhost.</p></details><details class="faq"><summary>Should I still use var?</summary><p>Almost never. const and let have clearer scoping rules and prevent many accidental bugs, so use const first and let when you must reassign.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="javascript-async-fetch-api.html"><small>Guide</small><b>JavaScript Async, Promises and the Fetch API</b></a><a href="javascript-dom.html"><small>Guide</small><b>JavaScript DOM: Select and Change Page Content</b></a><a href="web-projects.html"><small>Guide</small><b>Beginner Web Projects to Build</b></a><a href="browser-devtools-debugging.html"><small>Guide</small><b>Browser DevTools and Debugging</b></a></div></section>
+
+      <div class="prevnext"><a href="javascript-async-fetch-api.html"><small>&larr; Previous</small><b>JavaScript Async, Promises and the Fetch API</b></a><a class="r" href="git-github-basics.html"><small>Next &rarr;</small><b>Git and GitHub Basics</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

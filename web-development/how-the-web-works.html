@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Web Works: Browser, Server, HTTP and DNS | HackEr404</title>
+  <meta name="description" content="Learn how the web works: what happens between typing a URL and seeing a page, with DNS, HTTP requests, status codes, HTTPS and the roles of browser and server.">
+  <meta name="keywords" content="how the web works, what is http, browser and server, dns explained, http request response, url parts, https for beginners, frontend vs backend">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/how-the-web-works.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="How the Web Works: Browser, Server, HTTP and DNS | HackEr404">
+  <meta property="og:description" content="Learn how the web works: what happens between typing a URL and seeing a page, with DNS, HTTP requests, status codes, HTTPS and the roles of browser and server.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/how-the-web-works.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/how-the-web-works.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How the Web Works: Browser, Server, HTTP and DNS | HackEr404">
+  <meta name="twitter:description" content="Learn how the web works: what happens between typing a URL and seeing a page, with DNS, HTTP requests, status codes, HTTPS and the roles of browser and server.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/how-the-web-works.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How the Web Works: Browser, Server, HTTP and DNS", "description": "Learn how the web works: what happens between typing a URL and seeing a page, with DNS, HTTP requests, status codes, HTTPS and the roles of browser and server.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/how-the-web-works.html", "image": "https://techacks404.github.io/404/images/web/how-the-web-works.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "How the Web Works: Browser, Server, HTTP and DNS", "item": "https://techacks404.github.io/404/web-development/how-the-web-works.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between the Internet and the web?", "acceptedAnswer": {"@type": "Answer", "text": "The Internet is the global network that connects computers. The web is one service on it, made of pages and apps delivered over HTTP and viewed in a browser."}}, {"@type": "Question", "name": "Is HTTP the same as HTTPS?", "acceptedAnswer": {"@type": "Answer", "text": "HTTPS is HTTP carried inside a TLS-encrypted connection. The messages look the same, but on the wire they are protected from eavesdropping and tampering."}}, {"@type": "Question", "name": "What does a 404 error mean?", "acceptedAnswer": {"@type": "Answer", "text": "The server was reached and understood the request, but it has no resource at that path. Usually the link is mistyped or the page was moved."}}, {"@type": "Question", "name": "Do I need to learn back-end programming to build websites?", "acceptedAnswer": {"@type": "Answer", "text": "No. HTML, CSS and JavaScript are enough for static sites and many interactive pages. Back-end skills become useful when you need logins, databases or your own APIs."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>How the Web Works: Browser, Server, HTTP and DNS</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html" class="on">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="how-the-web-works">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">9 min read &middot; Updated 20 Dec 2026</span>
+        <h1>How the Web Works: Browser, Server, HTTP and DNS</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Every time you open a website, your browser and a distant computer have a short, structured conversation. Understanding that conversation makes HTML, CSS and JavaScript far easier to learn, because you will know where each piece runs and why it exists.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Explain what a browser, a server and a URL are</li><li>Follow the steps from typing an address to seeing a page</li><li>Read a basic HTTP request and response</li><li>Know common status codes and why HTTPS matters</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#big-picture">The big picture: clients and servers</a></li><li><a href="#url">Anatomy of a URL</a></li><li><a href="#dns">Step 1: DNS turns names into addresses</a></li><li><a href="#connection">Step 2: Connect and secure the channel</a></li><li><a href="#http">Step 3: The HTTP request and response</a></li><li><a href="#render">Step 4: The browser builds the page</a></li><li><a href="#front-back">Front end, back end and static versus dynamic sites</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/how-the-web-works.png" alt="How the Web Works: Browser, Server, HTTP and DNS" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="big-picture">
+<h2>The big picture: clients and servers</h2>
+<p>The web is a service that runs on top of the <a href="../networking/internet.html">Internet</a>. It follows the <strong>client-server model</strong>. A <strong>client</strong> (usually your browser) asks for something, and a <strong>server</strong> (a computer that is always switched on and connected) answers. The server might be a powerful machine in a data centre or a tiny virtual machine rented for a few dollars a month.</p><p>Three words are often mixed up, so keep them apart: the <em>Internet</em> is the global network of networks, the <em>web</em> is the collection of pages and apps reachable over that network using HTTP, and a <em>browser</em> is the program that fetches and displays them. Email, online games and file transfer also use the Internet, but they are not the web. If you want the networking side in more depth, read <a href="../networking/computer-networking.html">Computer Networking</a>.</p><table><thead><tr><th>Role</th><th>Examples</th><th>What it does</th></tr></thead><tbody><tr><td>Client</td><td>Chrome, Firefox, Safari, Edge, a phone app</td><td>Sends requests, renders HTML and CSS, runs JavaScript</td></tr><tr><td>Server</td><td>Nginx, Apache, Node.js, a hosting service</td><td>Receives requests, returns files or generated data</td></tr><tr><td>Network</td><td>Wi-Fi, mobile data, fibre, routers</td><td>Carries the packets between them</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="url">
+<h2>Anatomy of a URL</h2>
+<p>A URL (Uniform Resource Locator) is the address of one resource. Take this example:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>https://www.example.com:443/blog/post.html?page=2&amp;sort=new#comments</code></pre></div><table><thead><tr><th>Part</th><th>Value here</th><th>Meaning</th></tr></thead><tbody><tr><td>Scheme</td><td>https</td><td>Protocol to use. https means HTTP over an encrypted connection</td></tr><tr><td>Host</td><td>www.example.com</td><td>The name of the server (resolved with DNS)</td></tr><tr><td>Port</td><td>443</td><td>Door on the server. 443 is the default for https and 80 for http, so it is normally hidden</td></tr><tr><td>Path</td><td>/blog/post.html</td><td>Which resource on the server</td></tr><tr><td>Query string</td><td>?page=2&amp;sort=new</td><td>Extra parameters as name=value pairs</td></tr><tr><td>Fragment</td><td>#comments</td><td>A position inside the page. It is handled by the browser and is not sent to the server</td></tr></tbody></table><p>When you later build links and forms (see <a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a>) you will write URLs constantly, so it pays to recognise each part.</p>
+</section>
+      <section class="art-sec prose" id="dns">
+<h2>Step 1: DNS turns names into addresses</h2>
+<p>Computers route traffic using IP addresses such as <code>93.184.216.34</code> (IPv4) or longer IPv6 addresses. Humans prefer names. The <strong>Domain Name System (DNS)</strong> is the Internet's phone book that converts <code>www.example.com</code> into an IP address.</p><ol><li>The browser checks its own cache, then the operating system cache.</li><li>If nothing is found, it asks a <em>recursive resolver</em>, usually run by your Internet provider or a public DNS service.</li><li>The resolver, if it does not already know, walks the hierarchy: root servers, then the servers for the top-level domain (such as .com), then the domain's own authoritative servers.</li><li>The answer comes back with a time-to-live (TTL) that says how long it may be cached.</li></ol><p>DNS answers are cached at many levels, which is why a changed DNS record can take minutes or hours to be seen everywhere.</p>
+</section>
+      <section class="art-sec prose" id="connection">
+<h2>Step 2: Connect and secure the channel</h2>
+<p>With the IP address known, the browser opens a TCP connection to the server's port (443 for https). TCP makes sure data arrives complete and in order. For https, a <strong>TLS handshake</strong> follows: the server shows a certificate to prove its identity, and both sides agree on keys used to encrypt everything that follows. Newer HTTP/3 uses QUIC over UDP instead of TCP, but the idea is the same.</p><div class="callout note"><strong>Note</strong><p>HTTPS protects data in transit from being read or changed by someone on the same Wi-Fi. It does not mean the site itself is trustworthy or free of bugs. See <a href="../bug-bounty/bb-web-basics.html">Web Basics for security learners</a> for how testers think about this.</p></div>
+</section>
+      <section class="art-sec prose" id="http">
+<h2>Step 3: The HTTP request and response</h2>
+<p>HTTP (HyperText Transfer Protocol) is a plain-text-style request and response protocol. The browser sends a request, and the server sends one response. A simplified request looks like this:</p><div class="codebox"><div class="code-head"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code>GET /blog/post.html HTTP/1.1
+Host: www.example.com
+Accept: text/html
+User-Agent: Mozilla/5.0 (...)</code></pre></div><p>And a simplified response:</p><div class="codebox"><div class="code-head"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code>HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1256
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt; ... &lt;/html&gt;</code></pre></div><p>The first line of a request holds the <strong>method</strong>, the path and the version. The first line of a response holds the <strong>status code</strong>. Lines after that are <strong>headers</strong> (metadata), then a blank line, then the optional <strong>body</strong>.</p><table><thead><tr><th>Method</th><th>Typical use</th></tr></thead><tbody><tr><td>GET</td><td>Fetch a resource. Should not change data</td></tr><tr><td>POST</td><td>Send data, for example a submitted form</td></tr><tr><td>PUT / PATCH</td><td>Replace or partly update a resource</td></tr><tr><td>DELETE</td><td>Remove a resource</td></tr></tbody></table><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200 OK</td><td>Success</td></tr><tr><td>301 / 302</td><td>Redirect to another URL (permanent / temporary)</td></tr><tr><td>304 Not Modified</td><td>Your cached copy is still fine</td></tr><tr><td>400</td><td>The request was malformed</td></tr><tr><td>401 / 403</td><td>Not authenticated / not allowed</td></tr><tr><td>404 Not Found</td><td>No such resource</td></tr><tr><td>500</td><td>The server failed while handling the request</td></tr></tbody></table>
+</section>
+      <section class="art-sec prose" id="render">
+<h2>Step 4: The browser builds the page</h2>
+<p>The first response is usually an HTML document. The browser reads it from top to bottom and builds a tree called the <strong>DOM</strong>. Whenever it meets a <code>&lt;link rel="stylesheet"&gt;</code>, <code>&lt;script&gt;</code> or <code>&lt;img&gt;</code>, it sends more requests for those files. A normal page may trigger dozens of requests.</p><ul><li><strong>HTML</strong> describes the structure and content.</li><li><strong>CSS</strong> describes how it looks (see <a href="css-basics.html">CSS Basics</a>).</li><li><strong>JavaScript</strong> adds behaviour and can request more data without reloading the page.</li></ul><p>The browser combines the DOM with the CSS rules, works out sizes and positions (layout), and paints pixels on the screen. You can watch every request yourself: open your browser's developer tools (usually F12) and look at the Network tab while reloading a page.</p>
+</section>
+      <section class="art-sec prose" id="front-back">
+<h2>Front end, back end and static versus dynamic sites</h2>
+<p><strong>Front-end</strong> code runs in the browser: HTML, CSS and JavaScript. <strong>Back-end</strong> code runs on the server: it talks to databases, checks logins and builds responses, using languages such as JavaScript (Node.js), Python, PHP, Java or Go.</p><table><thead><tr><th>Type</th><th>How pages are produced</th><th>Example</th></tr></thead><tbody><tr><td>Static site</td><td>Ready-made files are served as they are</td><td>A portfolio on GitHub Pages</td></tr><tr><td>Dynamic site</td><td>The server builds the HTML per request using data</td><td>A shop showing your cart</td></tr><tr><td>Web app / SPA</td><td>JavaScript in the browser fetches data and updates the page</td><td>A webmail client</td></tr></tbody></table><p>This course focuses on the front end, which is all you need to publish a static site for free. When you are ready, <a href="web-dev-setup.html">set up your tools</a> and continue to <a href="html-basics.html">HTML Basics</a>.</p><h3>Practice tasks</h3><ul><li>Open any website, press F12, choose the Network tab, reload, and count how many requests were made and which was first.</li><li>Find a request that returned status 200 and one that returned 304 or 404 if present, and read its headers.</li><li>Write down the scheme, host, path and query string of three URLs you visited today.</li><li>Visit a made-up address like <code>example.com/nothing-here</code> and note the status code you get.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the difference between the Internet and the web?</summary><p>The Internet is the global network that connects computers. The web is one service on it, made of pages and apps delivered over HTTP and viewed in a browser.</p></details><details class="faq"><summary>Is HTTP the same as HTTPS?</summary><p>HTTPS is HTTP carried inside a TLS-encrypted connection. The messages look the same, but on the wire they are protected from eavesdropping and tampering.</p></details><details class="faq"><summary>What does a 404 error mean?</summary><p>The server was reached and understood the request, but it has no resource at that path. Usually the link is mistyped or the page was moved.</p></details><details class="faq"><summary>Do I need to learn back-end programming to build websites?</summary><p>No. HTML, CSS and JavaScript are enough for static sites and many interactive pages. Back-end skills become useful when you need logins, databases or your own APIs.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="web-dev-setup.html"><small>Guide</small><b>Web Development Setup: VS Code and Tools</b></a><a href="html-basics.html"><small>Guide</small><b>HTML Basics: Tags, Elements and Page Structure</b></a><a href="../networking/internet.html"><small>Guide</small><b>The Internet</b></a><a href="../bug-bounty/bb-web-basics.html"><small>Guide</small><b>Web Basics: HTML, JavaScript, APIs, DevTools</b></a></div></section>
+
+      <div class="prevnext"><a href="index.html"><small>&larr; Previous</small><b>Web Development Home</b></a><a class="r" href="web-dev-setup.html"><small>Next &rarr;</small><b>Web Development Setup: VS Code and Tools</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>

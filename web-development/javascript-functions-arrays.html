@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Functions, Arrays and Objects Explained | HackEr404</title>
+  <meta name="description" content="Learn JavaScript functions, arrow functions, arrays, map, filter, reduce, objects and destructuring with practical examples and practice tasks.">
+  <meta name="keywords" content="javascript functions, arrow functions, javascript arrays, map filter reduce, javascript objects, destructuring, spread operator">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/web-development/javascript-functions-arrays.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="JavaScript Functions, Arrays and Objects Explained | HackEr404">
+  <meta property="og:description" content="Learn JavaScript functions, arrow functions, arrays, map, filter, reduce, objects and destructuring with practical examples and practice tasks.">
+  <meta property="og:url" content="https://techacks404.github.io/404/web-development/javascript-functions-arrays.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/web/javascript-functions-arrays.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript Functions, Arrays and Objects Explained | HackEr404">
+  <meta name="twitter:description" content="Learn JavaScript functions, arrow functions, arrays, map, filter, reduce, objects and destructuring with practical examples and practice tasks.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/web/javascript-functions-arrays.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "JavaScript Functions, Arrays and Objects", "description": "Learn JavaScript functions, arrow functions, arrays, map, filter, reduce, objects and destructuring with practical examples and practice tasks.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/web-development/javascript-functions-arrays.html", "image": "https://techacks404.github.io/404/images/web/javascript-functions-arrays.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Web Development", "item": "https://techacks404.github.io/404/web-development/index.html"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Functions, Arrays and Objects", "item": "https://techacks404.github.io/404/web-development/javascript-functions-arrays.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between a parameter and an argument?", "acceptedAnswer": {"@type": "Answer", "text": "A parameter is the variable name in the function definition. An argument is the real value you pass when you call the function."}}, {"@type": "Question", "name": "When should I use an arrow function?", "acceptedAnswer": {"@type": "Answer", "text": "Use arrows for short callbacks such as those in map and filter. Use regular functions for object methods or when you need your own this."}}, {"@type": "Question", "name": "Does map change the original array?", "acceptedAnswer": {"@type": "Answer", "text": "No. map returns a new array and leaves the original untouched. Methods like push, sort and splice do change the original."}}, {"@type": "Question", "name": "What is the difference between map and forEach?", "acceptedAnswer": {"@type": "Answer", "text": "map returns a new array built from the callback results, while forEach returns nothing and is used only for side effects like logging."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../web-development/index.html">Web Development</a> &rsaquo; <span>JavaScript Functions, Arrays and Objects</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="index.html">&#127968; Web Development Roadmap</a></li></ul><h4>Start Here</h4><ul><li><a href="how-the-web-works.html">How the Web Works: Browser, Server, HTTP</a></li><li><a href="web-dev-setup.html">Web Development Setup: VS Code and Tools</a></li></ul><h4>HTML</h4><ul><li><a href="html-basics.html">HTML Basics: Tags, Elements and Page Structure</a></li><li><a href="html-forms-tables.html">HTML Forms, Tables, Images and Links</a></li><li><a href="html-semantic-accessibility.html">Semantic HTML and Accessibility</a></li></ul><h4>CSS</h4><ul><li><a href="css-basics.html">CSS Basics: Selectors, Colors and Text</a></li><li><a href="css-box-model-layout.html">CSS Box Model, Display and Positioning</a></li><li><a href="css-flexbox.html">CSS Flexbox Tutorial</a></li><li><a href="css-grid.html">CSS Grid Tutorial</a></li><li><a href="responsive-design.html">Responsive Web Design and Media Queries</a></li><li><a href="css-variables-animations.html">CSS Variables, Transitions and Animations</a></li></ul><h4>JavaScript</h4><ul><li><a href="javascript-basics.html">JavaScript Basics: Variables, Types and Logic</a></li><li><a href="javascript-functions-arrays.html" class="on">JavaScript Functions, Arrays and Objects</a></li><li><a href="javascript-dom.html">JavaScript DOM: Select and Change Page Content</a></li><li><a href="javascript-events-forms.html">JavaScript Events and Form Handling</a></li><li><a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a></li><li><a href="javascript-es6-modules.html">Modern JavaScript: ES6+ and Modules</a></li></ul><h4>Tools and Publishing</h4><ul><li><a href="git-github-basics.html">Git and GitHub Basics</a></li><li><a href="github-pages-hosting.html">Host a Website Free on GitHub Pages</a></li><li><a href="browser-devtools-debugging.html">Browser DevTools and Debugging</a></li></ul><h4>Quality and Security</h4><ul><li><a href="web-security.html">Web Security Basics for Developers</a></li><li><a href="web-performance-seo.html">Web Performance and Basic SEO</a></li></ul><h4>Projects</h4><ul><li><a href="web-projects.html">Beginner Web Projects to Build</a></li></ul><h4>More</h4><ul><li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux Course</a></li><li><a href="../tools/hacking-tools-index.html">Hacking Tools</a></li></ul></aside>
+    <article class="article" data-lesson="javascript-functions-arrays">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">11 min read &middot; Updated 20 Dec 2026</span>
+        <h1>JavaScript Functions, Arrays and Objects</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 20 Dec 2026 &middot; <strong>Last reviewed 20 Dec 2026</strong> &middot; Reviewed for accuracy</p>
+        <p class="lead">Functions package reusable logic, arrays hold lists and objects group related data. Together they make up most real JavaScript programs. This lesson covers all three, including the array methods map, filter and reduce.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Write function declarations, expressions and arrow functions</li><li>Use parameters, default values, return values and scope</li><li>Create and change arrays and loop with array methods</li><li>Transform data with map, filter and reduce</li><li>Build objects and use destructuring and the spread operator</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#functions">Functions: declare and call</a></li><li><a href="#arrow">Function expressions and arrow functions</a></li><li><a href="#arrays">Arrays: ordered lists</a></li><li><a href="#hof">map, filter, reduce and friends</a></li><li><a href="#objects">Objects: named properties</a></li><li><a href="#modern">Destructuring and the spread operator</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <figure class="hero-fig"><img src="../images/web/javascript-functions-arrays.png" alt="JavaScript Functions, Arrays and Objects" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="functions">
+<h2>Functions: declare and call</h2>
+<p>A function is a named block of code you can run many times. If you are new to variables and conditions, start with <a href="javascript-basics.html">JavaScript Basics</a>.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}
+console.log(greet(&quot;Ravi&quot;));    // Hello, Ravi!
+
+// default parameter
+function power(base, exp = 2) {
+  return base ** exp;
+}
+console.log(power(5));         // 25
+console.log(power(2, 10));     // 1024</code></pre></div><p><code>name</code> is a <em>parameter</em> (the placeholder); <code>"Ravi"</code> is the <em>argument</em> (the actual value). A function without a <code>return</code> gives back <code>undefined</code>. Function declarations are hoisted, meaning you can call them above the line where they are written.</p>
+</section>
+      <section class="art-sec prose" id="arrow">
+<h2>Function expressions and arrow functions</h2>
+<p>Functions are values, so you can store them in variables and pass them around. Arrow functions, added in ES2015 (ES6), are a shorter syntax.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const add = function (a, b) { return a + b; };   // function expression
+const add2 = (a, b) =&gt; a + b;                   // arrow, implicit return
+const square = n =&gt; n * n;                      // one parameter, no brackets needed
+const hello = () =&gt; console.log(&quot;hi&quot;);          // no parameters
+const makeUser = (n) =&gt; ({ name: n, active: true });   // returning an object: wrap in ( )</code></pre></div><table><thead><tr><th>Style</th><th>Hoisted?</th><th>Own <code>this</code>?</th><th>Typical use</th></tr></thead><tbody><tr><td>Declaration</td><td>Yes</td><td>Yes</td><td>Main named functions</td></tr><tr><td>Expression</td><td>No</td><td>Yes</td><td>Assigned or passed around</td></tr><tr><td>Arrow</td><td>No</td><td>No (uses outer <code>this</code>)</td><td>Short callbacks</td></tr></tbody></table><p>Variables created inside a function are <strong>local</strong>: code outside cannot see them. A function can read variables from the scope around it, which is called a <em>closure</em> when the function is returned and keeps those variables alive:</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>function counter() {
+  let count = 0;
+  return () =&gt; ++count;
+}
+const next = counter();
+console.log(next(), next(), next());   // 1 2 3</code></pre></div>
+</section>
+      <section class="art-sec prose" id="arrays">
+<h2>Arrays: ordered lists</h2>
+<p>An array stores values in order. Indexes start at 0.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;];
+console.log(colors[0]);          // &quot;red&quot;
+console.log(colors.length);      // 3
+colors.push(&quot;pink&quot;);             // add to end
+colors.pop();                    // remove from end
+colors.unshift(&quot;black&quot;);         // add to start
+colors.shift();                  // remove from start
+console.log(colors.includes(&quot;green&quot;));   // true
+console.log(colors.indexOf(&quot;blue&quot;));     // 2
+console.log(colors.slice(1, 3));         // [&quot;green&quot;, &quot;blue&quot;] (copy, original unchanged)</code></pre></div><table><thead><tr><th>Method</th><th>Changes original?</th><th>Result</th></tr></thead><tbody><tr><td><code>push / pop / shift / unshift</code></td><td>Yes</td><td>Add or remove ends</td></tr><tr><td><code>splice(start, count)</code></td><td>Yes</td><td>Remove or insert in the middle</td></tr><tr><td><code>slice(a, b)</code></td><td>No</td><td>New sub-array</td></tr><tr><td><code>concat / spread</code></td><td>No</td><td>Join arrays</td></tr><tr><td><code>sort / reverse</code></td><td>Yes</td><td>Reorder (sort compares as strings unless you pass a function)</td></tr></tbody></table><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const nums = [10, 9, 100, 1];
+nums.sort();                    // [1, 10, 100, 9]  surprise: text order
+nums.sort((a, b) =&gt; a - b);     // [1, 9, 10, 100]  numeric order</code></pre></div>
+</section>
+      <section class="art-sec prose" id="hof">
+<h2>map, filter, reduce and friends</h2>
+<p>Instead of writing a loop every time, array methods take a function and do the looping for you. Each of the three below returns a result and leaves the original array alone (except <code>forEach</code>, which returns nothing).</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const prices = [120, 45, 300, 80];
+
+const withTax = prices.map(p =&gt; p * 1.18);          // transform every item
+const big     = prices.filter(p =&gt; p &gt; 100);        // keep matching items: [120, 300]
+const total   = prices.reduce((sum, p) =&gt; sum + p, 0);   // combine into one value: 545
+const first   = prices.find(p =&gt; p &lt; 100);          // 45
+const anyBig  = prices.some(p =&gt; p &gt; 250);          // true
+const allPos  = prices.every(p =&gt; p &gt; 0);           // true
+
+prices.forEach((p, i) =&gt; console.log(i, p));        // just run code for each</code></pre></div><p>They chain nicely: <code>prices.filter(p =&gt; p &gt; 50).map(p =&gt; p * 2).reduce((a, b) =&gt; a + b, 0)</code> reads like a sentence. The function you pass is called a <strong>callback</strong>. The same idea powers events and timers in <a href="javascript-events-forms.html">JavaScript Events and Form Handling</a>.</p>
+</section>
+      <section class="art-sec prose" id="objects">
+<h2>Objects: named properties</h2>
+<p>An object groups related values under keys. It is the natural way to describe one thing, such as a user or a product.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const user = {
+  name: &quot;Asha&quot;,
+  age: 21,
+  skills: [&quot;HTML&quot;, &quot;CSS&quot;],
+  greet() { return `Hi, I am ${this.name}`; }
+};
+
+console.log(user.name);         // dot notation
+console.log(user[&quot;age&quot;]);       // bracket notation (useful with variables)
+user.city = &quot;Pune&quot;;             // add a property
+delete user.age;                // remove one
+console.log(user.greet());
+
+console.log(Object.keys(user));      // [&quot;name&quot;, &quot;skills&quot;, &quot;greet&quot;, &quot;city&quot;]
+console.log(Object.entries(user));   // array of [key, value] pairs</code></pre></div><p>A method is simply a function stored on an object. Inside it, <code>this</code> refers to the object the method was called on. When objects are nested, optional chaining avoids crashes: <code>user.address?.city</code> returns <code>undefined</code> instead of throwing an error if <code>address</code> is missing.</p>
+</section>
+      <section class="art-sec prose" id="modern">
+<h2>Destructuring and the spread operator</h2>
+<p>Destructuring pulls values out of arrays and objects into variables in one line. The spread operator <code>...</code> expands an array or object into another one.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const [first, second] = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;];          // first=&quot;a&quot;, second=&quot;b&quot;
+const { name, skills } = { name: &quot;Asha&quot;, skills: [&quot;JS&quot;] };
+const { age = 18 } = {};                           // default value
+
+const more = [...[&quot;x&quot;, &quot;y&quot;], &quot;z&quot;];                 // [&quot;x&quot;,&quot;y&quot;,&quot;z&quot;]
+const copy = { ...{ a: 1, b: 2 }, b: 99 };         // { a: 1, b: 99 }
+
+function total(...numbers) {                        // rest parameter
+  return numbers.reduce((s, n) =&gt; s + n, 0);
+}
+console.log(total(1, 2, 3, 4));                    // 10</code></pre></div><div class="callout note"><strong>Note</strong><p>Spread makes a <em>shallow</em> copy. Nested objects are still shared between the original and the copy. For deep copies use <code>structuredClone(obj)</code> in modern browsers.</p></div><p>Arrays of objects are everywhere, for example JSON from an API (see <a href="javascript-async-fetch-api.html">JavaScript Async, Promises and the Fetch API</a>). <code>JSON.stringify(obj)</code> turns an object into text, and <code>JSON.parse(text)</code> turns it back.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<p>Try this mini example first: a shopping cart as an array of objects.</p><div class="codebox"><div class="code-head"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const cart = [
+  { item: &quot;Book&quot;, price: 250, qty: 2 },
+  { item: &quot;Pen&quot;,  price: 20,  qty: 5 },
+  { item: &quot;Bag&quot;,  price: 700, qty: 1 }
+];
+const total = cart.reduce((sum, { price, qty }) =&gt; sum + price * qty, 0);
+const names = cart.map(({ item }) =&gt; item);
+console.log(total, names);   // 1300 [&quot;Book&quot;,&quot;Pen&quot;,&quot;Bag&quot;]</code></pre></div><p><strong>Practice tasks</strong></p><ul><li>Write <code>isEven(n)</code> and then use <code>filter</code> to pull the even numbers from 1-20.</li><li>Create an array of five student objects and use <code>map</code> to list names and <code>reduce</code> for the average mark.</li><li>Write a function <code>capitalize(word)</code> and apply it to an array of words with <code>map</code>.</li><li>Sort an array of products by price, ascending then descending, without changing the original (hint: copy with spread first).</li><li>Write <code>makeMultiplier(n)</code> that returns a function multiplying by n, and test it.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>What is the difference between a parameter and an argument?</summary><p>A parameter is the variable name in the function definition. An argument is the real value you pass when you call the function.</p></details><details class="faq"><summary>When should I use an arrow function?</summary><p>Use arrows for short callbacks such as those in map and filter. Use regular functions for object methods or when you need your own this.</p></details><details class="faq"><summary>Does map change the original array?</summary><p>No. map returns a new array and leaves the original untouched. Methods like push, sort and splice do change the original.</p></details><details class="faq"><summary>What is the difference between map and forEach?</summary><p>map returns a new array built from the callback results, while forEach returns nothing and is used only for side effects like logging.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="javascript-basics.html"><small>Guide</small><b>JavaScript Basics: Variables, Types and Logic</b></a><a href="javascript-dom.html"><small>Guide</small><b>JavaScript DOM: Select and Change Page Content</b></a><a href="javascript-es6-modules.html"><small>Guide</small><b>Modern JavaScript: ES6+ and Modules</b></a><a href="javascript-async-fetch-api.html"><small>Guide</small><b>JavaScript Async, Promises and the Fetch API</b></a></div></section>
+
+      <div class="prevnext"><a href="javascript-basics.html"><small>&larr; Previous</small><b>JavaScript Basics: Variables, Types and Logic</b></a><a class="r" href="javascript-dom.html"><small>Next &rarr;</small><b>JavaScript DOM: Select and Change Page Content</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com_" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+</body>
+</html>
