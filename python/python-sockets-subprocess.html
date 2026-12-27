@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Sockets and Subprocess: TCP, UDP and Safe Command Execution | HackEr404</title>
+  <meta name="description" content="Learn Python sockets and subprocess for security: TCP echo server and client, UDP, what refused and timeout mean, and how to avoid command injection. Tested lab code.">
+  <meta name="keywords" content="python socket tutorial, python tcp client server, python udp, python subprocess run safely, command injection python shell=True">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-sockets-subprocess.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python Sockets and Subprocess: TCP, UDP and Safe Command Execution | HackEr404">
+  <meta property="og:description" content="Learn Python sockets and subprocess for security: TCP echo server and client, UDP, what refused and timeout mean, and how to avoid command injection. Tested lab code.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-sockets-subprocess.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python Sockets and Subprocess: TCP, UDP and Safe Command Execution", "description": "Learn Python sockets and subprocess for security: TCP echo server and client, UDP, what refused and timeout mean, and how to avoid command injection. Tested lab code.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-sockets-subprocess.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Python Sockets and Subprocess: TCP, UDP and Safe Command Execution", "item": "https://techacks404.github.io/404/python/python-sockets-subprocess.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why bind to 127.0.0.1 and not 0.0.0.0?", "acceptedAnswer": {"@type": "Answer", "text": "127.0.0.1 accepts connections only from your own device. 0.0.0.0 listens on every network interface, so other devices on your Wi-Fi could connect. Use loopback for lab code."}}, {"@type": "Question", "name": "Why do I get \"Address already in use\"?", "acceptedAnswer": {"@type": "Answer", "text": "The previous run of your server is still holding the port, or the OS keeps it for a short time. Wait a minute, pick another port, or set SO_REUSEADDR as the example does."}}, {"@type": "Question", "name": "What is the difference between subprocess.run and os.system?", "acceptedAnswer": {"@type": "Answer", "text": "subprocess.run lets you pass a safe argument list, capture output, set a timeout and check the exit code. os.system always goes through the shell and gives you almost no control."}}, {"@type": "Question", "name": "Does a refused connection mean the host is up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A refusal is an answer from the host or its OS saying nothing listens there. A timeout, by contrast, usually means a firewall dropped the packet or the host is down."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-for-hackers-roadmap.html">Python for Security</a> &rsaquo; <span>Python Sockets and Subprocess: TCP, UDP and Safe Command Execution</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li><a href="python-for-hackers-roadmap.html">Roadmap and Lab Setup</a></li><li><a href="python-basics-for-security.html">Python Basics for Security</a></li><li><a href="python-files-json-requests.html">Files, JSON and Web Requests</a></li><li class="on"><a href="python-sockets-subprocess.html">Sockets and Subprocess</a></li><li><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li><li><a href="python-lab-mini-projects.html">Lab Mini Projects</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-sockets-subprocess">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">14 min read &middot; Updated 27 Dec 2026</span>
+        <h1>Python Sockets and Subprocess: TCP, UDP and Safe Command Execution</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 27 Dec 2026 &middot; <strong>Code tested on Python 3.13</strong></p>
+        <p class="lead">Sockets are how programs talk over a network, and subprocess is how Python runs other tools. Together they explain how scanners and automation scripts work. You will build a TCP echo server and client on your own device, see what refused and timeout really mean, and learn why shell=True is dangerous.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Write a TCP server and client with the socket module</li><li>Send and receive bytes, and handle UDP</li><li>Tell refused, open and timeout apart</li><li>Run system tools from Python with argument lists and timeouts</li><li>Explain and avoid command injection</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#tcp">TCP in 20 lines: a server and a client</a></li><li><a href="#errors">What connect results mean</a></li><li><a href="#udp">UDP in one minute</a></li><li><a href="#subprocess">Running system tools safely with subprocess</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="tcp">
+<h2>TCP in 20 lines: a server and a client</h2>
+<p>A <strong>socket</strong> is one end of a network connection. TCP sockets give you a reliable stream of bytes. Every scanner, proxy and chat tool is built on this. First the server, which listens on your own machine only (<code>127.0.0.1</code>) and handles one connection:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import socket
+
+HOST, PORT = &quot;127.0.0.1&quot;, 9009
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind((HOST, PORT))
+    srv.listen()
+    print(f&quot;listening on {HOST}:{PORT}&quot;, flush=True)
+    conn, addr = srv.accept()                 # waits for one client
+    with conn:
+        print(&quot;connection from&quot;, addr[0], flush=True)
+        data = conn.recv(1024)                # up to 1024 bytes
+        print(&quot;received:&quot;, data.decode(), flush=True)
+        conn.sendall(b&quot;ECHO: &quot; + data)</code></pre></div><p>Run it in one terminal, then run the client in a second one:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import socket
+
+with socket.create_connection((&quot;127.0.0.1&quot;, 9009), timeout=3) as s:
+    s.sendall(b&quot;hello lab&quot;)
+    print(&quot;server said:&quot;, s.recv(1024).decode())</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 echo_client.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>server said: ECHO: hello lab</code></pre></div><p>And the server terminal shows:</p><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>listening on 127.0.0.1:9009
+connection from 127.0.0.1
+received: hello lab</code></pre></div><p>Three things to remember: sockets send <strong>bytes</strong>, not strings (<code>b"..."</code>, <code>.encode()</code>, <code>.decode()</code>); <code>recv()</code> may return less than you expect; and the server must <code>bind</code> before it can <code>listen</code>.</p>
+</section>
+      <section class="art-sec prose" id="errors">
+<h2>What connect results mean</h2>
+<p>When you connect, three things can happen, and they mean different things. A scanner is just a loop around this idea.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import socket
+
+for port in (9009, 9010):
+    try:
+        with socket.create_connection((&quot;127.0.0.1&quot;, port), timeout=1):
+            print(port, &quot;open&quot;)
+    except ConnectionRefusedError:
+        print(port, &quot;closed (connection refused)&quot;)
+    except socket.timeout:
+        print(port, &quot;filtered or slow (timeout)&quot;)
+    except OSError as e:
+        print(port, &quot;error:&quot;, e)</code></pre></div><p>With the echo server running (port 9009) and nothing on 9010:</p><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>9009 open
+9010 closed (connection refused)</code></pre></div><table><thead><tr><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td>Connected</td><td>Something is listening and accepted the handshake</td></tr><tr><td>Connection refused</td><td>The host answered, and no program listens on that port</td></tr><tr><td>Timeout</td><td>Nothing answered: a firewall dropped the packet, or the host is down</td></tr></tbody></table><p>Always set a timeout, otherwise a filtered port can make your script wait for minutes.</p>
+</section>
+      <section class="art-sec prose" id="udp">
+<h2>UDP in one minute</h2>
+<p>UDP has no connection and no delivery guarantee. It is used by DNS, VoIP and games. Here a sender and receiver run in one script using a thread:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import socket, threading
+
+rx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+rx.bind((&quot;127.0.0.1&quot;, 0))                 # port 0 = pick any free port
+port = rx.getsockname()[1]
+
+def listen():
+    data, addr = rx.recvfrom(1024)
+    print(&quot;got:&quot;, data.decode())
+
+t = threading.Thread(target=listen); t.start()
+tx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+tx.sendto(b&quot;ping over UDP&quot;, (&quot;127.0.0.1&quot;, port))
+t.join(); tx.close(); rx.close()</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 udp_demo.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>got: ping over UDP</code></pre></div><p>This is also why UDP scanning is slow and unreliable: silence can mean "open", "filtered" or "lost".</p>
+</section>
+      <section class="art-sec prose" id="subprocess">
+<h2>Running system tools safely with subprocess</h2>
+<p>Sometimes the best tool already exists (<code>nmap</code>, <code>ping</code>, <code>whois</code>). Python can run it and read the output. Do it with an <strong>argument list</strong>, a timeout and error handling:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import subprocess
+
+def run(cmd, timeout=10):
+    &quot;&quot;&quot;Run a command given as a LIST. Returns (ok, output).&quot;&quot;&quot;
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except FileNotFoundError:
+        return False, f&quot;tool not found: {cmd[0]}&quot;
+    except subprocess.TimeoutExpired:
+        return False, f&quot;timed out after {timeout}s&quot;
+    return r.returncode == 0, (r.stdout + r.stderr).strip()
+
+print(run([&quot;python3&quot;, &quot;--version&quot;]))
+print(run([&quot;nmap&quot;, &quot;--version&quot;]))                 # not installed here
+print(run([&quot;python3&quot;, &quot;-c&quot;, &quot;import time; time.sleep(5)&quot;], timeout=1))</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>(True, &#x27;Python 3.13.18&#x27;)
+(False, &#x27;tool not found: nmap&#x27;)
+(False, &#x27;timed out after 1s&#x27;)</code></pre></div><h3>Why never to build commands from strings</h3><p>With <code>shell=True</code> the whole string goes to the shell, so any <code>;</code>, <code>&amp;&amp;</code> or <code>$( )</code> in user input becomes a new command. This is <strong>command injection</strong>, one of the oldest web bugs. Watch what harmless <code>echo</code> does with it:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import subprocess
+
+host = &quot;127.0.0.1; echo INJECTED&quot;      # what a hostile user might type
+
+print(&quot;--- shell=True with a string (DANGEROUS) ---&quot;)
+subprocess.run(f&quot;echo pinging {host}&quot;, shell=True)
+
+print(&quot;--- list of arguments (SAFE) ---&quot;)
+subprocess.run([&quot;echo&quot;, &quot;pinging&quot;, host])</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>--- shell=True with a string (DANGEROUS) ---
+pinging 127.0.0.1
+INJECTED
+--- list of arguments (SAFE) ---
+pinging 127.0.0.1; echo INJECTED</code></pre></div><p>The first run executed a second command (<code>INJECTED</code> printed on its own line). The second treated the whole text as one harmless argument. Rule: pass a list, and validate input first (for example with <code>ipaddress.ip_address()</code> from <a href="python-basics-for-security.html">lesson 1</a>).</p><div class="callout warn"><strong>Do not wrap tools to hit other people</strong><p>A Python wrapper around Nmap or Hydra is a good learning project when it targets your own lab. Pointing it at servers you have no permission for is illegal, however small the script is.</p></div>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Make the echo server loop and handle many messages until the client sends <code>quit</code>.</li><li>Use <code>socket.gethostbyname("localhost")</code> and <code>socket.getfqdn()</code> and explain the results.</li><li>Write <code>wait_for_port.py</code> that retries a port every second for 10 seconds and reports when it opens.</li><li>Wrap <code>ping -c 1 127.0.0.1</code> (or <code>ping -n 1</code> on Windows) with the safe <code>run()</code> helper and print only the time.</li><li>Add <code>ipaddress.ip_address(host)</code> validation to the helper so that <code>127.0.0.1; echo x</code> is rejected before any command runs.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Why bind to 127.0.0.1 and not 0.0.0.0?</summary><p>127.0.0.1 accepts connections only from your own device. 0.0.0.0 listens on every network interface, so other devices on your Wi-Fi could connect. Use loopback for lab code.</p></details><details class="faq"><summary>Why do I get &quot;Address already in use&quot;?</summary><p>The previous run of your server is still holding the port, or the OS keeps it for a short time. Wait a minute, pick another port, or set <code>SO_REUSEADDR</code> as the example does.</p></details><details class="faq"><summary>What is the difference between subprocess.run and os.system?</summary><p><code>subprocess.run</code> lets you pass a safe argument list, capture output, set a timeout and check the exit code. <code>os.system</code> always goes through the shell and gives you almost no control.</p></details><details class="faq"><summary>Does a refused connection mean the host is up?</summary><p>Yes. A refusal is an answer from the host or its OS saying nothing listens there. A timeout, by contrast, usually means a firewall dropped the packet or the host is down.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="python-files-json-requests.html"><small>Guide</small><b>Files, JSON and Web Requests</b></a><a href="python-port-scanner-hash-checker.html"><small>Guide</small><b>Python Port Scanner and File Hash Checker</b></a><a href="../networking/networking-basics.html"><small>Guide</small><b>Networking Basics</b></a><a href="../tools/nmap-tutorial-1.html"><small>Guide</small><b>Nmap Tutorial</b></a></div></section>
+
+      <div class="prevnext"><a href="python-files-json-requests.html"><small>&larr; Previous</small><b>Files, JSON and Web Requests</b></a><a class="r" href="python-port-scanner-hash-checker.html"><small>Next &rarr;</small><b>Python Port Scanner and File Hash Checker</b></a></div>
+    </article></div>
+  </div></section>
+
+        <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+<footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

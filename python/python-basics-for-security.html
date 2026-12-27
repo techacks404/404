@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Basics for Security: Variables, Loops, Functions and Errors | HackEr404</title>
+  <meta name="description" content="Learn the Python basics ethical hackers need: variables, lists, dicts, loops, functions and error handling, with tested code and a mini IP classifier project.">
+  <meta name="keywords" content="python basics for hackers, python for cyber security beginners, python dictionaries loops functions, python ipaddress module, python error handling">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-basics-for-security.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python Basics for Security: Variables, Loops, Functions and Errors | HackEr404">
+  <meta property="og:description" content="Learn the Python basics ethical hackers need: variables, lists, dicts, loops, functions and error handling, with tested code and a mini IP classifier project.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-basics-for-security.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python Basics for Security: Variables, Loops, Functions and Errors", "description": "Learn the Python basics ethical hackers need: variables, lists, dicts, loops, functions and error handling, with tested code and a mini IP classifier project.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-basics-for-security.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Python Basics for Security: Variables, Loops, Functions and Errors", "item": "https://techacks404.github.io/404/python/python-basics-for-security.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Python version should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Python 3.9 or newer. All code here was run on Python 3.13, and uses only the standard library."}}, {"@type": "Question", "name": "What is the difference between a list and a set?", "acceptedAnswer": {"@type": "Answer", "text": "A list keeps order and allows duplicates. A set drops duplicates and has no order, but checking x in my_set is very fast. Use a set when you only care whether something is present."}}, {"@type": "Question", "name": "Why use f-strings instead of + to join text?", "acceptedAnswer": {"@type": "Answer", "text": "f-strings are shorter, handle numbers without converting them, and are easier to read: f\"{host}:{port}\" instead of host + \":\" + str(port)."}}, {"@type": "Question", "name": "Why does my script say IndentationError?", "acceptedAnswer": {"@type": "Answer", "text": "Python uses indentation to group code. Use four spaces everywhere and never mix tabs and spaces. Most editors, including Acode, can show whitespace."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-for-hackers-roadmap.html">Python for Security</a> &rsaquo; <span>Python Basics for Security: Variables, Loops, Functions and Errors</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li><a href="python-for-hackers-roadmap.html">Roadmap and Lab Setup</a></li><li class="on"><a href="python-basics-for-security.html">Python Basics for Security</a></li><li><a href="python-files-json-requests.html">Files, JSON and Web Requests</a></li><li><a href="python-sockets-subprocess.html">Sockets and Subprocess</a></li><li><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li><li><a href="python-lab-mini-projects.html">Lab Mini Projects</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-basics-for-security">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">12 min read &middot; Updated 27 Dec 2026</span>
+        <h1>Python Basics for Security: Variables, Loops, Functions and Errors</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 27 Dec 2026 &middot; <strong>Code tested on Python 3.13</strong></p>
+        <p class="lead">This lesson covers only the Python you will actually use in security scripts: data types, collections, loops, functions and error handling. Every example is short, runs offline and prints the real output shown on this page. It ends with a small IP classifier you can reuse later.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Use variables, f-strings, lists, dicts and sets</li><li>Loop and branch to classify data</li><li>Write small functions that validate their input</li><li>Catch specific errors instead of crashing</li><li>Build an IP address classifier with the ipaddress module</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#vars">Variables, strings and f-strings</a></li><li><a href="#collections">Lists, dictionaries and sets</a></li><li><a href="#loops">Loops and conditions</a></li><li><a href="#functions">Functions: write once, reuse everywhere</a></li><li><a href="#errors">Handling errors without hiding them</a></li><li><a href="#project">Mini project: an IP classifier</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="vars">
+<h2>Variables, strings and f-strings</h2>
+<p>A variable is a name for a value. Python figures out the type itself. Strings can be joined with an <strong>f-string</strong>, which is the cleanest way to build output.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>host = &quot;127.0.0.1&quot;      # str
+port = 8080             # int
+timeout = 0.5           # float
+is_open = False         # bool
+
+print(f&quot;Checking {host}:{port} (timeout {timeout}s)&quot;)
+print(type(host).__name__, type(port).__name__, type(timeout).__name__, type(is_open).__name__)
+print(host.upper(), len(host), host.split(&quot;.&quot;))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 basics1.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Checking 127.0.0.1:8080 (timeout 0.5s)
+str int float bool
+127.0.0.1 9 [&#x27;127&#x27;, &#x27;0&#x27;, &#x27;0&#x27;, &#x27;1&#x27;]</code></pre></div><p>Strings have many helpers. The ones you will use most in security scripts: <code>.split()</code>, <code>.strip()</code>, <code>.lower()</code>, <code>.startswith()</code> and the <code>in</code> test (<code>"admin" in line</code>).</p>
+</section>
+      <section class="art-sec prose" id="collections">
+<h2>Lists, dictionaries and sets</h2>
+<p>These three hold almost all the data you will handle. A <strong>list</strong> keeps order, a <strong>dict</strong> maps a key to a value, a <strong>set</strong> keeps unique items only, which is perfect for removing duplicate IPs.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>ports = [22, 80, 443, 80, 22]          # list (with duplicates)
+services = {22: &quot;ssh&quot;, 80: &quot;http&quot;, 443: &quot;https&quot;}   # dict
+unique = set(ports)                     # set removes duplicates
+
+print(&quot;list  :&quot;, ports)
+print(&quot;set   :&quot;, sorted(unique))
+print(&quot;name of 443:&quot;, services[443])
+print(&quot;name of 21 :&quot;, services.get(21, &quot;unknown&quot;))   # .get avoids KeyError
+ports.append(8080)
+print(&quot;count of 80:&quot;, ports.count(80), &quot;| total:&quot;, len(ports))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 basics2.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>list  : [22, 80, 443, 80, 22]
+set   : [22, 80, 443]
+name of 443: https
+name of 21 : unknown
+count of 80: 2 | total: 6</code></pre></div><div class="callout note"><strong>Use .get() for lookups that may be missing</strong><p><code>services[21]</code> would crash with <code>KeyError</code> because 21 is not in the dict. <code>services.get(21, "unknown")</code> returns a default instead. You will use this constantly when reading data you do not control.</p></div>
+</section>
+      <section class="art-sec prose" id="loops">
+<h2>Loops and conditions</h2>
+<p><code>for</code> repeats over a collection. <code>if</code> / <code>elif</code> / <code>else</code> chooses a branch. Put them together and you can classify data.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>services = {22: &quot;ssh&quot;, 23: &quot;telnet&quot;, 80: &quot;http&quot;, 443: &quot;https&quot;, 3389: &quot;rdp&quot;}
+risky = {23: &quot;sends passwords in clear text&quot;, 3389: &quot;common brute-force target&quot;}
+
+for port, name in services.items():
+    if port in risky:
+        print(f&quot;[!] {port:&lt;5}{name:&lt;7} -&gt; {risky[port]}&quot;)
+    elif port == 443:
+        print(f&quot;[+] {port:&lt;5}{name:&lt;7} -&gt; encrypted web&quot;)
+    else:
+        print(f&quot;[ ] {port:&lt;5}{name:&lt;7}&quot;)
+
+# range() and enumerate()
+for i, p in enumerate(range(8000, 8003), start=1):
+    print(i, p)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 basics3.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>[ ] 22   ssh    
+[!] 23   telnet  -&gt; sends passwords in clear text
+[ ] 80   http   
+[+] 443  https   -&gt; encrypted web
+[!] 3389 rdp     -&gt; common brute-force target
+1 8000
+2 8001
+3 8002</code></pre></div>
+</section>
+      <section class="art-sec prose" id="functions">
+<h2>Functions: write once, reuse everywhere</h2>
+<p>A function wraps steps behind a name. Give it inputs (parameters) and return a result. Short functions that do one thing are easier to test and to trust.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>def is_valid_port(value):
+    &quot;&quot;&quot;True if value is a whole number from 1 to 65535.&quot;&quot;&quot;
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        return False
+    return 1 &lt;= n &lt;= 65535
+
+for v in [22, &quot;443&quot;, &quot;70000&quot;, &quot;abc&quot;, 0, None]:
+    print(repr(v).ljust(8), is_valid_port(v))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 basics4.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>22       True
+&#x27;443&#x27;    True
+&#x27;70000&#x27;  False
+&#x27;abc&#x27;    False
+0        False
+None     False</code></pre></div><p>Notice the <strong>docstring</strong> (the text in triple quotes). It documents the function and shows up in <code>help(is_valid_port)</code>. Also note that the function never trusts its input: it accepts strings, rejects junk, and does not crash.</p>
+</section>
+      <section class="art-sec prose" id="errors">
+<h2>Handling errors without hiding them</h2>
+<p>Security scripts deal with bad input, closed ports and missing files all day. Wrap only the risky line in <code>try</code>, catch the specific error, and say what happened.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import json
+
+def read_config(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        print(f&quot;[error] {path} not found&quot;)
+    except json.JSONDecodeError as e:
+        print(f&quot;[error] {path} is not valid JSON: {e.msg} (line {e.lineno})&quot;)
+    return {}
+
+open(&quot;bad.json&quot;, &quot;w&quot;).write(&#x27;{&quot;host&quot;: &quot;127.0.0.1&quot;,}&#x27;)   # trailing comma = invalid
+print(read_config(&quot;missing.json&quot;))
+print(read_config(&quot;bad.json&quot;))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 basics5.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>[error] missing.json not found
+{}
+[error] bad.json is not valid JSON: Illegal trailing comma before end of object (line 1)
+{}</code></pre></div><div class="callout warn"><strong>Avoid a bare except</strong><p><code>except:</code> with nothing after it swallows every error, including Ctrl+C and typos in your own code. Always name the error you expect.</p></div>
+</section>
+      <section class="art-sec prose" id="project">
+<h2>Mini project: an IP classifier</h2>
+<p>Put it all together. The standard library module <code>ipaddress</code> already knows about private, loopback and reserved ranges. This script reads addresses, rejects junk and sorts each one into a group.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import ipaddress, sys
+
+def classify(text):
+    try:
+        ip = ipaddress.ip_address(text.strip())
+    except ValueError:
+        return &quot;invalid&quot;
+    if ip.is_loopback:   return &quot;loopback&quot;
+    if ip.is_private:    return &quot;private&quot;
+    if ip.is_multicast:  return &quot;multicast&quot;
+    if ip.is_reserved:   return &quot;reserved&quot;
+    return &quot;public&quot;
+
+samples = sys.argv[1:] or [&quot;127.0.0.1&quot;, &quot;192.168.1.20&quot;, &quot;10.0.0.5&quot;,
+                           &quot;8.8.8.8&quot;, &quot;224.0.0.1&quot;, &quot;300.1.1.1&quot;, &quot;::1&quot;]
+for s in samples:
+    print(f&quot;{s:&lt;14} {classify(s)}&quot;)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 ipcheck.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>127.0.0.1      loopback
+192.168.1.20   private
+10.0.0.5       private
+8.8.8.8        public
+224.0.0.1      multicast
+300.1.1.1      invalid
+::1            loopback</code></pre></div><p>Run it with your own addresses: <code>python3 ipcheck.py 192.168.0.1 1.1.1.1</code>. The same idea is the first step of any scanner: decide which addresses are safe to touch. See <a href="../ip-address/types-of-ip-address.html">types of IP address</a> for the ranges behind this.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Change <code>classify()</code> to also return <code>link-local</code> for addresses like <code>169.254.1.1</code> (hint: <code>ip.is_link_local</code>).</li><li>Write <code>parse_ports("22,80,8000-8003")</code> that returns <code>[22, 80, 8000, 8001, 8002, 8003]</code> and rejects out-of-range numbers.</li><li>Make <code>ipcheck.py</code> read addresses from a text file, one per line, and skip blank lines.</li><li>Count how many addresses of each class you have and print the totals using a dict.</li><li>Break each script on purpose (wrong type, missing file) and read the error message from the bottom up.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Which Python version should I use?</summary><p>Python 3.9 or newer. All code here was run on Python 3.13, and uses only the standard library.</p></details><details class="faq"><summary>What is the difference between a list and a set?</summary><p>A list keeps order and allows duplicates. A set drops duplicates and has no order, but checking <code>x in my_set</code> is very fast. Use a set when you only care whether something is present.</p></details><details class="faq"><summary>Why use f-strings instead of + to join text?</summary><p>f-strings are shorter, handle numbers without converting them, and are easier to read: <code>f"{host}:{port}"</code> instead of <code>host + ":" + str(port)</code>.</p></details><details class="faq"><summary>Why does my script say IndentationError?</summary><p>Python uses indentation to group code. Use four spaces everywhere and never mix tabs and spaces. Most editors, including Acode, can show whitespace.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="python-for-hackers-roadmap.html"><small>Guide</small><b>Python for Ethical Hackers: Roadmap</b></a><a href="python-files-json-requests.html"><small>Guide</small><b>Files, JSON and Web Requests</b></a><a href="../ip-address/types-of-ip-address.html"><small>Guide</small><b>Types of IP Address</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a></div></section>
+
+      <div class="prevnext"><a href="python-for-hackers-roadmap.html"><small>&larr; Previous</small><b>Python for Ethical Hackers: Roadmap and Lab Setup</b></a><a class="r" href="python-files-json-requests.html"><small>Next &rarr;</small><b>Files, JSON and Web Requests</b></a></div>
+    </article></div>
+  </div></section>
+
+        <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+<footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

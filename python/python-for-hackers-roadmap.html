@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python for Ethical Hackers: Roadmap and Lab Setup | HackEr404</title>
+  <meta name="description" content="Start Python for ethical hacking and cyber security: why Python, safe lab rules, 5-minute setup on Termux, Kali or Windows, and a 6-lesson learning path.">
+  <meta name="keywords" content="python for hackers, python for ethical hacking, python for cyber security, python hacking roadmap, learn python security, python termux kali">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-for-hackers-roadmap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python for Ethical Hackers: Roadmap and Lab Setup | HackEr404">
+  <meta property="og:description" content="Start Python for ethical hacking and cyber security: why Python, safe lab rules, 5-minute setup on Termux, Kali or Windows, and a 6-lesson learning path.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-for-hackers-roadmap.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python for Ethical Hackers: Roadmap and Lab Setup", "description": "Start Python for ethical hacking and cyber security: why Python, safe lab rules, 5-minute setup on Termux, Kali or Windows, and a 6-lesson learning path.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Python for Ethical Hackers: Roadmap and Lab Setup", "item": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to know programming before starting?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lesson 1 starts from variables. If you can follow a recipe, you can follow these lessons. Expect the first week to feel slow; it speeds up quickly."}}, {"@type": "Question", "name": "Can I really learn this on an Android phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Termux gives you a full Python 3, and an editor like Acode or Nano is enough. Everything in this course is plain text scripts, so no big screen is needed."}}, {"@type": "Question", "name": "Python 2 or Python 3?", "acceptedAnswer": {"@type": "Answer", "text": "Python 3 only. Python 2 has been unsupported since 2020. If an old tutorial says print \"hello\" without brackets, it is Python 2 code."}}, {"@type": "Question", "name": "Is it legal to write security tools in Python?", "acceptedAnswer": {"@type": "Answer", "text": "Writing and learning is fine. Using them on systems you do not own or have written permission to test is what breaks the law. Keep to your own lab."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-for-hackers-roadmap.html">Python for Security</a> &rsaquo; <span>Python for Ethical Hackers: Roadmap and Lab Setup</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li class="on"><a href="python-for-hackers-roadmap.html">Roadmap and Lab Setup</a></li><li><a href="python-basics-for-security.html">Python Basics for Security</a></li><li><a href="python-files-json-requests.html">Files, JSON and Web Requests</a></li><li><a href="python-sockets-subprocess.html">Sockets and Subprocess</a></li><li><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li><li><a href="python-lab-mini-projects.html">Lab Mini Projects</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-for-hackers-roadmap">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">7 min read &middot; Updated 27 Dec 2026</span>
+        <h1>Python for Ethical Hackers: Roadmap and Lab Setup</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 27 Dec 2026 &middot; <strong>Code tested on Python 3.13</strong></p>
+        <p class="lead">Python is the most useful first language for security work, and you can learn the useful part on a phone. This page gives you the roadmap, the lab rules and a 5-minute setup, then points you to six hands-on lessons that all run safely on your own machine.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Know what Python is used for in security work</li><li>Set up Python and a virtual environment on Termux, Kali or Windows</li><li>Follow a 6-lesson path from basics to real tools</li><li>Practise only on systems you own or may test</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#why">Why Python for ethical hacking</a></li><li><a href="#rules">Ground rules (read this first)</a></li><li><a href="#setup">Set up your lab in 5 minutes</a></li><li><a href="#first">Your first security script</a></li><li><a href="#path">The learning path</a></li><li><a href="#tips">How to learn without getting stuck</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="why">
+<h2>Why Python for ethical hacking</h2>
+<p>Almost every security tool you meet is either written in Python or has a Python library: Scapy for packets, Impacket for Windows protocols, pwntools for exploit practice, and hundreds of small scripts on GitHub. Python is also the quickest way to <strong>automate a boring job</strong>: read a log, call an API, hash 500 files, check 40 URLs. You write less code than in C or Java, and it runs the same in Termux, Kali and Windows.</p><p>Learning Python does not make you a hacker by itself. It makes you someone who can read other people's tools, fix them, and build small ones when nothing fits. That is the skill employers and bug bounty programs notice.</p>
+</section>
+      <section class="art-sec prose" id="rules">
+<h2>Ground rules (read this first)</h2>
+<div class="callout warn"><strong>Lab-first, permission-first</strong><p>Every script in this course runs against <code>127.0.0.1</code>, files you create, or services you started yourself. Do not point scanners, login testers or request loops at someone else's server. Without written permission that can be illegal, and many hosting providers will ban you. If you want real targets, use a bug bounty programme and stay inside its scope.</p></div><p>Two habits that will save you later: keep every project in its own folder, and never paste real passwords, API keys or tokens into code. Read them from environment variables or a separate file that is not uploaded to GitHub.</p>
+</section>
+      <section class="art-sec prose" id="setup">
+<h2>Set up your lab in 5 minutes</h2>
+<p>You need Python 3.9 or newer and a text editor. Pick one:</p><ul><li><strong>Android (Termux):</strong> follow <a href="../termux/termux-python-setup.html">Python in Termux: Setup, pip and Virtualenv</a>. Acode or Nano is enough as an editor.</li><li><strong>Kali / Ubuntu:</strong> Python 3 is already installed. Check with the command below.</li><li><strong>Windows:</strong> install Python from python.org and tick "Add Python to PATH". Use <code>python</code> instead of <code>python3</code>.</li></ul><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 --version</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Python 3.13.18</code></pre></div><p>Now make a project folder and a virtual environment. A virtual environment keeps the libraries of one project away from the others, so nothing breaks when you install something new.</p><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p ~/pysec &amp;&amp; cd ~/pysec
+python3 -m venv .venv
+source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install requests          # the only extra library used in this course</code></pre></div><p>Your prompt now starts with <code>(.venv)</code>. Run <code>deactivate</code> to leave. Everything except one optional example in this course uses only the standard library, so it also works offline.</p>
+</section>
+      <section class="art-sec prose" id="first">
+<h2>Your first security script</h2>
+<p>Create <code>hello_sec.py</code>. It prints your Python version, your operating system and whether the loopback address is valid. Small, but it proves your setup works.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import platform, ipaddress, sys
+
+print(&quot;Python :&quot;, sys.version.split()[0])
+print(&quot;System :&quot;, platform.system())
+addr = ipaddress.ip_address(&quot;127.0.0.1&quot;)
+print(&quot;127.0.0.1 is loopback:&quot;, addr.is_loopback)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 hello_sec.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Python : 3.13.18
+System : Linux
+127.0.0.1 is loopback: True</code></pre></div><p>If you see output like this, you are ready. If you get <code>command not found</code>, Python is not on your PATH; use the setup links above.</p>
+</section>
+      <section class="art-sec prose" id="path">
+<h2>The learning path</h2>
+<p>Follow the lessons in order. Each one adds a skill the next one needs, and ends with practice tasks.</p><table><thead><tr><th>#</th><th>Lesson</th><th>You will be able to</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="python-basics-for-security.html">Python Basics for Security</a></td><td>Use variables, lists, dicts, loops, functions and error handling</td></tr>
+<tr><td>2</td><td><a href="python-files-json-requests.html">Files, JSON and Web Requests</a></td><td>Read logs, write JSON and CSV, check HTTP security headers</td></tr>
+<tr><td>3</td><td><a href="python-sockets-subprocess.html">Sockets and Subprocess</a></td><td>Talk TCP, run system tools safely from Python</td></tr>
+<tr><td>4</td><td><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></td><td>Build a threaded scanner and a file integrity monitor</td></tr>
+<tr><td>5</td><td><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></td><td>Turn raw logs into reports and wrap an API</td></tr>
+<tr><td>6</td><td><a href="python-lab-mini-projects.html">Lab Mini Projects</a></td><td>Password checker, salted hashing demo, IOC extractor, duplicate finder</td></tr>
+</tbody></table><p>After that, move on to <a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation for bug bounty</a>.</p>
+</section>
+      <section class="art-sec prose" id="tips">
+<h2>How to learn without getting stuck</h2>
+<ul><li><strong>Type the code, do not only paste it.</strong> Typing makes you notice every colon and bracket.</li><li><strong>Read the error from the bottom up.</strong> The last line tells you what went wrong, the line above tells you where.</li><li><strong>Change one thing at a time</strong> and run again. Break the script on purpose to see which error you get.</li><li><strong>Use <code>help()</code> and <code>dir()</code></strong> in the Python shell: <code>help(str.split)</code> explains a function without leaving the terminal.</li><li><strong>Finish the practice tasks.</strong> Reading feels like learning; writing code is learning.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Do I need to know programming before starting?</summary><p>No. Lesson 1 starts from variables. If you can follow a recipe, you can follow these lessons. Expect the first week to feel slow; it speeds up quickly.</p></details><details class="faq"><summary>Can I really learn this on an Android phone?</summary><p>Yes. Termux gives you a full Python 3, and an editor like Acode or Nano is enough. Everything in this course is plain text scripts, so no big screen is needed.</p></details><details class="faq"><summary>Python 2 or Python 3?</summary><p>Python 3 only. Python 2 has been unsupported since 2020. If an old tutorial says <code>print "hello"</code> without brackets, it is Python 2 code.</p></details><details class="faq"><summary>Is it legal to write security tools in Python?</summary><p>Writing and learning is fine. Using them on systems you do not own or have written permission to test is what breaks the law. Keep to your own lab.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="../termux/termux-python-setup.html"><small>Guide</small><b>Python in Termux: Setup, pip and Virtualenv</b></a><a href="python-basics-for-security.html"><small>Guide</small><b>Python Basics for Security</b></a><a href="../bug-bounty/bb-legal-scope-ethics.html"><small>Guide</small><b>Legal Scope and Ethics</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a></div></section>
+
+      <div class="prevnext"><a href="../termux/termux-python-setup.html"><small>&larr; Previous</small><b>Python in Termux: Setup, pip and Virtualenv</b></a><a class="r" href="python-basics-for-security.html"><small>Next &rarr;</small><b>Python Basics for Security</b></a></div>
+    </article></div>
+  </div></section>
+
+        <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+<footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

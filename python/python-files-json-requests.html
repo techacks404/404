@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Files, JSON and Web Requests for Security Scripts | HackEr404</title>
+  <meta name="description" content="Read logs, count failed logins, save JSON and CSV, and build an HTTP security header checker with urllib and requests in Python. Tested code, safe local lab.">
+  <meta name="keywords" content="python read log file, python json csv, python http security headers checker, python urllib requests, python log analysis for beginners">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-files-json-requests.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python Files, JSON and Web Requests for Security Scripts | HackEr404">
+  <meta property="og:description" content="Read logs, count failed logins, save JSON and CSV, and build an HTTP security header checker with urllib and requests in Python. Tested code, safe local lab.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-files-json-requests.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python Files, JSON and Web Requests for Security Scripts", "description": "Read logs, count failed logins, save JSON and CSV, and build an HTTP security header checker with urllib and requests in Python. Tested code, safe local lab.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-files-json-requests.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Python Files, JSON and Web Requests for Security Scripts", "item": "https://techacks404.github.io/404/python/python-files-json-requests.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use urllib or requests?", "acceptedAnswer": {"@type": "Answer", "text": "Use requests for real projects, it is shorter and friendlier. Use urllib when you cannot install packages, such as on a locked-down machine. Both work for the examples here."}}, {"@type": "Question", "name": "Why use documentation IP addresses in the sample log?", "acceptedAnswer": {"@type": "Answer", "text": "Ranges like 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 are reserved for examples and never belong to real machines, so nobody is accidentally named in your tutorial or your notes."}}, {"@type": "Question", "name": "Is checking security headers a vulnerability scan?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads headers the server already sends to every visitor. It tells you about missing hardening, not about exploitable bugs."}}, {"@type": "Question", "name": "Why does the script close the file with \"with\"?", "acceptedAnswer": {"@type": "Answer", "text": "Open files can lock data, leak memory and stop other programs from reading them. with guarantees the file closes, even on an error."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-for-hackers-roadmap.html">Python for Security</a> &rsaquo; <span>Python Files, JSON and Web Requests for Security Scripts</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li><a href="python-for-hackers-roadmap.html">Roadmap and Lab Setup</a></li><li><a href="python-basics-for-security.html">Python Basics for Security</a></li><li class="on"><a href="python-files-json-requests.html">Files, JSON and Web Requests</a></li><li><a href="python-sockets-subprocess.html">Sockets and Subprocess</a></li><li><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li><li><a href="python-lab-mini-projects.html">Lab Mini Projects</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-files-json-requests">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">15 min read &middot; Updated 27 Dec 2026</span>
+        <h1>Python Files, JSON and Web Requests for Security Scripts</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 27 Dec 2026 &middot; <strong>Code tested on Python 3.13</strong></p>
+        <p class="lead">Most security work is reading data, finding the interesting part and saving the result. This lesson shows how to read log files, count failed logins, write JSON and CSV reports, and check HTTP security headers, all against files and a web server running on your own device.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Read files safely with with and pathlib</li><li>Count events with Counter and regular expressions</li><li>Export results as JSON and CSV</li><li>Fetch a URL with urllib and with requests</li><li>Check which security headers a site sends</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#files">Reading files the safe way</a></li><li><a href="#count">Count things with a dictionary</a></li><li><a href="#json">Saving results as JSON and CSV</a></li><li><a href="#http">Checking HTTP security headers on your own server</a></li><li><a href="#requests">The same thing with the requests library</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="files">
+<h2>Reading files the safe way</h2>
+<p>Always open files with <code>with</code>. It closes the file for you, even if your code crashes halfway. Read line by line so a 2 GB log does not fill your RAM. First create a small fake log (the addresses are reserved documentation ranges, so they never belong to a real machine):</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>Dec 27 10:01:11 lab sshd[311]: Failed password for root from 192.0.2.10 port 40122 ssh2
+Dec 27 10:01:14 lab sshd[311]: Failed password for admin from 192.0.2.10 port 40130 ssh2
+Dec 27 10:02:02 lab sshd[320]: Accepted password for student from 198.51.100.7 port 51500 ssh2
+Dec 27 10:03:45 lab sshd[331]: Failed password for root from 203.0.113.9 port 33001 ssh2
+Dec 27 10:03:49 lab sshd[331]: Failed password for root from 192.0.2.10 port 40188 ssh2
+Dec 27 10:05:00 lab sudo: student : TTY=pts/0 ; COMMAND=/usr/bin/apt update</code></pre></div><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>from pathlib import Path
+
+path = Path(&quot;sample.log&quot;)
+total = failed = 0
+with path.open() as f:
+    for line in f:                      # one line at a time
+        total += 1
+        if &quot;Failed password&quot; in line:
+            failed += 1
+
+print(f&quot;{path.name}: {total} lines, {failed} failed logins&quot;)
+print(&quot;size:&quot;, path.stat().st_size, &quot;bytes&quot;)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 readlog.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>sample.log: 6 lines, 4 failed logins
+size: 525 bytes</code></pre></div><p><code>pathlib.Path</code> works the same on Termux, Linux and Windows, so prefer it over building paths by hand with slashes.</p>
+</section>
+      <section class="art-sec prose" id="count">
+<h2>Count things with a dictionary</h2>
+<p>The most common log question is "who is hitting me most?". Use a dict, or <code>collections.Counter</code>, which is a dict made for counting.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import re
+from collections import Counter
+
+pattern = re.compile(r&quot;Failed password for (\S+) from (\d+\.\d+\.\d+\.\d+)&quot;)
+by_ip, by_user = Counter(), Counter()
+
+with open(&quot;sample.log&quot;) as f:
+    for line in f:
+        m = pattern.search(line)
+        if m:
+            user, ip = m.groups()
+            by_user[user] += 1
+            by_ip[ip] += 1
+
+print(&quot;Top source IPs:&quot;)
+for ip, n in by_ip.most_common():
+    print(f&quot;  {ip:&lt;15} {n}&quot;)
+print(&quot;Targeted users:&quot;, dict(by_user))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 topips.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>Top source IPs:
+  192.0.2.10      3
+  203.0.113.9     1
+Targeted users: {&#x27;root&#x27;: 3, &#x27;admin&#x27;: 1}</code></pre></div><p>This is the seed of every brute-force detector: three failures from one IP in two minutes is a pattern worth alerting on. The <a href="python-log-parser-api-wrapper.html">next big lesson</a> builds the full version.</p>
+</section>
+      <section class="art-sec prose" id="json">
+<h2>Saving results as JSON and CSV</h2>
+<p>JSON is how tools and APIs exchange data. CSV opens in any spreadsheet app. Python writes both in a few lines.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import csv, json
+
+data = [{&quot;ip&quot;: &quot;192.0.2.10&quot;, &quot;failed&quot;: 3}, {&quot;ip&quot;: &quot;203.0.113.9&quot;, &quot;failed&quot;: 1}]
+
+with open(&quot;report.json&quot;, &quot;w&quot;) as f:
+    json.dump(data, f, indent=2)
+
+with open(&quot;report.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    w = csv.DictWriter(f, fieldnames=[&quot;ip&quot;, &quot;failed&quot;])
+    w.writeheader()
+    w.writerows(data)
+
+back = json.load(open(&quot;report.json&quot;))
+print(&quot;read back:&quot;, back[0][&quot;ip&quot;], back[0][&quot;failed&quot;])</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 export.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>read back: 192.0.2.10 3</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>cat report.json
+cat report.csv</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>[
+  {
+    &quot;ip&quot;: &quot;192.0.2.10&quot;,
+    &quot;failed&quot;: 3
+  },
+  {
+    &quot;ip&quot;: &quot;203.0.113.9&quot;,
+    &quot;failed&quot;: 1
+  }
+]
+ip,failed
+192.0.2.10,3
+203.0.113.9,1</code></pre></div>
+</section>
+      <section class="art-sec prose" id="http">
+<h2>Checking HTTP security headers on your own server</h2>
+<p>Web requests need no extra library: <code>urllib.request</code> ships with Python. Let us build a header checker. To stay legal and safe, we first start a tiny web server on your own machine that sends only two of the five headers a good site should send.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import http.server
+
+class H(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # only two security headers on purpose, so the checker has something to find
+        self.send_header(&quot;X-Content-Type-Options&quot;, &quot;nosniff&quot;)
+        self.send_header(&quot;X-Frame-Options&quot;, &quot;DENY&quot;)
+        super().end_headers()
+    def log_message(self, *a): pass          # keep the terminal quiet
+
+http.server.ThreadingHTTPServer((&quot;127.0.0.1&quot;, 8000), H).serve_forever()</code></pre></div><p>Run it in one terminal (<code>python3 labserver.py</code>), then write the checker in another:</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import sys
+import urllib.request, urllib.error
+
+WANTED = {
+    &quot;Strict-Transport-Security&quot;: &quot;forces HTTPS&quot;,
+    &quot;Content-Security-Policy&quot;: &quot;limits where scripts can load from&quot;,
+    &quot;X-Content-Type-Options&quot;: &quot;stops MIME sniffing&quot;,
+    &quot;X-Frame-Options&quot;: &quot;blocks clickjacking in frames&quot;,
+    &quot;Referrer-Policy&quot;: &quot;limits what the Referer header leaks&quot;,
+}
+
+def check(url):
+    req = urllib.request.Request(url, headers={&quot;User-Agent&quot;: &quot;lab-headercheck/1.0&quot;})
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            status, headers = r.status, r.headers
+    except urllib.error.HTTPError as e:      # 404 etc. still carry headers
+        status, headers = e.code, e.headers
+    except (urllib.error.URLError, TimeoutError) as e:
+        print(f&quot;could not reach {url}: {getattr(e, &#x27;reason&#x27;, e)}&quot;)
+        return 1
+    print(f&quot;{url} -&gt; HTTP {status}&quot;)
+    missing = 0
+    for name, why in WANTED.items():
+        if name in headers:
+            print(f&quot;  [ok]      {name}&quot;)
+        else:
+            missing += 1
+            print(f&quot;  [missing] {name}  ({why})&quot;)
+    return missing
+
+if __name__ == &quot;__main__&quot;:
+    url = sys.argv[1] if len(sys.argv) &gt; 1 else &quot;http://127.0.0.1:8000/&quot;
+    check(url)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 headercheck.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>http://127.0.0.1:8000/ -&gt; HTTP 200
+  [missing] Strict-Transport-Security  (forces HTTPS)
+  [missing] Content-Security-Policy  (limits where scripts can load from)
+  [ok]      X-Content-Type-Options
+  [ok]      X-Frame-Options
+  [missing] Referrer-Policy  (limits what the Referer header leaks)</code></pre></div><p>That is a real finding on a real site: the page works, but five minutes of server configuration would add the missing defences. Pointing this at your own website (for example your GitHub Pages site) is fine; GitHub Pages controls its own headers, so use it just to learn how to read the result.</p><div class="callout note"><strong>Check headers only on sites you own or are allowed to test</strong><p>A single GET request is harmless, but scanning many sites with a script is not a good habit. Use it on your own lab server or your own pages, and stop the server with Ctrl+C when you finish.</p></div>
+</section>
+      <section class="art-sec prose" id="requests">
+<h2>The same thing with the requests library</h2>
+<p><code>requests</code> is the library most security scripts use because it is shorter and handles sessions, JSON and redirects for you. Install it inside your virtual environment with <code>pip install requests</code>.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import requests
+
+r = requests.get(&quot;http://127.0.0.1:8000/&quot;, timeout=5)
+print(r.status_code, r.headers.get(&quot;X-Frame-Options&quot;))
+print(&quot;Server header:&quot;, r.headers.get(&quot;Server&quot;, &quot;(hidden)&quot;))
+print(r.elapsed.total_seconds() &lt; 1)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 headers_requests.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>200 DENY
+Server header: SimpleHTTP/0.6 Python/3.13.18
+True</code></pre></div><div class="callout warn"><strong>Always set a timeout</strong><p>Without <code>timeout=5</code> a request to a server that never answers will hang your script forever. This is the number one beginner mistake with <code>requests</code>.</p></div>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Make <code>topips.py</code> accept the log file name as <code>sys.argv[1]</code> and print an alert for any IP with 3 or more failures.</li><li>Write the result of <code>headercheck.py</code> to a JSON file with a timestamp.</li><li>Add a check that flags a <code>Server</code> header that reveals a version number such as <code>nginx/1.18.0</code>.</li><li>Read a list of URLs from a text file (your own pages only) and print one status line per URL.</li><li>Use <code>csv.DictReader</code> to read <code>report.csv</code> back and print the IP with the most failures.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Should I use urllib or requests?</summary><p>Use requests for real projects, it is shorter and friendlier. Use urllib when you cannot install packages, such as on a locked-down machine. Both work for the examples here.</p></details><details class="faq"><summary>Why use documentation IP addresses in the sample log?</summary><p>Ranges like 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 are reserved for examples and never belong to real machines, so nobody is accidentally named in your tutorial or your notes.</p></details><details class="faq"><summary>Is checking security headers a vulnerability scan?</summary><p>No. It reads headers the server already sends to every visitor. It tells you about missing hardening, not about exploitable bugs.</p></details><details class="faq"><summary>Why does the script close the file with &quot;with&quot;?</summary><p>Open files can lock data, leak memory and stop other programs from reading them. <code>with</code> guarantees the file closes, even on an error.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="python-basics-for-security.html"><small>Guide</small><b>Python Basics for Security</b></a><a href="python-sockets-subprocess.html"><small>Guide</small><b>Sockets and Subprocess</b></a><a href="python-log-parser-api-wrapper.html"><small>Guide</small><b>Python Log Parser and API Wrapper</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a></div></section>
+
+      <div class="prevnext"><a href="python-basics-for-security.html"><small>&larr; Previous</small><b>Python Basics for Security</b></a><a class="r" href="python-sockets-subprocess.html"><small>Next &rarr;</small><b>Sockets and Subprocess</b></a></div>
+    </article></div>
+  </div></section>
+
+        <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+<footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Lab Mini Projects: Password Checker, Salted Hashing, IOC Extractor, Duplicate Finder | HackEr404</title>
+  <meta name="description" content="Four tested Python security mini projects for your portfolio: password strength checker, salted hashing demo, IOC extractor with regex and a duplicate file finder.">
+  <meta name="keywords" content="python security projects, python mini projects for hackers, python password strength checker, python pbkdf2 salt demo, python ioc extractor regex, python duplicate file finder">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/python/python-lab-mini-projects.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Python Lab Mini Projects: Password Checker, Salted Hashing, IOC Extractor, Duplicate Finder | HackEr404">
+  <meta property="og:description" content="Four tested Python security mini projects for your portfolio: password strength checker, salted hashing demo, IOC extractor with regex and a duplicate file finder.">
+  <meta property="og:url" content="https://techacks404.github.io/404/python/python-lab-mini-projects.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python Lab Mini Projects: Password Checker, Salted Hashing, IOC Extractor, Duplicate Finder", "description": "Four tested Python security mini projects for your portfolio: password strength checker, salted hashing demo, IOC extractor with regex and a duplicate file finder.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "author": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "publisher": {"@type": "Organization", "name": "HackEr404", "url": "https://techacks404.github.io/404/"}, "mainEntityOfPage": "https://techacks404.github.io/404/python/python-lab-mini-projects.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "Python for Security", "item": "https://techacks404.github.io/404/python/python-for-hackers-roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Python Lab Mini Projects: Password Checker, Salted Hashing, IOC Extractor, Duplicate Finder", "item": "https://techacks404.github.io/404/python/python-lab-mini-projects.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a password strength checker like this accurate?", "acceptedAnswer": {"@type": "Answer", "text": "It is a teaching estimate. It catches common mistakes (short, no variety, common words) but cannot know how a password was created. Use it to learn, not to certify a password as safe."}}, {"@type": "Question", "name": "Why PBKDF2 and not just SHA-256 for passwords?", "acceptedAnswer": {"@type": "Answer", "text": "SHA-256 is designed to be fast, which helps attackers who try billions of guesses. PBKDF2, bcrypt and Argon2 are deliberately slow and use a salt, so each guess costs more."}}, {"@type": "Question", "name": "Are IOC regexes reliable?", "acceptedAnswer": {"@type": "Answer", "text": "They find text that looks like an indicator. They produce false positives (version numbers that look like IPs) and miss defanged text like hxxp://. Always review the output."}}, {"@type": "Question", "name": "Can I upload these projects to GitHub?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as long as the code and sample data contain no real credentials, targets or personal information, and the README states they are for education and lab use."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../web-development/index.html">Web Dev</a>
+      <a href="../termux/termuxtricks1.html">Termux</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="python-for-hackers-roadmap.html">Python for Security</a> &rsaquo; <span>Python Lab Mini Projects: Password Checker, Salted Hashing, IOC Extractor, Duplicate Finder</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="Course index"><ul><li><a href="../termux/termux-python-setup.html">&#127968; Python in Termux: Setup</a></li></ul><h4>Python for Security</h4><ul><li><a href="python-for-hackers-roadmap.html">Roadmap and Lab Setup</a></li><li><a href="python-basics-for-security.html">Python Basics for Security</a></li><li><a href="python-files-json-requests.html">Files, JSON and Web Requests</a></li><li><a href="python-sockets-subprocess.html">Sockets and Subprocess</a></li><li><a href="python-port-scanner-hash-checker.html">Port Scanner and Hash Checker</a></li><li><a href="python-log-parser-api-wrapper.html">Log Parser and API Wrapper</a></li><li class="on"><a href="python-lab-mini-projects.html">Lab Mini Projects</a></li></ul><h4>Related</h4><ul><li><a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation</a></li><li><a href="../tools/nmap-tutorial-1.html">Nmap Tutorial</a></li></ul></aside>
+    <article class="article" data-lesson="python-lab-mini-projects">
+      <header class="art-head">
+        <span class="badge">Intermediate</span><span class="step">15 min read &middot; Updated 27 Dec 2026</span>
+        <h1>Python Lab Mini Projects: Password Checker, Salted Hashing, IOC Extractor, Duplicate Finder</h1>
+        <p class="byline">By <a href="../about.html">HackEr404</a> &middot; Published 27 Dec 2026 &middot; <strong>Code tested on Python 3.13</strong></p>
+        <p class="lead">Time to build something you can show. These four small projects use everything from the earlier lessons: a password strength checker, a demo that shows why passwords are salted, an extractor that pulls IPs, URLs and hashes out of incident notes, and a duplicate file finder. All run offline on your own files.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Build a password strength checker that never shows the password</li><li>See why salt and slow hashing protect password databases</li><li>Extract indicators of compromise with regular expressions</li><li>Find duplicate files by SHA-256 hash</li><li>Package small tools for a GitHub portfolio the right way</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#intro">Four small projects, all offline</a></li><li><a href="#pw">1. Password strength checker</a></li><li><a href="#salt">2. Why passwords are salted: a hashing demo</a></li><li><a href="#ioc">3. IOC extractor for incident notes</a></li><li><a href="#dupes">4. Duplicate file finder with SHA-256</a></li><li><a href="#portfolio">Turning these into a portfolio</a></li><li><a href="#practice">Practice tasks</a></li><li><a href="#faq">FAQ</a></li></ol></details>
+      </header>
+      <section class="art-sec prose" id="intro">
+<h2>Four small projects, all offline</h2>
+<p>These projects turn the lessons into tools you can keep in a portfolio. All of them run on your own files and need only the standard library. Create a folder <code>~/pysec/mini</code> and save each script there.</p>
+</section>
+      <section class="art-sec prose" id="pw">
+<h2>1. Password strength checker</h2>
+<p>Checks a password against a common list, length and character variety, and prints an <em>estimate</em> of entropy. It never prints the full password and never sends it anywhere.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import math, string, sys
+
+COMMON = {&quot;password&quot;, &quot;123456&quot;, &quot;12345678&quot;, &quot;qwerty&quot;, &quot;letmein&quot;, &quot;admin&quot;,
+          &quot;welcome&quot;, &quot;iloveyou&quot;, &quot;monkey&quot;, &quot;dragon&quot;, &quot;india123&quot;, &quot;password1&quot;}
+
+def score(pw):
+    &quot;&quot;&quot;Return (bits_of_entropy_estimate, list_of_problems).&quot;&quot;&quot;
+    problems = []
+    if pw.lower() in COMMON:
+        problems.append(&quot;is on the common-password list&quot;)
+    if len(pw) &lt; 12:
+        problems.append(&quot;shorter than 12 characters&quot;)
+    if pw.lower() == pw or pw.upper() == pw:
+        problems.append(&quot;no mix of upper and lower case&quot;)
+    if not any(c.isdigit() for c in pw):
+        problems.append(&quot;no digits&quot;)
+    if not any(c in string.punctuation for c in pw):
+        problems.append(&quot;no symbols&quot;)
+    if len(set(pw)) &lt; len(pw) / 3:
+        problems.append(&quot;many repeated characters&quot;)
+    pool = 0
+    pool += 26 if any(c.islower() for c in pw) else 0
+    pool += 26 if any(c.isupper() for c in pw) else 0
+    pool += 10 if any(c.isdigit() for c in pw) else 0
+    pool += 32 if any(c in string.punctuation for c in pw) else 0
+    bits = len(pw) * math.log2(pool) if pool else 0
+    return bits, problems
+
+for pw in sys.argv[1:] or [&quot;password&quot;, &quot;Rapido2026&quot;, &quot;correct-horse-battery-staple&quot;, &quot;T7#kq!9Lw@2zPx&quot;]:
+    bits, problems = score(pw)
+    shown = pw[:2] + &quot;*&quot; * (len(pw) - 2)
+    print(f&quot;{shown:&lt;30} ~{bits:5.0f} bits  &quot; + (&quot;OK&quot; if not problems else &quot;; &quot;.join(problems)))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 pwcheck.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>pa******                       ~   38 bits  is on the common-password list; shorter than 12 characters; no mix of upper and lower case; no digits; no symbols
+Ra********                     ~   60 bits  shorter than 12 characters; no symbols
+co**************************   ~  164 bits  no mix of upper and lower case; no digits
+T7************                 ~   92 bits  OK</code></pre></div><div class="callout note"><strong>Estimates are not guarantees</strong><p>Character-variety scoring is a teaching tool. Real strength depends on how the password was made: four random words beat <code>P@ssw0rd!</code> even though the second has symbols. Use a password manager and unique passwords, and turn on two-factor login.</p></div>
+</section>
+      <section class="art-sec prose" id="salt">
+<h2>2. Why passwords are salted: a hashing demo</h2>
+<p>If a site stores plain SHA-256 of passwords, two users with the same password get the same hash, and attackers can use giant precomputed lists. A <strong>salt</strong> (random bytes stored with the hash) makes every hash unique, and a slow function like PBKDF2 makes each guess expensive. This script shows the difference on your own data.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import hashlib, os
+
+pw = b&quot;summer2026&quot;
+
+# 1. plain SHA-256: same input, same hash, for everyone
+print(&quot;plain  A:&quot;, hashlib.sha256(pw).hexdigest()[:24] + &quot;...&quot;)
+print(&quot;plain  B:&quot;, hashlib.sha256(pw).hexdigest()[:24] + &quot;...&quot;)
+
+# 2. salted + slow (PBKDF2): same password, different hash per user
+def hash_pw(password, salt=None, rounds=200_000):
+    salt = salt or os.urandom(16)
+    dk = hashlib.pbkdf2_hmac(&quot;sha256&quot;, password, salt, rounds)
+    return salt, dk
+
+s1, h1 = hash_pw(pw)
+s2, h2 = hash_pw(pw)
+print(&quot;salted A:&quot;, h1.hex()[:24] + &quot;...&quot;)
+print(&quot;salted B:&quot;, h2.hex()[:24] + &quot;...&quot;)
+print(&quot;same plain hash twice :&quot;, hashlib.sha256(pw).digest() == hashlib.sha256(pw).digest())
+print(&quot;same salted hash twice:&quot;, h1 == h2)
+
+# 3. verify later using the stored salt
+_, again = hash_pw(pw, salt=s1)
+print(&quot;verify with stored salt:&quot;, again == h1)</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 salted.py</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>plain  A: 6a0436eecdad379345d804a9...
+plain  B: 6a0436eecdad379345d804a9...
+salted A: 0baa2e66dc15be41bdc564f5...
+salted B: df87045fb417d2dcece39c7a...
+same plain hash twice : True
+same salted hash twice: False
+verify with stored salt: True</code></pre></div><p>The hash digits differ on every run because the salt is random, but the last three lines are always the same story. For real apps use a maintained library (<code>argon2-cffi</code>, <code>bcrypt</code>) instead of rolling your own, and never store a plain or unsalted hash.</p>
+</section>
+      <section class="art-sec prose" id="ioc">
+<h2>3. IOC extractor for incident notes</h2>
+<p>Blue teams copy indicators of compromise (IPs, URLs, hashes) out of reports all day. A few regular expressions can do it in one second and save the result as JSON for a ticket or a blocklist. Here is a fake report that only uses reserved example values:</p><div class="codebox"><div class="code-head"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>Incident note (training example, all values are documentation or fake)
+At 10:02 the user opened a message from alerts@example.com asking them to visit
+http://login.example.net/verify?id=1 and later http://203.0.113.50/update.exe.
+The file hash was e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.
+Traffic to 203.0.113.50 and 198.51.100.7 was blocked by the firewall.</code></pre></div><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import re, sys, json
+
+PATTERNS = {
+    &quot;ipv4&quot;:   r&quot;\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b&quot;,
+    &quot;url&quot;:    r&quot;https?://[^\s\&quot;&#x27;&lt;&gt;)]*[^\s\&quot;&#x27;&lt;&gt;).,;]&quot;,
+    &quot;domain&quot;: r&quot;\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|info|xyz|in)\b&quot;,
+    &quot;sha256&quot;: r&quot;\b[a-fA-F0-9]{64}\b&quot;,
+    &quot;email&quot;:  r&quot;\b[\w.+-]+@[\w-]+\.[\w.-]+\b&quot;,
+}
+
+def extract(text):
+    found = {}
+    for name, pat in PATTERNS.items():
+        found[name] = sorted(set(re.findall(pat, text, re.I)))
+    return found
+
+if __name__ == &quot;__main__&quot;:
+    text = open(sys.argv[1]).read() if len(sys.argv) &gt; 1 else sys.stdin.read()
+    print(json.dumps(extract(text), indent=2))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>python3 ioc.py report.txt</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;ipv4&quot;: [
+    &quot;198.51.100.7&quot;,
+    &quot;203.0.113.50&quot;
+  ],
+  &quot;url&quot;: [
+    &quot;http://203.0.113.50/update.exe&quot;,
+    &quot;http://login.example.net/verify?id=1&quot;
+  ],
+  &quot;domain&quot;: [
+    &quot;example.com&quot;,
+    &quot;login.example.net&quot;
+  ],
+  &quot;sha256&quot;: [
+    &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  ],
+  &quot;email&quot;: [
+    &quot;alerts@example.com&quot;
+  ]
+}</code></pre></div><p>Notice that the domain list picks up <code>example.com</code> (from the email address) and <code>login.example.net</code>, and that the hash is the SHA-256 of an empty file, a classic example value. Always review extracted indicators by hand before blocking anything: a regex finds text that <em>looks</em> like an IP, not proof that it is malicious.</p>
+</section>
+      <section class="art-sec prose" id="dupes">
+<h2>4. Duplicate file finder with SHA-256</h2>
+<p>Two files with the same hash have the same content, whatever their names are. This tool uses that to find copies, useful for cleaning a phone and for spotting a planted file with a different name. It reads files in chunks, so large files are fine.</p><div class="codebox"><div class="code-head"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>import hashlib, sys
+from collections import defaultdict
+from pathlib import Path
+
+def sha256(path, chunk=1024 * 1024):
+    h = hashlib.sha256()
+    with path.open(&quot;rb&quot;) as f:
+        while block := f.read(chunk):
+            h.update(block)
+    return h.hexdigest()
+
+def find_dupes(folder):
+    groups = defaultdict(list)
+    for p in Path(folder).rglob(&quot;*&quot;):
+        if p.is_file():
+            groups[sha256(p)].append(p)
+    return {h: ps for h, ps in groups.items() if len(ps) &gt; 1}
+
+if __name__ == &quot;__main__&quot;:
+    for h, files in find_dupes(sys.argv[1]).items():
+        print(h[:12], &quot;-&gt;&quot;, &quot;, &quot;.join(sorted(str(f) for f in files)))</code></pre></div><div class="codebox"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p demo/sub
+printf &quot;same content&quot; &gt; demo/a.txt
+printf &quot;same content&quot; &gt; demo/sub/copy_of_a.txt
+printf &quot;different&quot; &gt; demo/b.txt
+python3 dupes.py demo</code></pre></div><div class="codebox"><div class="code-head"><span>output</span><button class="copy" type="button">Copy</button></div><pre><code>a636bd7cd420 -&gt; demo/a.txt, demo/sub/copy_of_a.txt</code></pre></div><p>It matches by content hash, not by file name. Combine it with the snapshot idea from <a href="python-port-scanner-hash-checker.html">the hash checker lesson</a> to build your own integrity tooling.</p>
+</section>
+      <section class="art-sec prose" id="portfolio">
+<h2>Turning these into a portfolio</h2>
+<p>Employers and bug bounty teams like small, clean, honest tools. A good repository for each project has:</p><ul><li>A short README: what it does, how to run it, one example output.</li><li>A line in the README saying it is for lab and educational use.</li><li>No real passwords, tokens, scan results or personal data. Add secrets and output folders to <code>.gitignore</code>.</li><li>Type hints and a docstring on every function.</li><li>A <code>LICENSE</code> file (MIT is a common choice).</li></ul><p>Next, learn how to use these skills on real programmes in <a href="../bug-bounty/bb-automation-scripting.html">Scripting and Automation for bug bounty</a>, and read <a href="../bug-bounty/bb-legal-scope-ethics.html">Legal Scope and Ethics</a> before you test anything outside your lab.</p>
+</section>
+      <section class="art-sec prose" id="practice">
+<h2>Practice tasks</h2>
+<ul><li>Make <code>pwcheck.py</code> read a wordlist file (your own list) instead of the small built-in set.</li><li>Add a <code>--json</code> flag to <code>pwcheck.py</code> that prints results as JSON without echoing the password.</li><li>Extend <code>ioc.py</code> to ignore example.com, example.net and example.org, and to defang URLs (<code>hxxp://</code>) in the output.</li><li>Make <code>dupes.py</code> print how many megabytes you would save by removing the duplicates.</li><li>Combine <code>ioc.py</code> with the log parser from the previous lesson to list every IP that appears in both.</li></ul>
+</section>
+      <section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is a password strength checker like this accurate?</summary><p>It is a teaching estimate. It catches common mistakes (short, no variety, common words) but cannot know how a password was created. Use it to learn, not to certify a password as safe.</p></details><details class="faq"><summary>Why PBKDF2 and not just SHA-256 for passwords?</summary><p>SHA-256 is designed to be fast, which helps attackers who try billions of guesses. PBKDF2, bcrypt and Argon2 are deliberately slow and use a salt, so each guess costs more.</p></details><details class="faq"><summary>Are IOC regexes reliable?</summary><p>They find text that looks like an indicator. They produce false positives (version numbers that look like IPs) and miss defanged text like <code>hxxp://</code>. Always review the output.</p></details><details class="faq"><summary>Can I upload these projects to GitHub?</summary><p>Yes, as long as the code and sample data contain no real credentials, targets or personal information, and the README states they are for education and lab use.</p></details></section>
+      <section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="python-log-parser-api-wrapper.html"><small>Guide</small><b>Python Log Parser and API Wrapper</b></a><a href="python-port-scanner-hash-checker.html"><small>Guide</small><b>Python Port Scanner and File Hash Checker</b></a><a href="../bug-bounty/bb-automation-scripting.html"><small>Guide</small><b>Scripting and Automation</b></a><a href="../bug-bounty/bb-legal-scope-ethics.html"><small>Guide</small><b>Legal Scope and Ethics</b></a></div></section>
+
+      <div class="prevnext"><a href="python-log-parser-api-wrapper.html"><small>&larr; Previous</small><b>Python Log Parser and API Wrapper</b></a><a class="r" href="../bug-bounty/bb-automation-scripting.html"><small>Next &rarr;</small><b>Scripting and Automation</b></a></div>
+    </article></div>
+  </div></section>
+
+        <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+</div>
+<footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email">&#9993; Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/termuxtricks1.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+</body>
+</html>
