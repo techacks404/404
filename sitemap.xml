@@ -7,9 +7,6 @@
     <loc>https://techacks404.github.io/404/about.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/privacy-policy.html</loc>
-  </url>
-  <url>
     <loc>https://techacks404.github.io/404/contact.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
@@ -18,59 +15,258 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/hacking-tools-index.html</loc>
+    <loc>https://techacks404.github.io/404/privacy-policy.html</loc>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-auth-bypass.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cheat-sheet.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-automation-scripting.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-not-booting-fix.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-business-logic.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-wifi-adapter-not-detected.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-choosing-programs.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/apt-update-errors-kali.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-idor-access-control.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-root-password.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-legal-scope-ethics.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-default-password.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-networking-linux.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-vs-parrot-vs-ubuntu.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-proxy-mastery.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/nmap-tutorial-1.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-recon-attack-surface.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/wireshark.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-safe-labs.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/burp-suite-1.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-security-concepts.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/tools/sql-injection.html</loc>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-specialization.html</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-sql-injection.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-ssrf.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-web-basics.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-writing-reports.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bb-xss.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/bug-bounty/bug-bounty-guide.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/best-vpn-and-proxy-guide.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/find-my-ip-address.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/how-to-protect-your-ip-address.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/ip-address-guide.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/ip-subnet-calculator.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/types-of-ip-address.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/vpn-vs-proxy-vs-tor.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/ip-address/what-is-an-ip-address.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/algorithm-flowchart.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/analog-and-digital.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-applications.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-multimedia.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-networking.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-related-jobs.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-science-abbreviations.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-science-development.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-science-innovators.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-security.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-system.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-threats.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/computer-virus.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/data-processing.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/discussions.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/electronic-commerce.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/extranet.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/fundamental-concepts.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/generations-of-computer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/hardware-and-software.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/internet.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/mobile-computer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/networking-basics.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/networking-terminology.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/online-quiz.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/online-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/operating-system.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/programming-languages.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/quick-guide.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/role-of-computer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/software-programming.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/types-of-computer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/useful-resources.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/networking/windows-desktop-elements.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/python/python-log-parser-api-wrapper.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://techacks404.github.io/404/te/index.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/te/kali-linux-telugu-intro.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -82,7 +278,87 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/index.html</loc>
+    <loc>https://techacks404.github.io/404/te/kali-linux-telugu-intro.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/hidden-termux-tricks.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-api.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-backup-restore.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-basic-commands.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-customization.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-editors.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-first-setup.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-git-github.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-install-fdroid.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-nodejs-setup.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-pkg-package-manager.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-proot-distro.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-python-setup.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-security-privacy.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-shell-scripting.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-ssh-setup.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-storage-access.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-tmux-multitasking.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-troubleshooting.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/termux/termux-web-server.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -90,23 +366,27 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/how-the-web-works.html</loc>
+    <loc>https://techacks404.github.io/404/tools/burp-suite-1.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/web-dev-setup.html</loc>
+    <loc>https://techacks404.github.io/404/tools/hacking-tools-index.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/html-basics.html</loc>
+    <loc>https://techacks404.github.io/404/tools/nmap-tutorial-1.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/html-forms-tables.html</loc>
+    <loc>https://techacks404.github.io/404/tools/sql-injection.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/html-semantic-accessibility.html</loc>
+    <loc>https://techacks404.github.io/404/tools/wireshark.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/browser-devtools-debugging.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -126,35 +406,7 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/responsive-design.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
     <loc>https://techacks404.github.io/404/web-development/css-variables-animations.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/web-development/javascript-basics.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/web-development/javascript-functions-arrays.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/web-development/javascript-dom.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/web-development/javascript-events-forms.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/web-development/javascript-async-fetch-api.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/web-development/javascript-es6-modules.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -166,11 +418,55 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/browser-devtools-debugging.html</loc>
+    <loc>https://techacks404.github.io/404/web-development/how-the-web-works.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/web-development/web-security.html</loc>
+    <loc>https://techacks404.github.io/404/web-development/html-basics.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/html-forms-tables.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/html-semantic-accessibility.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/index.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/javascript-async-fetch-api.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/javascript-basics.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/javascript-dom.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/javascript-es6-modules.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/javascript-events-forms.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/javascript-functions-arrays.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/responsive-design.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://techacks404.github.io/404/web-development/web-dev-setup.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -182,299 +478,118 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/termux/termux-install-fdroid.html</loc>
+    <loc>https://techacks404.github.io/404/web-development/web-security.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/termux/termux-first-setup.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/apt-update-errors-kali.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/termux/termux-basic-commands.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-storage-access.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-pkg-package-manager.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-python-setup.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-nodejs-setup.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-git-github.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-editors.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-ssh-setup.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-tmux-multitasking.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-proot-distro.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-customization.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-shell-scripting.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-api.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-web-server.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/hidden-termux-tricks.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-backup-restore.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-troubleshooting.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/termux/termux-security-privacy.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/networking-basics.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bug-bounty-guide.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/fundamental-concepts.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/role-of-computer.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/computer-system.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/hardware-and-software.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/analog-and-digital.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/types-of-computer.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/generations-of-computer.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/operating-system.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/programming-languages.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/software-programming.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/algorithm-flowchart.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/computer-applications.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/windows-desktop-elements.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/computer-multimedia.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/data-processing.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/internet.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/computer-networking.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/networking-terminology.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/extranet.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/mobile-computer.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techacks404.github.io/404/networking/electronic-commerce.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-android.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-security.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-desktop.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-threats.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/install-kali-linux-macos.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-virus.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-arm-raspberry-pi.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-related-jobs.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-bare-metal.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-science-development.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-basic-commands.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-science-innovators.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cheat-sheet.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/computer-science-abbreviations.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-cloud.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/quick-guide.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-containers-docker.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/useful-resources.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-default-password.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/online-quiz.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-documentation.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/online-test.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-intermediate-commands.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/networking/discussions.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-introduction.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-networking-linux.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-mobile.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-web-basics.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-not-booting-fix.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-security-concepts.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-pro-commands.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-safe-labs.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-root-password.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-proxy-mastery.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-installation.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-idor-access-control.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tools-list.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-xss.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-tut-home.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-ssrf.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-usb-live-persistence.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-sql-injection.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-virtual-machines.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-auth-bypass.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-linux-wsl.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-recon-attack-surface.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-nethunter.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-automation-scripting.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-vs-parrot-vs-ubuntu.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-choosing-programs.html</loc>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-wifi-adapter-not-detected.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-business-logic.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/tools/kali-linux-commands/kali-win-kex.html</loc>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-writing-reports.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/python/python-for-hackers-roadmap.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-legal-scope-ethics.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/python/python-basics-for-security.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/bug-bounty/bb-specialization.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://techacks404.github.io/404/python/python-files-json-requests.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/python/python-port-scanner-hash-checker.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://techacks404.github.io/404/python/python-sockets-subprocess.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://techacks404.github.io/404/python/python-log-parser-api-wrapper.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://techacks404.github.io/404/python/python-lab-mini-projects.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
