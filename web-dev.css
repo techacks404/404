@@ -471,3 +471,23 @@ kbd { background: var(--card-2); border: 1px solid var(--line); border-radius: 5
 .reader-bar .btn.on { background: linear-gradient(135deg, #1fd655, #0fa83a); color: #04210a; }
 [data-theme="light"] .btn:not(.btn-primary):not(.btn-ghost) { color: #fff; border-color: transparent; }
 [data-theme="light"] .reader-bar .btn.on { color: #04210a; }
+
+/* SOCIALFIX: inline svg icons */
+.socials { flex-wrap: wrap; }
+.socials a { width: auto; height: 36px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.socials a svg { flex: none; width: 16px; height: 16px; }
+
+/* IPTOOLS: find-my-ip and subnet calculator */
+.iptool { margin: 18px 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, var(--card), var(--bg-2)); }
+.ip-hero { text-align: center; padding: 8px 0 14px; }
+.ip-label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.ip-big { font-size: clamp(26px, 6vw, 44px); font-weight: 800; letter-spacing: .5px; color: var(--cyan); word-break: break-all; }
+.ip-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.ip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+.ip-cell { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.ip-cell span { display: block; color: var(--muted); font-size: 12px; }
+.ip-cell b { font-size: 14.5px; word-break: break-all; }
+.ip-note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.sub-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.sub-row input { flex: 1 1 240px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #070818; color: #fff; font: inherit; font-size: 15px; }
+.sub-row input:focus { outline: 2px solid var(--p1); }
