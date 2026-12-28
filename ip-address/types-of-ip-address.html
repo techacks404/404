@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types of IP Address: Public, Private, Static, Dynamic, IPv4, IPv6 | HackEr404</title>
+  <meta name="description" content="Types of IP address explained: public vs private, static vs dynamic, IPv4 vs IPv6, plus loopback, link-local and CGNAT ranges with examples.">
+  <meta name="keywords" content="types of ip address, public vs private ip, static vs dynamic ip, ipv4 vs ipv6, private ip ranges, 127.0.0.1, cgnat">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/ip-address/types-of-ip-address.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="Types of IP Address: Public, Private, Static, Dynamic, IPv4, IPv6 | HackEr404">
+  <meta property="og:description" content="Types of IP address explained: public vs private, static vs dynamic, IPv4 vs IPv6, plus loopback, link-local and CGNAT ranges with examples.">
+  <meta property="og:url" content="https://techacks404.github.io/404/ip-address/types-of-ip-address.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/ip/types-of-ip-address.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Types of IP Address: Public, Private, Static, Dynamic, IPv4, IPv6 | HackEr404">
+  <meta name="twitter:description" content="Types of IP address explained: public vs private, static vs dynamic, IPv4 vs IPv6, plus loopback, link-local and CGNAT ranges with examples.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/ip/types-of-ip-address.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Types of IP Address: Public, Private, Static, Dynamic, IPv4, IPv6", "description": "Types of IP address explained: public vs private, static vs dynamic, IPv4 vs IPv6, plus loopback, link-local and CGNAT ranges with examples.", "image": "https://techacks404.github.io/404/images/ip/types-of-ip-address.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "mainEntityOfPage": "https://techacks404.github.io/404/ip-address/types-of-ip-address.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "IP Address", "item": "https://techacks404.github.io/404/ip-address/ip-address-guide.html"}, {"@type": "ListItem", "position": 3, "name": "Types of IP address", "item": "https://techacks404.github.io/404/ip-address/types-of-ip-address.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 192.168.1.1 a public or private IP?", "acceptedAnswer": {"@type": "Answer", "text": "Private. It is inside 192.168.0.0/16 and is usually the router's own address on your home network."}}, {"@type": "Question", "name": "Is my phone's mobile data IP static or dynamic?", "acceptedAnswer": {"@type": "Answer", "text": "Almost always dynamic, and often shared with other users through carrier-grade NAT, so it may change often and the same address may be used by many people."}}, {"@type": "Question", "name": "Should I turn off IPv6 to be more private?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Turning it off can break some services. What matters is that your VPN or privacy setup covers both IPv4 and IPv6 so nothing leaks."}}, {"@type": "Question", "name": "Why do I see 169.254 addresses?", "acceptedAnswer": {"@type": "Answer", "text": "Your device could not reach a DHCP server and gave itself a link-local address. Restart the router and check the cable or Wi-Fi."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../ip-address/ip-address-guide.html">IP Address</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="ip-address-guide.html">IP Address</a> &rsaquo; <span>Types of IP address</span></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="IP Address section"><ul><li><a href="ip-address-guide.html">&#127760; IP Address Guide Home</a></li></ul><h4>Guides and tools</h4><ul><li><a href="what-is-an-ip-address.html">What is an IP address?</a></li><li><a class="on" href="types-of-ip-address.html">Types of IP address</a></li><li><a href="find-my-ip-address.html">Find my IP address</a></li><li><a href="how-to-protect-your-ip-address.html">How to protect your IP address</a></li><li><a href="vpn-vs-proxy-vs-tor.html">VPN vs proxy vs Tor</a></li><li><a href="best-vpn-and-proxy-guide.html">Best VPN and proxy: how to choose</a></li><li><a href="ip-subnet-calculator.html">IP subnet and CIDR calculator</a></li></ul></aside>
+    <article class="article" data-lesson="types-of-ip-address">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">10 min read &middot; Updated 25 Dec 2026</span>
+        <h1>Types of IP Address: Public, Private, Static, Dynamic, IPv4, IPv6</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 25 Dec 2026 &middot; <strong>Last reviewed 25 Dec 2026</strong></p>
+        <p class="lead">IP addresses can be grouped in three ways: who can reach them (public or private), how they are assigned (static or dynamic) and which version they use (IPv4 or IPv6). This guide covers all three with examples.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Separate public and private IP addresses and recognise the private ranges</li><li>Explain static versus dynamic addressing</li><li>Compare IPv4 and IPv6</li><li>Recognise special ranges such as 127.0.0.1, 169.254.x.x and 100.64.x.x</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#pubpriv">Public vs private IP addresses</a></li><li><a href="#staticdyn">Static vs dynamic IP addresses</a></li><li><a href="#v4v6">IPv4 vs IPv6</a></li><li><a href="#special">Special-purpose addresses</a></li><li><a href="#classes">What about Class A, B and C?</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/ip/types-of-ip-address.png" alt="Types of IP Address: Public, Private, Static, Dynamic, IPv4, IPv6" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="pubpriv">
+<h2>Public vs private IP addresses</h2>
+<p>A <strong>public</strong> IP is routable on the internet and is what websites see. A <strong>private</strong> IP is used only inside a home, school or company network and is never routed across the internet. These IPv4 ranges are reserved for private use (RFC 1918):</p><table><thead><tr><th>Range</th><th>CIDR</th><th>Where you see it</th></tr></thead><tbody><tr><td>10.0.0.0 - 10.255.255.255</td><td>10.0.0.0/8</td><td>Large companies, some mobile hotspots</td></tr><tr><td>172.16.0.0 - 172.31.255.255</td><td>172.16.0.0/12</td><td>Campus and cloud networks</td></tr><tr><td>192.168.0.0 - 192.168.255.255</td><td>192.168.0.0/16</td><td>Almost every home router</td></tr></tbody></table><p>Many private devices share one public address through NAT, which is one reason the IPv4 space has not run out completely.</p>
+</section>
+      <section class="art-sec prose" id="staticdyn">
+<h2>Static vs dynamic IP addresses</h2>
+<table><thead><tr><th></th><th>Static</th><th>Dynamic</th></tr></thead><tbody><tr><td>Changes?</td><td>No, fixed until changed by you or the ISP</td><td>Yes, can change when a lease ends or the router restarts</td></tr><tr><td>Set by</td><td>Manual setting or an ISP plan</td><td>DHCP, automatically</td></tr><tr><td>Good for</td><td>Servers, CCTV, printers, hosting a site</td><td>Normal home and mobile use</td></tr><tr><td>Cost</td><td>Often extra from the ISP</td><td>Included</td></tr></tbody></table><p>Inside your home you can also <strong>reserve</strong> a private address for a device in the router (a DHCP reservation) so it always gets the same one without manual settings.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+      <section class="art-sec prose" id="v4v6">
+<h2>IPv4 vs IPv6</h2>
+<table><thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead><tbody><tr><td>Size</td><td>32 bits</td><td>128 bits</td></tr><tr><td>Example</td><td>192.168.1.25</td><td>2001:db8::1</td></tr><tr><td>Total addresses</td><td>about 4.3 billion</td><td>about 3.4 x 10^38</td></tr><tr><td>NAT needed?</td><td>Usually yes</td><td>Not designed around it</td></tr><tr><td>Notation</td><td>Decimal, dots</td><td>Hex, colons, "::" shortens zeros</td></tr></tbody></table><p>Most networks run both at once (<strong>dual stack</strong>). If your ISP gives you IPv6, a site can see an IPv6 address even if your IPv4 is hidden, so check both when you test privacy.</p>
+</section>
+      <section class="art-sec prose" id="special">
+<h2>Special-purpose addresses</h2>
+<table><thead><tr><th>Address or range</th><th>Meaning</th></tr></thead><tbody><tr><td><code>127.0.0.1</code> (127.0.0.0/8)</td><td>Loopback: "this device itself". <code>localhost</code> points here.</td></tr><tr><td><code>169.254.x.x</code></td><td>Link-local (APIPA). Appears when DHCP failed, a sign of a network problem.</td></tr><tr><td><code>100.64.x.x - 100.127.x.x</code></td><td>Carrier-grade NAT space used by ISPs. If your router WAN shows this, you are behind your ISP's NAT and cannot host servers easily.</td></tr><tr><td><code>224.0.0.0/4</code></td><td>Multicast</td></tr><tr><td><code>::1</code></td><td>IPv6 loopback</td></tr></tbody></table><div class="callout note"><strong>Check any address</strong><p>Paste an address into the <a href="ip-subnet-calculator.html">subnet calculator</a> and it labels it as private, loopback, link-local, CGNAT, multicast or public.</p></div>
+</section>
+      <section class="art-sec prose" id="classes">
+<h2>What about Class A, B and C?</h2>
+<p>Older textbooks split IPv4 into classes: A (1-126), B (128-191), C (192-223), D multicast, E reserved. Real networks today use <strong>CIDR</strong> prefixes like <code>/24</code> instead of fixed classes, but exams still ask about classes, so remember them.</p>
+</section>
+<section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Is 192.168.1.1 a public or private IP?</summary><p>Private. It is inside 192.168.0.0/16 and is usually the router's own address on your home network.</p></details><details class="faq"><summary>Is my phone's mobile data IP static or dynamic?</summary><p>Almost always dynamic, and often shared with other users through carrier-grade NAT, so it may change often and the same address may be used by many people.</p></details><details class="faq"><summary>Should I turn off IPv6 to be more private?</summary><p>Not necessarily. Turning it off can break some services. What matters is that your VPN or privacy setup covers both IPv4 and IPv6 so nothing leaks.</p></details><details class="faq"><summary>Why do I see 169.254 addresses?</summary><p>Your device could not reach a DHCP server and gave itself a link-local address. Restart the router and check the cable or Wi-Fi.</p></details></section>
+<section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="what-is-an-ip-address.html"><small>Guide</small><b>What is an IP address?</b></a><a href="ip-subnet-calculator.html"><small>Guide</small><b>Subnet calculator</b></a><a href="find-my-ip-address.html"><small>Guide</small><b>Find my IP address</b></a></div></section>
+<div class="prevnext"><a href="what-is-an-ip-address.html"><small>&larr; Previous</small><b>What is an IP address?</b></a><a class="r" href="find-my-ip-address.html"><small>Next &rarr;</small><b>Find my IP address</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/hidden-termux-tricks.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+  <script src="../js/ip-tools.js"></script>
+</body>
+</html>

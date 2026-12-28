@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W46LFDH8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76MW5P02R6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-76MW5P02R6');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IP Address Guide: What It Is, Types, How to Find and Protect It | HackEr404</title>
+  <meta name="description" content="Complete beginner guide to IP addresses: what an IP address is, public vs private, IPv4 vs IPv6, how to find your IP, how to protect it, and VPN vs proxy vs Tor.">
+  <meta name="keywords" content="ip address, what is my ip address, types of ip address, ipv4 vs ipv6, how to hide ip address, vpn vs proxy, find my ip">
+  <meta name="author" content="HackEr404">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0b0c20">
+  <link rel="canonical" href="https://techacks404.github.io/404/ip-address/ip-address-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HackEr404">
+  <meta property="og:title" content="IP Address Guide: What It Is, Types, How to Find and Protect It | HackEr404">
+  <meta property="og:description" content="Complete beginner guide to IP addresses: what an IP address is, public vs private, IPv4 vs IPv6, how to find your IP, how to protect it, and VPN vs proxy vs Tor.">
+  <meta property="og:url" content="https://techacks404.github.io/404/ip-address/ip-address-guide.html">
+  <meta property="og:image" content="https://techacks404.github.io/404/images/ip/ip-address-guide.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IP Address Guide: What It Is, Types, How to Find and Protect It | HackEr404">
+  <meta name="twitter:description" content="Complete beginner guide to IP addresses: what an IP address is, public vs private, IPv4 vs IPv6, how to find your IP, how to protect it, and VPN vs proxy vs Tor.">
+  <meta name="twitter:image" content="https://techacks404.github.io/404/images/ip/ip-address-guide.png">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../web-dev.css">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "IP Address Guide: What It Is, Types, How to Find and Protect It", "description": "Complete beginner guide to IP addresses: what an IP address is, public vs private, IPv4 vs IPv6, how to find your IP, how to protect it, and VPN vs proxy vs Tor.", "image": "https://techacks404.github.io/404/images/ip/ip-address-guide.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "HackEr404"}, "publisher": {"@type": "Organization", "name": "HackEr404"}, "mainEntityOfPage": "https://techacks404.github.io/404/ip-address/ip-address-guide.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://techacks404.github.io/404/"}, {"@type": "ListItem", "position": 2, "name": "IP Address", "item": "https://techacks404.github.io/404/ip-address/ip-address-guide.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I start if I know nothing about networking?", "acceptedAnswer": {"@type": "Answer", "text": "Read \"What is an IP address?\" first, then \"Types of IP address\". After that the privacy guides will make sense. If you want the bigger picture, the Computer Networking guide covers layers, DNS and HTTP."}}, {"@type": "Question", "name": "Are the tools here safe to use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The subnet calculator runs fully in your browser. The Find My IP tool asks a third-party lookup service for your public IP because a web page cannot see it by itself; nothing is stored by HackEr404."}}, {"@type": "Question", "name": "Can I use this for hacking someone else?", "acceptedAnswer": {"@type": "Answer", "text": "No. This section is about understanding and protecting your own connection. Only test networks you own or have written permission to test."}}]}</script>
+</head>
+<body data-root="../">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W46LFDH8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="progressbar"></div>
+  <header class="site-nav"><div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Home</a>
+      <a href="../tools/hacking-tools-index.html">Tools</a>
+      <a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Linux</a>
+      <a href="../networking/networking-basics.html">Networking</a>
+      <a href="../ip-address/ip-address-guide.html">IP Address</a>
+      <a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a>
+      <a href="../about.html">About</a>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search tutorials..." autocomplete="off"><ul id="searchResults"></ul></div>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  </div></header>
+
+  <section style="padding:26px 0 10px"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="ip-address-guide.html">IP Address</a></nav>
+    <div class="layout">
+<aside class="side kside" aria-label="IP Address section"><ul><li><a class="on" href="ip-address-guide.html">&#127760; IP Address Guide Home</a></li></ul><h4>Guides and tools</h4><ul><li><a href="what-is-an-ip-address.html">What is an IP address?</a></li><li><a href="types-of-ip-address.html">Types of IP address</a></li><li><a href="find-my-ip-address.html">Find my IP address</a></li><li><a href="how-to-protect-your-ip-address.html">How to protect your IP address</a></li><li><a href="vpn-vs-proxy-vs-tor.html">VPN vs proxy vs Tor</a></li><li><a href="best-vpn-and-proxy-guide.html">Best VPN and proxy: how to choose</a></li><li><a href="ip-subnet-calculator.html">IP subnet and CIDR calculator</a></li></ul></aside>
+    <article class="article" data-lesson="ip-address-guide">
+      <header class="art-head">
+        <span class="badge">Beginner</span><span class="step">6 min read &middot; Updated 25 Dec 2026</span>
+        <h1>IP Address Guide: What It Is, Types, How to Find and Protect It</h1>
+        <p class="byline">By <a href="../about.html">HackEr404 Team</a> &middot; Published 25 Dec 2026 &middot; <strong>Last reviewed 25 Dec 2026</strong></p>
+        <p class="lead">Everything you need to know about IP addresses in one place: what they are, what they reveal about you, how to look yours up, and how to keep it private. Start with the basics or jump straight to the topic you need.</p>
+        <div class="outcomes"><h3>What you will learn</h3><ul><li>Understand what an IP address is and what it can and cannot reveal</li><li>Tell public, private, static, dynamic, IPv4 and IPv6 apart</li><li>Look up your own IP and see what a website sees about you</li><li>Protect your IP and choose between VPN, proxy and Tor sensibly</li></ul></div>
+        <details class="toc" open><summary>Table of contents</summary><ol><li><a href="#start">Start here: the IP address learning path</a></li><li><a href="#quick">Quick answers</a></li><li><a href="#tools">Free tools in this section</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+        <a class="sponsor" href="https://araplhn.org/4/9e72c401a9c1a81746c6f95eb9e5a0aa" target="_blank" rel="sponsored nofollow noopener">Sponsored link - supports this free tutorial series &rarr;</a>
+      </header>
+      <figure class="hero-fig"><img src="../images/ip/ip-address-guide.png" alt="IP Address Guide: What It Is, Types, How to Find and Protect It" width="1200" height="630" decoding="async"></figure>
+      <section class="art-sec prose" id="start">
+<h2>Start here: the IP address learning path</h2>
+<p>This section is written for beginners and works well on a phone. Follow the guides in order, or jump to what you need. All tools here run on your own device and never test other people's systems.</p><div class="related-grid"><a href="what-is-an-ip-address.html"><small>1. Basics</small><b>What is an IP address?</b></a><a href="types-of-ip-address.html"><small>2. Types</small><b>Types of IP address</b></a><a href="find-my-ip-address.html"><small>3. Tool</small><b>Find my IP address</b></a><a href="how-to-protect-your-ip-address.html"><small>4. Privacy</small><b>How to protect your IP address</b></a><a href="vpn-vs-proxy-vs-tor.html"><small>5. Compare</small><b>VPN vs proxy vs Tor</b></a><a href="best-vpn-and-proxy-guide.html"><small>6. Choose</small><b>Best VPN and proxy: how to choose</b></a><a href="ip-subnet-calculator.html"><small>7. Tool</small><b>IP subnet and CIDR calculator</b></a></div>
+</section>
+      <section class="art-sec prose" id="quick">
+<h2>Quick answers</h2>
+<h3>What is an IP address?</h3><p>A number that identifies a device on a network so data knows where to go and where to come back. Example: <code>203.0.113.25</code> (IPv4) or <code>2001:db8::1</code> (IPv6).</p><h3>Does my IP address show my exact home address?</h3><p>No. A website can usually guess your country, often your city or region, and your internet provider. Only your provider can link the IP to your account, and they release that only under legal process.</p><h3>Is hiding my IP address illegal?</h3><p>No. Using a VPN or proxy for privacy is legal in India and most countries. What you do through it still has to be legal. Read the <a href="best-vpn-and-proxy-guide.html#law">legal note</a>.</p><h3>Will a VPN make me anonymous?</h3><p>No. It moves trust from your ISP to the VPN company and hides your IP from websites. Logins, cookies and browser fingerprints still identify you.</p>
+</section>
+      <div class="ad-slot filled" aria-label="Advertisement">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d13fdfde3520dae90abff99d56b27ae3"></script>
+<div id="container-d13fdfde3520dae90abff99d56b27ae3"></div>
+      <section class="art-sec prose" id="tools">
+<h2>Free tools in this section</h2>
+<p><a href="find-my-ip-address.html"><strong>Find My IP</strong></a> shows your public IP and what your browser reveals. <a href="ip-subnet-calculator.html"><strong>Subnet calculator</strong></a> turns <code>192.168.1.0/24</code> into network, broadcast, mask and host range and works offline. Both are free and need no signup.</p>
+</section>
+<section class="art-sec prose" id="faq"><h2>Frequently Asked Questions</h2><details class="faq"><summary>Where do I start if I know nothing about networking?</summary><p>Read "What is an IP address?" first, then "Types of IP address". After that the privacy guides will make sense. If you want the bigger picture, the <a href="../networking/computer-networking.html">Computer Networking guide</a> covers layers, DNS and HTTP.</p></details><details class="faq"><summary>Are the tools here safe to use?</summary><p>Yes. The subnet calculator runs fully in your browser. The Find My IP tool asks a third-party lookup service for your public IP because a web page cannot see it by itself; nothing is stored by HackEr404.</p></details><details class="faq"><summary>Can I use this for hacking someone else?</summary><p>No. This section is about understanding and protecting your own connection. Only test networks you own or have written permission to test.</p></details></section>
+<section class="art-sec" id="related"><h2>Related guides</h2><div class="related-grid"><a href="what-is-an-ip-address.html"><small>Guide</small><b>What is an IP address?</b></a><a href="find-my-ip-address.html"><small>Guide</small><b>Find my IP address</b></a><a href="vpn-vs-proxy-vs-tor.html"><small>Guide</small><b>VPN vs proxy vs Tor</b></a></div></section>
+<div class="prevnext"><span></span><a class="r" href="what-is-an-ip-address.html"><small>Next &rarr;</small><b>What is an IP address?</b></a></div>
+    </article></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html"><span><span class="g">Hacker</span>404</span></a>
+        <p>Where hacking reveals the real internet. Learn ethical hacking and cyber security the practical way.</p>
+        <div class="socials">
+          <a href="https://instagram.com/hacker404.com__" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> IG</a>
+          <a href="https://t.me/techhacker404" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.94 4.46 2.7 11.88c-1.31.53-1.3 1.27-.24 1.6l4.94 1.54 1.9 5.8c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.37-2.3 4.93 3.64c.91.5 1.56.24 1.79-.84l3.24-15.27c.33-1.33-.5-1.93-1.52-1.47zM8.6 14.1l9.55-6.02c.45-.27.86-.13.52.17l-7.95 7.17-.31 3.3z"/></svg></a>
+          <a href="https://github.com/techacks404" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GH</a>
+          <a href="mailto:helpteamhacker404@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> Mail</a>
+        </div>
+      </div>
+      <div><h4>Kali Linux</h4><ul>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tut-home.html">Kali Roadmap</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-cheat-sheet.html">Cheat Sheet</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-basic-commands.html">Basic Commands</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li></ul></div>
+      <div><h4>Tool Tutorials</h4><ul>
+        <li><a href="../tools/nmap-tutorial-1.html">Nmap</a></li>
+        <li><a href="../tools/burp-suite-1.html">Burp Suite</a></li>
+        <li><a href="../tools/kali-linux-commands/kali-linux-tools-list.html">Tools List</a></li>
+        <li><a href="../tools/wireshark.html">Wireshark</a></li></ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="../networking/networking-basics.html">Networking</a></li><li><a href="../bug-bounty/bug-bounty-guide.html">Bug Bounty</a></li><li><a href="../web-development/index.html">Web Development</a></li><li><a href="../termux/hidden-termux-tricks.html">Termux</a></li><li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../contact.html">Contact</a></li><li><a href="https://forgelab1.github.io/forgelab/index.html" target="_blank" rel="noopener">ForgeLab – Free Tools</a></li>
+        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 HackEr404 - All rights reserved. For education only: test only systems you own or have written permission to test.</div>
+  </div></footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/searchbox.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/features.js"></script>
+  <script data-cfasync="false" src="https://abscloud.org/1/55981c596433b4170656b03c59afb79c"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/1b7c4edbb8cb4c44a35f141c20d7550d"></script>
+  <script src="../js/ip-tools.js"></script>
+</body>
+</html>
